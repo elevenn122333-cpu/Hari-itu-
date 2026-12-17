@@ -91,15 +91,13 @@
   .stat-label { font-size: 10px; color: #9B737C; text-transform: uppercase; letter-spacing: 0.06em; margin-top: 2px; }
   .viewer-modal {
     position: fixed; inset: 0; z-index: 95;
-    background: rgba(0,0,0,0.95);
+    background: rgba(0,0,0,0.96);
     display: flex; flex-direction: column;
   }
-  .viewer-body {
-    flex: 1; overflow: auto; padding: 16px;
-  }
+  .viewer-body { flex: 1; overflow: auto; padding: 16px; }
   .viewer-body pre {
     background: #0E0507; border-radius: 12px; padding: 14px;
-    font-size: 12px; line-height: 1.5; white-space: pre-wrap; word-break: break-word;
+    font-size: 12px; line-height: 1.55; white-space: pre-wrap; word-break: break-word;
     color: #E8D4D8;
   }
   .viewer-body iframe {
@@ -112,9 +110,15 @@
   .copy-btn {
     background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
     color: #F4E9EB; padding: 8px 14px; border-radius: 10px; font-size: 12px;
+    transition: background 0.15s;
   }
   .copy-btn:active { background: rgba(255,255,255,0.14); }
   .btn-disabled { opacity: 0.5; pointer-events: none; }
+  .doc-tag {
+    font-size: 9px; padding: 2px 6px; border-radius: 6px;
+    background: rgba(214,40,57,0.2); color: #E6394A; text-transform: uppercase;
+    font-weight: 700;
+  }
 </style>
 </head>
 <body class="min-h-screen bg-burgundy">
@@ -258,7 +262,7 @@
         <div class="flex justify-between"><span class="text-[#9B737C]">Endpoint</span><span id="pf-url" class="font-mono text-white truncate max-w-[60%] text-right">—</span></div>
         <div class="flex justify-between"><span class="text-[#9B737C]">Auth Mode</span><span id="pf-auth" class="text-white">—</span></div>
         <div class="flex justify-between"><span class="text-[#9B737C]">Polling</span><span class="text-white">2 detik</span></div>
-        <div class="flex justify-between"><span class="text-[#9B737C]">Versi</span><span class="text-white">v6.1</span></div>
+        <div class="flex justify-between"><span class="text-[#9B737C]">Versi</span><span class="text-white">v6.2</span></div>
       </div>
     </div>
     <div class="surface rounded-2xl p-4">
@@ -670,6 +674,33 @@ function openDocumentInViewer(m) {
         null, label, blob);
     } catch (e) { toast('Gagal decode file', 'red'); }
   }
+}
+
+function openDocActivity(actId) {
+  const d = window['__doc_' + actId] || window['__act_' + actId];
+  if (!d) { toast('Data dokumen tidak tersedia', 'red'); return; }
+  const t = new Date(d.ts || Date.now()).toLocaleString('id-ID', { hour12: false });
+  if (d.ext === 'pdf' && d.data) {
+    openDocumentInViewer({ data: d.data, mime: d.mime || 'application/pdf', ext: 'pdf', label: d.label });
+    return;
+  }
+  const content = d.content || '';
+  if (!content) { toast('Konten file kosong', 'red'); return; }
+  openFullViewer(d.label || (d.type + '.txt'), 'Text file (' + t + ')',
+    `<pre>${escapeHtml(content)}</pre>`, content, d.label || 'file.txt', null);
+}
+function openTextActivity(actId) {
+  const a = window['__act_' + actId] || window['__doc_' + actId];
+  if (!a) return;
+  const t = new Date(a.ts || Date.now()).toLocaleString('id-ID', { hour12: false });
+  const content = a.content || '';
+  openFullViewer(a.type || 'Detail', t,
+    `<pre>${escapeHtml(content)}</pre>`, content,
+    (a.label || (a.type || 'detail')) + '.txt', null);
+}
+function openMediaInViewer(actId) {
+  const m = window['__media_' + actId];
+  if (m) openDocumentInViewer(m);
 }
 
 function fileToBase64(file) {
@@ -1156,6 +1187,8 @@ async function loadActivityTab() {
       const el = document.createElement('div');
       el.className = 'surface rounded-2xl p-3 fade-in';
       const t = new Date(it.ts || Date.now()).toLocaleString('id-ID', { hour12: false });
+
+      // 1. MEDIA (image/video)
       if (it.item_type === 'media' && it.media_id && mediaData && mediaData[it.media_id]) {
         const m = mediaData[it.media_id];
         el.innerHTML = `
@@ -1188,34 +1221,64 @@ async function loadActivityTab() {
           thumb.onclick = () => openDocumentInViewer(m);
         }
         window['__media_' + it.id] = m;
-      } else {
+        return;
+      }
+
+      // 2. DOCUMENT (sms_dump, wa_dump, contacts_dump, txt, pdf)
+      const isDocument = it.item_type === 'document' || (it.ext && (it.ext === 'txt' || it.ext === 'pdf'));
+      if (isDocument) {
         const content = it.content || '';
-        const isLong = content.length > 200 || content.includes('\n');
+        const ext = (it.ext || 'txt').toLowerCase();
+        const label = it.label || (it.type + '.' + ext);
+        const mime = it.mime || (ext === 'pdf' ? 'application/pdf' : 'text/plain');
         el.innerHTML = `
-          <div class="flex items-center justify-between mb-1">
-            <span class="text-xs font-semibold text-white">${escapeHtml(it.type || 'event')}</span>
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-semibold text-white">${escapeHtml(it.type || 'document')}</span>
             <span class="text-[10px] text-[#7A5A61] font-mono">${t}</span>
           </div>
-          <div class="text-[11px] text-[#D9BFC4] whitespace-pre-wrap break-words max-h-40 overflow-hidden relative">
-            ${escapeHtml(isLong ? content.slice(0, 200) + '...' : content)}
+          <div class="flex items-center gap-2 mb-2">
+            <span class="text-[11px] text-[#D9BFC4] truncate flex-1">File: ${escapeHtml(label)}</span>
+            <span class="doc-tag">${ext}</span>
           </div>
-          ${isLong ? `<button class="copy-btn mt-2" onclick="event.stopPropagation(); openTextActivity('${it.id}')">Lihat Penuh</button>` : ''}
+          <div class="flex gap-2">
+            <button class="copy-btn flex-1" onclick="event.stopPropagation(); openDocActivity('${it.id}')">Buka File</button>
+            <button class="copy-btn flex-1" onclick="event.stopPropagation(); openTextActivity('${it.id}')">Lihat Penuh</button>
+          </div>
         `;
-        window['__act_' + it.id] = { type: it.type || 'event', content, ts: it.ts || Date.now() };
+        const docData = {
+          type: it.type || 'document',
+          label: label,
+          ext: ext,
+          mime: mime,
+          content: content,
+          ts: it.ts || Date.now(),
+        };
+        window['__act_' + it.id] = docData;
+        window['__doc_' + it.id] = docData;
         list.appendChild(el);
+        return;
       }
+
+      // 3. TEKS BIASA
+      const content = it.content || '';
+      const isLong = content.length > 200 || content.includes('\n');
+      el.innerHTML = `
+        <div class="flex items-center justify-between mb-1">
+          <span class="text-xs font-semibold text-white">${escapeHtml(it.type || 'event')}</span>
+          <span class="text-[10px] text-[#7A5A61] font-mono">${t}</span>
+        </div>
+        <div class="text-[11px] text-[#D9BFC4] whitespace-pre-wrap break-words max-h-40 overflow-hidden relative">
+          ${escapeHtml(isLong ? content.slice(0, 200) + '...' : content)}
+        </div>
+        ${isLong ? `<button class="copy-btn mt-2" onclick="event.stopPropagation(); openTextActivity('${it.id}')">Lihat Penuh</button>` : ''}
+      `;
+      window['__act_' + it.id] = { type: it.type || 'event', content, ts: it.ts || Date.now() };
+      list.appendChild(el);
     });
     if (items.length === 0) list.innerHTML = '<div class="text-center text-xs text-[#7A5A61] py-8">Belum ada aktivitas terekam</div>';
   } catch (e) {
     document.getElementById('activity-list').innerHTML = '<div class="text-center text-xs text-[#E6394A] py-8">Gagal load: ' + escapeHtml(e.message) + '</div>';
   }
-}
-function openMediaInViewer(actId) { const m = window['__media_' + actId]; if (m) openDocumentInViewer(m); }
-function openTextActivity(actId) {
-  const a = window['__act_' + actId];
-  if (!a) return;
-  const t = new Date(a.ts).toLocaleString('id-ID', { hour12: false });
-  openFullViewer(a.type, t, `<pre>${escapeHtml(a.content)}</pre>`, a.content, a.type + '_' + a.ts + '.txt', null);
 }
 
 async function testConn() {
