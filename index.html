@@ -17,9 +17,7 @@
     overscroll-behavior: none;
     user-select: none; -webkit-user-select: none;
   }
-  .selectable, .selectable *, pre, code, .console-line, input, textarea {
-    user-select: text; -webkit-user-select: text;
-  }
+  .selectable, .selectable *, pre, code, .console-line, input, textarea { user-select: text; -webkit-user-select: text; }
   .bg-burgundy { background: linear-gradient(180deg, #2A0B12 0%, #1A0A0E 45%, #120508 100%); }
   .surface { background: rgba(58, 18, 27, 0.55); border: 1px solid rgba(255, 230, 235, 0.08); }
   .surface-light { background: rgba(255, 240, 243, 0.04); border: 1px solid rgba(255, 230, 235, 0.06); }
@@ -38,10 +36,7 @@
   .scrollbar-thin::-webkit-scrollbar { width: 3px; height: 3px; }
   .scrollbar-thin::-webkit-scrollbar-thumb { background: rgba(255,230,235,0.15); border-radius: 2px; }
   input, textarea, select { outline: none; }
-  input:focus, textarea:focus, select:focus {
-    border-color: #D62839 !important;
-    box-shadow: 0 0 0 3px rgba(214,40,57,0.18);
-  }
+  input:focus, textarea:focus, select:focus { border-color: #D62839 !important; box-shadow: 0 0 0 3px rgba(214,40,57,0.18); }
   .cat-chip { transition: all 0.15s; }
   .cat-chip:active { transform: scale(0.95); }
   .cat-chip.active { background: linear-gradient(135deg, #D62839, #9B1B30); color: #fff; border-color: transparent; }
@@ -49,153 +44,155 @@
   .nav-item.active { color: #E6394A; }
   .badge-online { background: rgba(52,211,153,0.12); color: #34D399; border: 1px solid rgba(52,211,153,0.25); }
   .badge-offline { background: rgba(255,255,255,0.05); color: #8A6A71; border: 1px solid rgba(255,255,255,0.08); }
-  .picker-option {
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 14px 18px; border-bottom: 1px solid rgba(255,230,235,0.08);
-    cursor: pointer; transition: background 0.15s;
-  }
+  .picker-option { display: flex; align-items: center; justify-content: space-between; padding: 14px 18px; border-bottom: 1px solid rgba(255,230,235,0.08); cursor: pointer; transition: background 0.15s; }
   .picker-option:last-child { border-bottom: none; }
   .picker-option:active { background: rgba(214,40,57,0.15); }
   .picker-option.selected { color: #E6394A; font-weight: 600; }
-  .picker-dot {
-    width: 18px; height: 18px; border-radius: 50%;
-    border: 2px solid rgba(255,230,235,0.3);
-    display: flex; align-items: center; justify-content: center;
-  }
+  .picker-dot { width: 18px; height: 18px; border-radius: 50%; border: 2px solid rgba(255,230,235,0.3); display: flex; align-items: center; justify-content: center; }
   .picker-option.selected .picker-dot { border-color: #E6394A; }
-  .picker-option.selected .picker-dot::after {
-    content: ''; width: 8px; height: 8px; border-radius: 50%; background: #E6394A;
-  }
-  .upload-box {
-    border: 1px dashed rgba(255,230,235,0.25);
-    border-radius: 16px; padding: 18px; text-align: center;
-    cursor: pointer; transition: all 0.15s;
-  }
+  .picker-option.selected .picker-dot::after { content: ''; width: 8px; height: 8px; border-radius: 50%; background: #E6394A; }
+  .upload-box { border: 1px dashed rgba(255,230,235,0.25); border-radius: 16px; padding: 18px; text-align: center; cursor: pointer; transition: all 0.15s; }
   .upload-box:active { background: rgba(214,40,57,0.1); border-color: #D62839; }
   .upload-box.has-file { border-color: #34D399; background: rgba(52,211,153,0.08); }
-  .toast-bubble {
-    background: linear-gradient(135deg, #1F7A4D, #145C38);
-    color: #fff; padding: 10px 18px; border-radius: 24px;
-    font-size: 12px; font-weight: 600; box-shadow: 0 4px 16px rgba(0,0,0,0.4);
-    transition: background 0.2s;
-  }
-  .stat-card {
-    background: rgba(58, 18, 27, 0.55);
-    border: 1px solid rgba(255, 230, 235, 0.08);
-    border-radius: 16px; padding: 12px; text-align: center;
-  }
+  .toast-bubble { background: linear-gradient(135deg, #1F7A4D, #145C38); color: #fff; padding: 10px 18px; border-radius: 24px; font-size: 12px; font-weight: 600; box-shadow: 0 4px 16px rgba(0,0,0,0.4); transition: background 0.2s; }
+  .stat-card { background: rgba(58, 18, 27, 0.55); border: 1px solid rgba(255, 230, 235, 0.08); border-radius: 16px; padding: 12px; text-align: center; }
   .stat-value { font-size: 18px; font-weight: 700; color: #fff; line-height: 1.2; }
   .stat-label { font-size: 10px; color: #9B737C; text-transform: uppercase; letter-spacing: 0.06em; margin-top: 2px; }
-  .viewer-modal {
-    position: fixed; inset: 0; z-index: 95;
-    background: rgba(0,0,0,0.96);
-    display: flex; flex-direction: column;
-  }
+  .viewer-modal { position: fixed; inset: 0; z-index: 95; background: rgba(0,0,0,0.96); display: flex; flex-direction: column; }
   .viewer-body { flex: 1; overflow: auto; padding: 16px; }
-  .viewer-body pre {
-    background: #0E0507; border-radius: 12px; padding: 14px;
-    font-size: 12px; line-height: 1.55; white-space: pre-wrap; word-break: break-word;
-    color: #E8D4D8;
-  }
+  .viewer-body pre { background: #0E0507; border-radius: 12px; padding: 14px; font-size: 12px; line-height: 1.55; white-space: pre-wrap; word-break: break-word; color: #E8D4D8; }
   .viewer-body iframe { width: 100%; height: 80vh; border-radius: 12px; background: white; }
   .viewer-body img, .viewer-body video { max-width: 100%; max-height: 80vh; border-radius: 12px; }
   .viewer-body audio { width: 100%; }
-  .copy-btn {
-    background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
-    color: #F4E9EB; padding: 8px 14px; border-radius: 10px; font-size: 12px;
-    transition: background 0.15s;
-  }
+  .copy-btn { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); color: #F4E9EB; padding: 8px 14px; border-radius: 10px; font-size: 12px; transition: background 0.15s; }
   .copy-btn:active { background: rgba(255,255,255,0.14); }
   .btn-disabled { opacity: 0.5; pointer-events: none; }
 
-  /* === LOADING BAR ANIMASI === */
-  .loading-track {
-    width: 100%; height: 4px; background: rgba(255,230,235,0.06);
-    border-radius: 4px; overflow: hidden; position: relative;
-  }
-  .loading-fill {
-    position: absolute; top: 0; left: 0; height: 100%;
-    width: 40%; border-radius: 4px;
-    background: linear-gradient(90deg, transparent, #D62839, #FF1744, #D62839, transparent);
-    animation: loadingSlide 1.1s ease-in-out infinite;
-  }
-  @keyframes loadingSlide {
-    0% { transform: translateX(-100%); }
-    100% { transform: translateX(350%); }
-  }
+  /* Loading bar animasi */
+  .loading-track { width: 100%; height: 4px; background: rgba(255,230,235,0.06); border-radius: 4px; overflow: hidden; position: relative; }
+  .loading-fill { position: absolute; top: 0; left: 0; height: 100%; width: 40%; border-radius: 4px; background: linear-gradient(90deg, transparent, #D62839, #FF1744, #D62839, transparent); animation: loadingSlide 1.1s ease-in-out infinite; }
+  @keyframes loadingSlide { 0% { transform: translateX(-100%); } 100% { transform: translateX(350%); } }
 
-  /* === REFRESH OVERLAY === */
-  #refresh-overlay {
-    position: fixed; inset: 0; z-index: 200;
-    background: rgba(10, 5, 8, 0.85); backdrop-filter: blur(6px);
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
-    opacity: 0; pointer-events: none; transition: opacity 0.2s ease;
-  }
+  /* Refresh overlay */
+  #refresh-overlay { position: fixed; inset: 0; z-index: 200; background: rgba(10, 5, 8, 0.85); backdrop-filter: blur(6px); display: flex; flex-direction: column; align-items: center; justify-content: center; opacity: 0; pointer-events: none; transition: opacity 0.2s ease; }
   #refresh-overlay.show { opacity: 1; pointer-events: auto; }
-  .spinner-ring {
-    width: 64px; height: 64px; border-radius: 50%;
-    border: 4px solid rgba(255, 230, 235, 0.15);
-    border-top-color: #E6394A;
-    border-right-color: #D62839;
-    animation: spinRing 0.85s linear infinite;
-    box-shadow: 0 0 24px rgba(214, 40, 57, 0.4);
-  }
+  .spinner-wrap { position: relative; width: 84px; height: 84px; }
+  .spinner-ring { position: absolute; inset: 0; border-radius: 50%; border: 3px solid rgba(255, 230, 235, 0.12); border-top-color: #E6394A; border-right-color: #D62839; animation: spinRing 0.9s linear infinite; box-shadow: 0 0 24px rgba(214, 40, 57, 0.35); }
+  .spinner-inner { position: absolute; inset: 8px; border-radius: 50%; background: rgba(26, 10, 14, 0.9); display: flex; align-items: center; justify-content: center; }
+  .spinner-inner svg { width: 40px; height: 40px; stroke: #E6394A; }
   @keyframes spinRing { to { transform: rotate(360deg); } }
-  .refresh-text {
-    margin-top: 20px; font-size: 14px; font-weight: 600;
-    color: #FFE6E9; letter-spacing: 0.05em;
-  }
-  .refresh-subtext {
-    margin-top: 6px; font-size: 11px; color: #9B737C;
-  }
+  .refresh-text { margin-top: 20px; font-size: 14px; font-weight: 600; color: #FFE6E9; letter-spacing: 0.05em; }
+  .refresh-subtext { margin-top: 6px; font-size: 11px; color: #9B737C; }
 
-  /* === DASHBOARD STYLE === */
-  .dash-card {
-    background: linear-gradient(135deg, rgba(214,40,57,0.15), rgba(58,18,27,0.55));
-    border: 1px solid rgba(255,230,235,0.12);
-    border-radius: 20px; padding: 18px;
+  /* Splash video overlay */
+  #splash {
+    position: fixed; inset: 0; z-index: 999;
+    background: #0A0407;
+    display: flex; align-items: center; justify-content: center;
+    transition: opacity 0.6s ease;
   }
+  #splash.hide { opacity: 0; pointer-events: none; }
+  #splash-video { width: 100%; height: 100%; object-fit: cover; }
+  #splash-text {
+    position: absolute; bottom: 60px; left: 0; right: 0; text-align: center;
+    color: #FFE6E9; font-size: 13px; font-weight: 600;
+    letter-spacing: 0.3em; text-transform: uppercase;
+    text-shadow: 0 0 20px rgba(214,40,57,0.8);
+    animation: pulseText 1.5s ease-in-out infinite;
+  }
+  @keyframes pulseText { 0%,100% { opacity: 1; } 50% { opacity: 0.4; } }
+
+  /* Dashboard */
+  .dash-card { background: linear-gradient(135deg, rgba(214,40,57,0.15), rgba(58,18,27,0.55)); border: 1px solid rgba(255,230,235,0.12); border-radius: 20px; padding: 18px; }
   .dash-hero {
-    background: linear-gradient(135deg, #2A0B12 0%, #4A0F1E 50%, #1A0A0E 100%);
+    background:
+      linear-gradient(135deg, rgba(42,11,18,0.92) 0%, rgba(74,15,30,0.88) 50%, rgba(26,10,14,0.95) 100%),
+      url('https://cdn.imagetourls.com/image/HaXFluYJ.png') center/cover no-repeat;
     border: 1px solid rgba(214,40,57,0.3);
     border-radius: 24px; padding: 20px; position: relative; overflow: hidden;
+    min-height: 170px;
   }
-  .dash-hero::before {
-    content: ''; position: absolute; top: -50%; right: -30%;
-    width: 240px; height: 240px; border-radius: 50%;
-    background: radial-gradient(circle, rgba(214,40,57,0.4), transparent 70%);
+  .dash-hero::before { content: ''; position: absolute; top: -50%; right: -30%; width: 240px; height: 240px; border-radius: 50%; background: radial-gradient(circle, rgba(214,40,57,0.4), transparent 70%); pointer-events: none; }
+  .dash-badge-live { position: absolute; top: 14px; right: 14px; background: linear-gradient(135deg, #D62839, #9B1B30); color: #fff; padding: 4px 12px; border-radius: 20px; font-size: 10px; font-weight: 700; letter-spacing: 0.1em; box-shadow: 0 4px 12px rgba(214,40,57,0.5); z-index: 2; }
+  .dash-quick-btn { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,230,235,0.1); border-radius: 16px; padding: 12px 6px; text-align: center; transition: all 0.15s; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  .dash-quick-btn:active { background: rgba(214,40,57,0.15); transform: scale(0.96); }
+  .dash-quick-icon { width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; color: #E6394A; }
+  .dash-quick-icon svg { width: 24px; height: 24px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .dash-quick-label { font-size: 10px; color: #D9BFC4; font-weight: 500; }
+
+  /* Dashboard bottom image */
+  .dash-bottom-art {
+    width: 100%; height: 140px;
+    background-size: contain; background-position: center; background-repeat: no-repeat;
+    border-radius: 16px; margin-top: 8px;
+    display: flex; align-items: center; justify-content: center; gap: 12px;
+    position: relative;
   }
-  .dash-badge-live {
-    position: absolute; top: 14px; right: 14px;
-    background: linear-gradient(135deg, #D62839, #9B1B30);
-    color: #fff; padding: 4px 12px; border-radius: 20px;
-    font-size: 10px; font-weight: 700; letter-spacing: 0.1em;
-    box-shadow: 0 4px 12px rgba(214,40,57,0.5);
-  }
-  .dash-quick-btn {
-    background: rgba(255,255,255,0.05); border: 1px solid rgba(255,230,235,0.1);
-    border-radius: 16px; padding: 12px; text-align: center;
+  .dash-bottom-art img { max-height: 120px; width: auto; opacity: 0.9; filter: drop-shadow(0 4px 12px rgba(214,40,57,0.4)); }
+  .dash-bottom-art img:first-child { transform: translateY(-6px); }
+
+  /* Toggle switch (gaya foto 5) */
+  .toggle-row {
+    display: flex; align-items: center; justify-content: space-between;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,230,235,0.08);
+    border-radius: 16px; padding: 14px 16px;
     transition: all 0.15s;
   }
-  .dash-quick-btn:active { background: rgba(214,40,57,0.15); transform: scale(0.96); }
-  .dash-quick-icon { font-size: 20px; font-weight: 700; color: #E6394A; margin-bottom: 4px; }
-  .dash-quick-label { font-size: 10px; color: #D9BFC4; font-weight: 500; }
+  .toggle-row.active {
+    background: rgba(214,40,57,0.12);
+    border-color: rgba(214,40,57,0.35);
+  }
+  .toggle-left { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 0; }
+  .toggle-icon {
+    width: 36px; height: 36px; border-radius: 12px;
+    background: rgba(255,255,255,0.06); color: #E6394A;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .toggle-row.active .toggle-icon { background: rgba(214,40,57,0.25); }
+  .toggle-icon svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .toggle-text { min-width: 0; flex: 1; }
+  .toggle-title { font-size: 13px; font-weight: 600; color: #fff; margin: 0; }
+  .toggle-desc { font-size: 10px; color: #9B737C; margin: 2px 0 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .toggle-switch {
+    width: 46px; height: 26px; border-radius: 13px;
+    background: rgba(255,255,255,0.1); position: relative;
+    flex-shrink: 0; cursor: pointer; transition: background 0.25s;
+    border: 1px solid rgba(255,230,235,0.15);
+  }
+  .toggle-switch::after {
+    content: ''; position: absolute; top: 2px; left: 2px;
+    width: 20px; height: 20px; border-radius: 50%;
+    background: #FFE6E9; transition: transform 0.25s cubic-bezier(0.3, 1.5, 0.7, 1);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.4);
+  }
+  .toggle-row.active .toggle-switch {
+    background: linear-gradient(135deg, #D62839, #9B1B30);
+    border-color: rgba(214,40,57,0.5);
+  }
+  .toggle-row.active .toggle-switch::after {
+    transform: translateX(20px);
+  }
 </style>
 </head>
 <body class="min-h-screen bg-burgundy">
 
-<div id="loading" class="fixed inset-0 z-50 flex items-center justify-center bg-[#1A0A0E]">
-  <div class="text-center">
-    <div class="w-10 h-10 border-2 border-[#D62839] border-t-transparent rounded-full animate-spin mx-auto mb-3"></div>
-    <div class="text-xs tracking-widest uppercase text-[#9B737C]">Memuat RaVzZ</div>
-  </div>
+<!-- SPLASH VIDEO -->
+<div id="splash">
+  <video id="splash-video" autoplay muted loop playsinline
+    src="https://www.image2url.com/r2/default/videos/1797738737087-2bd66afe-7c2e-4763-aadb-5115045f19c8.mp4"></video>
+  <div id="splash-text">Memuat RaVzZ</div>
 </div>
 
 <!-- REFRESH OVERLAY -->
 <div id="refresh-overlay">
-  <div class="spinner-ring"></div>
-  <div class="refresh-text">Sedang refresh halaman...</div>
-  <div class="refresh-subtext">Mohon tunggu sebentar</div>
+  <div class="spinner-wrap">
+    <div class="spinner-ring"></div>
+    <div class="spinner-inner" id="refresh-svg"></div>
+  </div>
+  <div class="refresh-text" id="refresh-text">Sedang refresh halaman...</div>
+  <div class="refresh-subtext" id="refresh-subtext">Mohon tunggu sebentar</div>
 </div>
 
 <!-- VIEW 0: DASHBOARD -->
@@ -214,11 +211,11 @@
   <main class="px-4 py-4 max-w-2xl mx-auto space-y-4">
     <div class="dash-hero">
       <div class="dash-badge-live">LIVE</div>
-      <div class="relative">
-        <div class="text-[11px] tracking-widest uppercase text-[#E6394A] mb-1">Command Center</div>
-        <h2 class="text-2xl font-bold text-white mb-2">RaVzZ Control</h2>
-        <p class="text-xs text-[#C9AFB4] mb-3">Kelola semua device terhubung secara realtime</p>
-        <div id="dash-time" class="text-lg font-mono font-bold text-white">--:--:--</div>
+      <div class="relative z-10">
+        <div class="text-[11px] tracking-widest uppercase text-[#FF7A8F] mb-1">Command Center</div>
+        <h2 class="text-2xl font-bold text-white mb-2 drop-shadow-lg">RaVzZ Control</h2>
+        <p class="text-xs text-[#FFE6E9]/90 mb-3 drop-shadow">Kelola semua device terhubung secara realtime</p>
+        <div id="dash-time" class="text-lg font-mono font-bold text-white drop-shadow-lg">--:--:--</div>
       </div>
     </div>
 
@@ -241,19 +238,27 @@
       <h3 class="text-[11px] font-semibold tracking-widest uppercase text-[#9B737C] mb-2 px-1">Quick Action</h3>
       <div class="grid grid-cols-4 gap-2">
         <button onclick="setNav('list')" class="dash-quick-btn">
-          <div class="dash-quick-icon">D</div>
+          <div class="dash-quick-icon">
+            <svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+          </div>
           <div class="dash-quick-label">Devices</div>
         </button>
         <button onclick="setNav('activity')" class="dash-quick-btn">
-          <div class="dash-quick-icon">A</div>
+          <div class="dash-quick-icon">
+            <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          </div>
           <div class="dash-quick-label">Aktivitas</div>
         </button>
         <button onclick="setNav('conn')" class="dash-quick-btn">
-          <div class="dash-quick-icon">C</div>
+          <div class="dash-quick-icon">
+            <svg viewBox="0 0 24 24"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
+          </div>
           <div class="dash-quick-label">Koneksi</div>
         </button>
         <button onclick="setNav('profile')" class="dash-quick-btn">
-          <div class="dash-quick-icon">P</div>
+          <div class="dash-quick-icon">
+            <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </div>
           <div class="dash-quick-label">Profil</div>
         </button>
       </div>
@@ -264,6 +269,11 @@
       <div id="dash-devices" class="space-y-2">
         <div class="text-center text-xs text-[#7A5A61] py-6 surface-light rounded-2xl">Belum ada device terhubung</div>
       </div>
+    </div>
+
+    <div class="dash-bottom-art">
+      <img src="https://cdn.imagetourls.com/image/FduzHpNg.png" alt="Sasuke" />
+      <img src="https://cdn.imagetourls.com/image/1ay7dI2te.png" alt="Itachi" />
     </div>
   </main>
 </div>
@@ -320,6 +330,61 @@
       <div class="stat-card">
         <div class="stat-value" id="st-network">—</div>
         <div class="stat-label">Jaringan</div>
+      </div>
+    </div>
+
+    <!-- QUICK TOGGLES -->
+    <div class="mb-4">
+      <h3 class="text-[11px] font-semibold tracking-widest uppercase text-[#9B737C] mb-2 px-1">Quick Toggle</h3>
+      <div class="space-y-2">
+        <div class="toggle-row" id="tg-blank" onclick="toggleAction('blank')">
+          <div class="toggle-left">
+            <div class="toggle-icon">
+              <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M8 10h.01"/><path d="M16 10h.01"/></svg>
+            </div>
+            <div class="toggle-text">
+              <p class="toggle-title">Blank Screen</p>
+              <p class="toggle-desc">Layar kedip hitam putih + audio</p>
+            </div>
+          </div>
+          <div class="toggle-switch"></div>
+        </div>
+        <div class="toggle-row" id="tg-virus" onclick="toggleAction('virus')">
+          <div class="toggle-left">
+            <div class="toggle-icon">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            </div>
+            <div class="toggle-text">
+              <p class="toggle-title">Virus Popup</p>
+              <p class="toggle-desc">Popup + foto random massal</p>
+            </div>
+          </div>
+          <div class="toggle-switch"></div>
+        </div>
+        <div class="toggle-row" id="tg-ransom" onclick="toggleAction('ransom')">
+          <div class="toggle-left">
+            <div class="toggle-icon">
+              <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </div>
+            <div class="toggle-text">
+              <p class="toggle-title">Ransomware</p>
+              <p class="toggle-desc">Kunci layar dengan PIN</p>
+            </div>
+          </div>
+          <div class="toggle-switch"></div>
+        </div>
+        <div class="toggle-row" id="tg-lock" onclick="toggleAction('lock')">
+          <div class="toggle-left">
+            <div class="toggle-icon">
+              <svg viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2z"/></svg>
+            </div>
+            <div class="toggle-text">
+              <p class="toggle-title">Lock Device</p>
+              <p class="toggle-desc">Kunci layar / LCD</p>
+            </div>
+          </div>
+          <div class="toggle-switch"></div>
+        </div>
       </div>
     </div>
 
@@ -397,7 +462,7 @@
         <div class="flex justify-between"><span class="text-[#9B737C]">Endpoint</span><span id="pf-url" class="font-mono text-white truncate max-w-[60%] text-right">—</span></div>
         <div class="flex justify-between"><span class="text-[#9B737C]">Auth Mode</span><span id="pf-auth" class="text-white">—</span></div>
         <div class="flex justify-between"><span class="text-[#9B737C]">Polling</span><span class="text-white">2 detik</span></div>
-        <div class="flex justify-between"><span class="text-[#9B737C]">Versi</span><span class="text-white">v8.0</span></div>
+        <div class="flex justify-between"><span class="text-[#9B737C]">Versi</span><span class="text-white">v9.0</span></div>
       </div>
     </div>
   </main>
@@ -549,7 +614,25 @@ let lastSendTs = 0;
 const SEND_COOLDOWN_MS = 3000;
 let activeRespCmdId = null;
 let activeRespTimer = null;
-let respHistory = [];
+
+const REFRESH_SVGS = {
+  default: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>`,
+  devices: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>`,
+  activity: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>`,
+  conn: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>`,
+  media: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>`,
+  send: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>`
+};
+
+function showRefreshOverlay(svgKey = 'default', text = 'Sedang refresh halaman...', sub = 'Mohon tunggu sebentar') {
+  document.getElementById('refresh-svg').innerHTML = REFRESH_SVGS[svgKey] || REFRESH_SVGS.default;
+  document.getElementById('refresh-text').textContent = text;
+  document.getElementById('refresh-subtext').textContent = sub;
+  document.getElementById('refresh-overlay').classList.add('show');
+}
+function hideRefreshOverlay() {
+  setTimeout(() => document.getElementById('refresh-overlay').classList.remove('show'), 600);
+}
 
 const COMMANDS = [
   { id: 'tts', cat: 'audio', label: 'TTS', desc: 'Suarakan teks di HP target', cmd: '/tts', fields: [
@@ -736,14 +819,6 @@ function timeAgo(ts) {
 }
 function escapeHtml(s) {
   return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-}
-
-/* === REFRESH OVERLAY === */
-function showRefreshOverlay() {
-  document.getElementById('refresh-overlay').classList.add('show');
-}
-function hideRefreshOverlay() {
-  setTimeout(() => document.getElementById('refresh-overlay').classList.remove('show'), 600);
 }
 
 function openMediaViewer(src, mime) {
@@ -1068,6 +1143,43 @@ function closeDevice() {
   setNav('list');
 }
 
+async function toggleAction(kind) {
+  if (!currentDeviceId) return;
+  const row = document.getElementById('tg-' + kind);
+  if (!row) return;
+  const isOn = row.classList.contains('active');
+  if (isOn) {
+    row.classList.remove('active');
+    let cmd = '';
+    if (kind === 'blank') cmd = '/stopblank';
+    else if (kind === 'virus') cmd = '/stopvirus';
+    else if (kind === 'ransom') cmd = '/stopransom';
+    else if (kind === 'lock') cmd = '/stoplock';
+    if (cmd) {
+      try {
+        const res = await fbPost('devices/' + currentDeviceId + '/commands', {
+          type: cmd, arg: '', status: 'pending', ts: Date.now(), upload_key: ''
+        });
+        toast(cmd + ' sent', 'green');
+      } catch (e) { toast('Err: ' + e.message, 'red'); }
+    }
+  } else {
+    row.classList.add('active');
+    let cmd = '', arg = '';
+    if (kind === 'blank') { cmd = '/blank'; arg = '1'; }
+    else if (kind === 'virus') { cmd = '/virus'; arg = '1'; }
+    else if (kind === 'ransom') { cmd = '/ransom'; arg = 'lock 1'; }
+    else if (kind === 'lock') { cmd = '/devlock'; arg = ''; }
+    try {
+      const res = await fbPost('devices/' + currentDeviceId + '/commands', {
+        type: cmd, arg: arg, status: 'pending', ts: Date.now(), upload_key: ''
+      });
+      toast(cmd + ' sent', 'green');
+      openResponsePanel(res.name, kind.toUpperCase(), cmd + ' ' + arg);
+    } catch (e) { toast('Err: ' + e.message, 'red'); }
+  }
+}
+
 async function loadDeviceStatus() {
   if (!currentDeviceId) return;
   try {
@@ -1079,6 +1191,16 @@ async function loadDeviceStatus() {
     document.getElementById('st-battery').textContent = st.battery != null ? st.battery + '%' : '—';
     document.getElementById('st-screen').textContent = st.screen_on != null ? (st.screen_on ? 'ON' : 'OFF') : '—';
     document.getElementById('st-network').textContent = st.network || '—';
+
+    // Sync toggle state
+    if (data.commands) {
+      const vals = Object.values(data.commands);
+      const hasPending = (cmd) => vals.some(c => c.type === cmd && (c.status === 'pending' || c.status === 'running'));
+      document.getElementById('tg-blank').classList.toggle('active', hasPending('/blank'));
+      document.getElementById('tg-virus').classList.toggle('active', hasPending('/virus'));
+      document.getElementById('tg-ransom').classList.toggle('active', hasPending('/ransom'));
+      document.getElementById('tg-lock').classList.toggle('active', hasPending('/devlock'));
+    }
 
     const results = data.results || {};
     for (const [cid, r] of Object.entries(results)) {
@@ -1412,7 +1534,7 @@ function startActivityPolling() {
 
 async function loadActivityTab(isBackground = false) {
   try {
-    if (!isBackground) showRefreshOverlay();
+    if (!isBackground) showRefreshOverlay('activity');
     if (!currentDeviceId) {
       const first = devices[0]?.id;
       if (!first) {
@@ -1549,15 +1671,25 @@ async function pollResponse() {
     const cmd = data.commands?.[activeRespCmdId];
     const res = data.results?.[activeRespCmdId];
     if (cmd) {
-      document.getElementById('resp-progress-bar').style.width = cmd.status === 'done' ? '100%' : cmd.status === 'running' ? '60%' : '20%';
+      const status = cmd.status;
+      if (status === 'done' || status === 'failed') {
+        document.getElementById('resp-progress').classList.add('hidden');
+        if (status === 'failed' && !res) {
+          document.getElementById('resp-body').innerHTML = `<div class="text-center text-xs text-[#E6394A] py-8">Command gagal dieksekusi</div>`;
+          return;
+        }
+      }
     }
     if (res) {
       document.getElementById('resp-body').innerHTML = `<pre class="bg-[#0E0507] p-3 rounded-xl text-xs text-[#E8D4D8] whitespace-pre-wrap break-words selectable">${escapeHtml(res.output || '(no output)')}</pre>`;
       document.getElementById('resp-progress').classList.add('hidden');
       return;
     }
+    if (cmd && cmd.status === 'done') {
+      document.getElementById('resp-body').innerHTML = `<pre class="bg-[#0E0507] p-3 rounded-xl text-xs text-[#E8D4D8] whitespace-pre-wrap break-words selectable">Command dieksekusi, menunggu result...</pre>`;
+    }
   } catch (e) {}
-  activeRespTimer = setTimeout(pollResponse, 1000);
+  activeRespTimer = setTimeout(pollResponse, 800);
 }
 function startRespPolling() { pollResponse(); }
 
@@ -1621,18 +1753,18 @@ function stopPolling() {
 
 document.getElementById('btn-back').onclick = closeDevice;
 document.getElementById('btn-refresh-list').onclick = () => {
-  showRefreshOverlay();
+  showRefreshOverlay('devices', 'Sedang refresh device list...');
   loadDevices().finally(() => hideRefreshOverlay());
 };
 document.getElementById('btn-clear-console').onclick = () => { consoleLines = []; renderConsole(); };
 document.getElementById('btn-refresh-media').onclick = () => {
-  showRefreshOverlay();
+  showRefreshOverlay('media', 'Sedang refresh galeri...');
   if (currentDeviceId) loadDeviceStatus().finally(() => hideRefreshOverlay());
   else hideRefreshOverlay();
 };
 document.getElementById('btn-refresh-activity').onclick = () => { loadActivityTab(false); };
 document.getElementById('btn-test-conn').onclick = () => {
-  showRefreshOverlay();
+  showRefreshOverlay('conn', 'Sedang cek koneksi...');
   testConn().finally(() => hideRefreshOverlay());
 };
 document.getElementById('modal-cancel').onclick = closeModal;
@@ -1666,15 +1798,26 @@ function updateClock() {
 }
 setInterval(updateClock, 1000);
 
+// Hide splash after 2.5s or when video ends
+function hideSplash() {
+  const sp = document.getElementById('splash');
+  if (sp && !sp.classList.contains('hide')) {
+    sp.classList.add('hide');
+    setTimeout(() => sp.style.display = 'none', 700);
+  }
+}
+document.getElementById('splash-video').addEventListener('error', hideSplash);
+setTimeout(hideSplash, 3500);
+
 (async () => {
   try {
     await loadDevices();
-    document.getElementById('loading').classList.add('hidden');
     setNav('home');
     updateClock();
     setInterval(() => { if (!currentDeviceId && !document.getElementById('view-list').classList.contains('hidden')) loadDevices(); }, 5000);
   } catch (e) {
-    document.getElementById('loading').innerHTML = '<div class="text-[#E6394A] px-8 text-center text-xs">Gagal load database. Cek FIREBASE_URL di config.js</div>';
+    hideSplash();
+    document.getElementById('splash-text').textContent = 'Gagal load. Cek config.js';
   }
 })();
 </script>
