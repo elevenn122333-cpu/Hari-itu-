@@ -1,6 +1,5 @@
-// Ganti ke URL database lo
 window.C2_CONFIG = {
-  firebaseUrl: "https://rav-storage-default-rtdb.asia-southeast1.firebasedatabase.app/",
-  firebaseSecret: "", // kosongin kalau test mode
-  pollIntervalMs: 2000,
+  firebaseUrl: "http://160.19.167.234:10588",
+  firebaseSecret: "RAVZZ-SECRET-2026",
+  pollIntervalMs: 2000
 };
