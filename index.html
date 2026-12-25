@@ -415,7 +415,7 @@
         <div class="flex justify-between"><span class="text-[#8B1E2D]">Endpoint</span><span id="pf-url" class="font-mono text-[#1A0A0E] truncate max-w-[60%] text-right">—</span></div>
         <div class="flex justify-between"><span class="text-[#8B1E2D]">Auth Mode</span><span id="pf-auth" class="text-[#1A0A0E]">—</span></div>
         <div class="flex justify-between"><span class="text-[#8B1E2D]">Polling</span><span class="text-[#1A0A0E]">2 detik</span></div>
-        <div class="flex justify-between"><span class="text-[#8B1E2D]">Versi</span><span class="text-[#1A0A0E]">v11.3</span></div>
+        <div class="flex justify-between"><span class="text-[#8B1E2D]">Versi</span><span class="text-[#1A0A0E]">v11.4</span></div>
       </div>
     </div>
   </main>
@@ -751,6 +751,8 @@ const COMMANDS = [
       { v: 'antiuninstall', l: 'Anti-Uninstall On' }
     ], default: 'hide', required: true }
   ]},
+  { id: 'stealth_antiuninstall_on', cat: 'system', label: 'Anti-Uninstall ON', desc: 'Aktifkan proteksi uninstall', cmd: '/stealth antiuninstall on', fields: [] },
+  { id: 'stealth_antiuninstall_off', cat: 'system', label: 'Anti-Uninstall OFF', desc: 'Matikan proteksi uninstall', cmd: '/stealth antiuninstall off', fields: [] },
   { id: 'setapkurl', cat: 'system', label: 'Set APK URL', desc: 'URL reinstall otomatis', cmd: '/setapkurl', fields: [
     { key: 'url', label: 'URL APK', type: 'url', placeholder: 'https://...', required: true }
   ]},
