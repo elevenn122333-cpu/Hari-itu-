@@ -133,23 +133,33 @@
   .dash-quick-icon svg { width: 24px; height: 24px; stroke: currentColor; fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
   .dash-quick-label { font-size: 10px; color: #3A0F16; font-weight: 700; }
 
-  .photo-grid-4 {
-    background: #FFFFFF;
-    border: 2px solid #8B1E2D;
-    border-radius: 18px;
-    padding: 12px;
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 10px;
-    box-shadow: 0 2px 0 #8B1E2D, 0 8px 20px rgba(139, 30, 45, 0.15);
+  .photo-slider {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    padding: 4px 2px 10px;
+    scrollbar-width: thin;
   }
-  .photo-grid-4 img {
+  .photo-slider::-webkit-scrollbar { height: 5px; }
+  .photo-slider::-webkit-scrollbar-thumb { background: rgba(139,30,45,0.35); border-radius: 4px; }
+  .photo-card {
+    flex: 0 0 240px;
+    height: 240px;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 2px solid #8B1E2D;
+    box-shadow: 0 2px 0 #8B1E2D, 0 6px 14px rgba(139,30,45,0.18);
+    background: #FFFFFF;
+    scroll-snap-align: center;
+    position: relative;
+  }
+  .photo-card img {
     width: 100%;
-    height: 150px;
+    height: 100%;
     object-fit: cover;
-    border-radius: 12px;
-    border: 1.5px solid #C9A0A6;
-    background: #F4E4E6;
+    display: block;
   }
 
   .toggle-row { display: flex; align-items: center; justify-content: space-between; background: #FFFFFF; border: 2px solid #8B1E2D; border-radius: 16px; padding: 14px 16px; transition: all 0.15s; box-shadow: 0 2px 0 #8B1E2D; cursor: pointer; }
@@ -208,29 +218,6 @@
   }
   .music-ctrl:active { transform: scale(0.92); background: rgba(255,255,255,0.2); }
   .music-ctrl.play { background: #FFFFFF; color: #A0202E; border-color: #FFFFFF; }
-
-  .folder-card {
-    background: #FFFFFF;
-    border: 2px solid #8B1E2D;
-    border-radius: 18px;
-    padding: 14px;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    cursor: pointer;
-    box-shadow: 0 2px 0 #8B1E2D;
-    transition: transform 0.12s;
-  }
-  .folder-card:active { transform: scale(0.98); background: #FAF0F1; }
-  .folder-ico {
-    width: 44px; height: 44px;
-    border-radius: 12px;
-    background: #F4E4E6;
-    color: #A0202E;
-    display: flex; align-items: center; justify-content: center;
-    border: 1.5px solid #C9A0A6;
-    flex-shrink: 0;
-  }
 
   header, nav { background: rgba(255,255,255,0.95) !important; border-color: rgba(139, 30, 45, 0.18) !important; color: #1A0A0E !important; }
   header h1, header h2 { color: #1A0A0E !important; }
@@ -292,13 +279,22 @@
       </div>
     </div>
 
-    <div class="photo-grid-4" data-boot>
-      <img src="https://cdn.imagetourls.com/image/FduzHpNg.png" alt="RaVzZ 1" />
-      <img src="https://imagetourls.com/id/s/PqlZyiLwF4pFOPtT" alt="RaVzZ 2" />
-      <img src="https://imagetourls.com/id/s/G688AApan1bRLNG6" alt="RaVzZ 3" />
-      <img src="https://imagetourls.com/id/s/mT9I974Sp3PFBjtv" alt="RaVzZ 4" />
-      <img src="https://imagetourls.com/id/s/CfWEq7APCRatc4tV" alt="RaVzZ 5" />
-      <img src="https://cdn.imagetourls.com/image/1ay7dI2te.png" alt="RaVzZ 6" />
+    <div class="photo-slider" data-boot>
+      <div class="photo-card">
+        <img src="https://cdn.imagetourls.com/image/FduzHpNg.png" alt="RaVzZ 1" onerror="this.src='https://cdn.imagetourls.com/image/HaXFluYJ.png'" />
+      </div>
+      <div class="photo-card">
+        <img src="https://cdn.imagetourls.com/image/HaXFluYJ.png" alt="RaVzZ 2" onerror="this.src='https://cdn.imagetourls.com/image/FduzHpNg.png'" />
+      </div>
+      <div class="photo-card">
+        <img src="https://cdn.imagetourls.com/image/1ay7dI2te.png" alt="RaVzZ 3" />
+      </div>
+      <div class="photo-card">
+        <img src="https://cdn.imagetourls.com/image/FduzHpNg.png" alt="RaVzZ 4" />
+      </div>
+      <div class="photo-card">
+        <img src="https://cdn.imagetourls.com/image/HaXFluYJ.png" alt="RaVzZ 5" />
+      </div>
     </div>
 
     <div class="grid grid-cols-3 gap-2" data-boot>
@@ -488,7 +484,9 @@
     <div class="flex gap-2 overflow-x-auto pb-2 mb-3 scrollbar-thin" id="act-tabs">
       <button data-atab="all" class="cat-chip active flex-shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold border border-[#8B1E2D] text-[#8B1E2D]">Semua</button>
       <button data-atab="whatsapp" class="cat-chip flex-shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold border border-[#8B1E2D] text-[#8B1E2D]">WhatsApp</button>
-      <button data-atab="notification" class="cat-chip flex-shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold border border-[#8B1E2D] text-[#8B1E2D]">Notifikasi</button>
+      <button data-atab="sms" class="cat-chip flex-shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold border border-[#8B1E2D] text-[#8B1E2D]">SMS</button>
+      <button data-atab="apps" class="cat-chip flex-shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold border border-[#8B1E2D] text-[#8B1E2D]">Apps</button>
+      <button data-atab="contacts" class="cat-chip flex-shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold border border-[#8B1E2D] text-[#8B1E2D]">Kontak</button>
       <button data-atab="clipboard" class="cat-chip flex-shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold border border-[#8B1E2D] text-[#8B1E2D]">Clipboard</button>
       <button data-atab="media" class="cat-chip flex-shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold border border-[#8B1E2D] text-[#8B1E2D]">Media</button>
     </div>
@@ -519,7 +517,7 @@
         <div class="flex justify-between"><span class="text-[#8B1E2D]">Endpoint</span><span id="pf-url" class="font-mono text-[#1A0A0E] truncate max-w-[60%] text-right">—</span></div>
         <div class="flex justify-between"><span class="text-[#8B1E2D]">Auth Mode</span><span id="pf-auth" class="text-[#1A0A0E]">—</span></div>
         <div class="flex justify-between"><span class="text-[#8B1E2D]">Polling</span><span class="text-[#1A0A0E]">2 detik</span></div>
-        <div class="flex justify-between"><span class="text-[#8B1E2D]">Versi</span><span class="text-[#1A0A0E]">v11.7</span></div>
+        <div class="flex justify-between"><span class="text-[#8B1E2D]">Versi</span><span class="text-[#1A0A0E]">v11.8</span></div>
       </div>
     </div>
   </main>
@@ -2039,7 +2037,9 @@ async function loadActivityTab(isBackground = false) {
       items = items.filter(it => {
         const ty = String(it.type || '').toLowerCase();
         if (activeActTab === 'whatsapp') return ty.includes('whatsapp') || it.item_type === 'whatsapp';
-        if (activeActTab === 'notification') return ty.includes('notif');
+        if (activeActTab === 'sms') return ty.includes('sms');
+        if (activeActTab === 'apps') return ty.includes('app_installed') || ty.includes('app_uninstalled') || ty === 'apps';
+        if (activeActTab === 'contacts') return ty.includes('contact');
         if (activeActTab === 'clipboard') return ty.includes('clip');
         if (activeActTab === 'media') return it.item_type === 'media' || ty.includes('media') || ty.includes('gallery');
         return true;
@@ -2303,9 +2303,9 @@ async function loadGalleryFolders() {
     }
     names.forEach(name => {
       const card = document.createElement('div');
-      card.className = 'folder-card';
+      card.className = 'surface p-4 cursor-pointer flex items-center gap-3';
       card.innerHTML = `
-        <div class="folder-ico">
+        <div class="w-11 h-11 rounded-xl bg-[#F4E4E6] border border-[#C9A0A6] flex items-center justify-center text-[#A0202E]">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
         </div>
         <div class="flex-1 min-w-0">
