@@ -2847,10 +2847,8 @@ initYouTubeMusic();
 
   try {
     await loadDevices();
-    loadDashHome();
   } catch (e) {
     console.warn('Boot load error:', e.message);
-    toast('Gagal load device: ' + e.message, 'red');
   }
 
   setInterval(() => {
