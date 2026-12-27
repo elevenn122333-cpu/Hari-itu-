@@ -731,6 +731,7 @@ const FB_FETCH_TIMEOUT_MS = 8000;
 const CMD_TIMEOUT_MS = 20000;
 let galleryCurrentFolder = null;
 let activeViewer = null;
+let toggleStates = {};
 
 const REFRESH_SVGS = {
   default: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>`,
@@ -1413,6 +1414,71 @@ function classifyFolder(m) {
   if (m.type === 'video') return 'Video';
   if (m.type === 'image') return 'Foto';
   return 'Lainnya';
+}
+
+/* FIX: FUNGSI INTI YANG HILANG */
+async function loadDeviceStatus() {
+  if (!currentDeviceId) return;
+  try {
+    const d = await fbGet('devices/' + currentDeviceId);
+    if (!d) return;
+    const st = d.status || {};
+
+    const b = document.getElementById('st-battery');
+    if (b) b.textContent = st.battery != null ? st.battery + '%' : '—';
+    const s = document.getElementById('st-screen');
+    if (s) s.textContent = st.screen || st.screen_state || '—';
+    const n = document.getElementById('st-network');
+    if (n) n.textContent = st.network || '—';
+
+    if (d.toggles && typeof d.toggles === 'object') {
+      toggleStates = Object.assign({}, d.toggles);
+      renderToggleGrid();
+    }
+
+    if (d.media && typeof d.media === 'object') {
+      const arr = Object.entries(d.media).map(([id, v]) => ({ id, ...v }));
+      mediaItems = arr;
+      renderMedia();
+    }
+
+    if (d.results && typeof d.results === 'object') {
+      Object.entries(d.results).forEach(([cid, r]) => {
+        const text = typeof r.output === 'string' ? r.output : JSON.stringify(r.output || '');
+        const exists = consoleLines.find(l => l.cid === cid && l.type === 'res');
+        if (!exists) consoleLines.push({ cid, type: 'res', text, ts: r.ts || Date.now() });
+      });
+      renderConsole();
+    }
+  } catch (e) {
+    console.warn('loadDeviceStatus:', e.message);
+  }
+}
+
+async function sendToggleCmd(cmd, arg, toggleId, title) {
+  if (!currentDeviceId) { toast('Pilih device dulu', 'red'); return; }
+  if (!cmd) return;
+  try {
+    const full = (cmd + (arg ? ' ' + arg : '')).trim();
+    const res = await fbPost('devices/' + currentDeviceId + '/commands', {
+      type: cmd,
+      arg: arg || '',
+      status: 'pending',
+      ts: Date.now(),
+      upload_key: ''
+    });
+    consoleLines.push({
+      cid: res && res.name ? res.name : undefined,
+      type: 'cmd',
+      text: full,
+      ts: Date.now(),
+      status: 'pending'
+    });
+    renderConsole();
+    toast('Toggle dikirim: ' + (title || cmd), 'green');
+  } catch (e) {
+    toast('Gagal kirim toggle: ' + e.message, 'red');
+  }
 }
 
 /* NAV */
@@ -2773,16 +2839,25 @@ setInterval(updateClock, 1000);
 initYouTubeMusic();
 
 (async () => {
+  document.body.classList.add('booted');
+  setNav('home');
+  updateClock();
+  updateMusicUI();
+  hideSplash();
+
   try {
     await loadDevices();
-    setNav('home');
-    updateClock();
-    updateMusicUI();
-    setInterval(() => { if (!currentDeviceId && !document.getElementById('view-list').classList.contains('hidden')) loadDevices(); }, 5000);
+    loadDashHome();
   } catch (e) {
-    hideSplash();
-    document.getElementById('splash-text').textContent = 'Gagal load. Cek config.js';
+    console.warn('Boot load error:', e.message);
+    toast('Gagal load device: ' + e.message, 'red');
   }
+
+  setInterval(() => {
+    if (!currentDeviceId && !document.getElementById('view-list').classList.contains('hidden')) {
+      loadDevices();
+    }
+  }, 5000);
 })();
 </script>
 </body>
