@@ -645,6 +645,10 @@
       <p id="modal-desc" class="text-xs text-[#8B1E2D] mt-0.5">—</p>
     </div>
     <div class="px-5 py-4 overflow-y-auto scrollbar-thin flex-1" id="modal-fields"></div>
+    <div id="modal-loading" class="hidden px-5 pb-3">
+      <div class="text-[11px] text-[#A0202E] mb-1.5 font-bold">Proses mengirim command...</div>
+      <div class="loading-track"><div class="loading-fill"></div></div>
+    </div>
     <div class="px-5 py-4 border-t border-[#8B1E2D]/20 flex gap-2">
       <button id="modal-cancel" class="flex-1 btn-ghost py-2.5 rounded-xl text-sm font-bold">Batal</button>
       <button id="modal-send" class="flex-1 accent-maroon py-2.5 rounded-xl text-sm font-bold text-white">Kirim</button>
@@ -662,30 +666,22 @@
   </div>
 </div>
 
-<div id="viewer" class="hidden fixed inset-0 z-[90] bg-[#F4F1EC] flex flex-col">
-  <div class="px-4 py-3 border-b border-[#8B1E2D]/20 bg-white flex items-center gap-3">
-    <button id="viewer-close" class="w-9 h-9 rounded-xl btn-ghost flex items-center justify-center">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
-    </button>
-    <div class="flex-1 min-w-0">
-      <h3 id="viewer-title" class="text-base font-bold text-[#1A0A0E] truncate">Data</h3>
-      <p id="viewer-sub" class="text-[11px] text-[#8B1E2D] truncate">—</p>
-    </div>
-    <button id="viewer-refresh" class="px-3 py-1.5 rounded-full btn-ghost text-[11px] font-bold">Refresh</button>
-  </div>
-  <div id="viewer-body" class="flex-1 overflow-y-auto p-4 space-y-2.5 selectable"></div>
+<div id="media-viewer" class="hidden fixed inset-0 z-[90] bg-black/95 flex items-center justify-center">
+  <button id="media-viewer-close" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/10 text-white text-xl z-10">×</button>
+  <div id="media-viewer-content" class="w-full h-full flex items-center justify-center p-4"></div>
 </div>
 
-<div id="sheet-backdrop" class="hidden fixed inset-0 z-[85] bg-black/50"></div>
-<div id="sheet" class="hidden bottom-sheet">
-  <div class="flex items-center justify-between mb-3">
-    <div>
-      <h3 id="sheet-title" class="text-sm font-bold text-[#1A0A0E]">Pilih Aksi</h3>
-      <p id="sheet-sub" class="text-[11px] text-[#8B1E2D] mt-0.5">—</p>
+<div id="full-viewer" class="hidden viewer-modal z-[96]">
+  <div class="px-5 py-4 border-b border-[#8B1E2D]/25 flex items-center gap-3 bg-white">
+    <button id="full-viewer-close" class="w-9 h-9 rounded-xl btn-ghost flex items-center justify-center text-lg">×</button>
+    <div class="flex-1 min-w-0">
+      <h3 id="full-viewer-title" class="text-sm font-bold text-[#1A0A0E] truncate">Detail</h3>
+      <p id="full-viewer-subtitle" class="text-[11px] text-[#8B1E2D] truncate">—</p>
     </div>
-    <button onclick="closeSheet()" class="px-3 py-1.5 rounded-full btn-ghost text-[11px] font-bold">Tutup</button>
+    <button id="full-viewer-copy" class="copy-btn">Copy</button>
+    <button id="full-viewer-download" class="copy-btn">Simpan</button>
   </div>
-  <div id="sheet-body" class="max-h-[60vh] overflow-y-auto scrollbar-thin"></div>
+  <div id="full-viewer-body" class="viewer-body selectable"></div>
 </div>
 
 <div id="response-panel" class="hidden fixed inset-0 z-[97] bg-[#F4F1EC] flex flex-col">
@@ -700,6 +696,10 @@
   </div>
   <div id="resp-body" class="flex-1 overflow-y-auto p-4 space-y-3 selectable">
     <div class="text-center text-xs text-[#8B1E2D] py-8">Menunggu respon...</div>
+  </div>
+  <div id="resp-progress" class="px-4 pb-3">
+    <div class="loading-track"><div class="loading-fill"></div></div>
+    <div class="text-center text-[10px] text-[#8B1E2D] mt-1.5 font-bold" id="resp-timer">Timeout 20s</div>
   </div>
 </div>
 
